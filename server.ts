@@ -20,7 +20,8 @@ app.prepare().then(() => {
     },
   });
 
-  // Mock Data
+    // Mock Data
+  const servers = ['s1', 's2', 's3'];
   let ingredients: any[] = [
     { id: 'i1', name: 'Pain Burger', stock: 150, unit: 'pcs' },
     { id: 'i2', name: 'Steak Haché', stock: 200, unit: 'pcs' },
@@ -98,6 +99,7 @@ app.prepare().then(() => {
         ...order,
         id: Math.random().toString(36).substring(2, 9),
         status: 'pending',
+        assignedServerId: servers[Math.floor(Math.random() * servers.length)],
         createdAt: new Date().toISOString(),
       };
       
@@ -131,6 +133,12 @@ app.prepare().then(() => {
       const order = orders.find(o => o.id === orderId);
       if (order) {
         order.status = status;
+        
+        // If order is finished, assign a random server if not already assigned
+        if (status === 'finished' && !order.assignedServerId) {
+          order.assignedServerId = servers[Math.floor(Math.random() * servers.length)];
+        }
+        
         io.emit('order_updated', order);
       }
     });

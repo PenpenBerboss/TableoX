@@ -26,11 +26,15 @@ export type OrderItem = {
 
 export type OrderType = 'dine_in' | 'takeaway';
 
+export type OrderStatus = 'pending' | 'preparing' | 'ready' | 'finished' | 'served';
+
 export type Order = {
   id: string;
+  tableId: string;
+  assignedServerId: string | null;
   items: OrderItem[];
   total: number;
-  status: 'pending' | 'preparing' | 'ready' | 'delivered';
+  status: OrderStatus;
   paymentMethod: 'cash' | 'card' | 'mobile';
   paymentStatus: 'paid' | 'unpaid';
   orderType: OrderType;
@@ -42,7 +46,8 @@ interface AppState {
   products: Product[];
   orders: Order[];
   cart: OrderItem[];
-  userRole: 'admin' | 'cashier' | 'kitchen' | null;
+  userRole: 'admin' | 'server' | 'kitchen' | 'client' | null;
+  tableId: string | null;
   orderType: OrderType;
   receiptOrder: Order | null;
   connectSocket: () => void;
@@ -51,9 +56,10 @@ interface AppState {
   removeFromCart: (cartItemIndex: number) => void;
   clearCart: () => void;
   setOrderType: (type: OrderType) => void;
+  setTableId: (tableId: string) => void;
   submitOrder: (paymentMethod: Order['paymentMethod']) => void;
   closeReceipt: () => void;
-  updateOrderStatus: (orderId: string, status: Order['status']) => void;
+  updateOrderStatus: (orderId: string, status: OrderStatus) => void;
   setUserRole: (role: AppState['userRole']) => void;
   addProduct: (product: Omit<Product, 'id'>) => void;
   updateProduct: (product: Product) => void;
@@ -66,6 +72,7 @@ export const useStore = create<AppState>((set, get) => ({
   orders: [],
   cart: [],
   userRole: null,
+  tableId: null,
   orderType: 'dine_in',
   receiptOrder: null,
 
@@ -97,7 +104,6 @@ export const useStore = create<AppState>((set, get) => ({
 
   addToCart: (product, selectedOptions = []) => {
     set((state) => {
-      // Check if exact same product with same options exists
       const existingIndex = state.cart.findIndex(item => {
         if (item.productId !== product.id) return false;
         const itemOpts = item.selectedOptions || [];
@@ -148,10 +154,11 @@ export const useStore = create<AppState>((set, get) => ({
   clearCart: () => set({ cart: [] }),
 
   setOrderType: (type) => set({ orderType: type }),
+  setTableId: (tableId) => set({ tableId }),
 
   submitOrder: (paymentMethod) => {
-    const { cart, socket, orderType } = get();
-    if (!socket || cart.length === 0) return;
+    const { cart, socket, orderType, tableId } = get();
+    if (!socket || cart.length === 0 || !tableId) return;
 
     const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
     
@@ -159,18 +166,18 @@ export const useStore = create<AppState>((set, get) => ({
       items: cart,
       total,
       paymentMethod,
-      paymentStatus: 'paid', // Assume paid immediately for POS
-      orderType
+      paymentStatus: 'paid' as const,
+      orderType,
+      tableId
     };
 
     socket.emit('new_order', newOrderPayload);
 
-    // Create a local copy for the receipt
     const receipt: Order = {
-      id: 'PENDING...', // Will be updated by server, but we show local receipt immediately
+      id: 'PENDING...',
       ...newOrderPayload,
       status: 'pending',
-      paymentStatus: 'paid',
+      assignedServerId: null,
       createdAt: new Date().toISOString()
     };
 
