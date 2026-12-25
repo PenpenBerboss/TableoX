@@ -1,1 +1,85 @@
 @import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-lato), "Lato", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Charte MboaEATS — Cameroun épurée */
+  --color-mboa-green: #007A5E;
+  --color-mboa-green-dark: #00614B;
+  --color-mboa-green-soft: #EBF5F2;
+  --color-mboa-red: #CE1126;
+  --color-mboa-red-dark: #A50D1E;
+  --color-mboa-red-soft: #FCEEEF;
+  --color-mboa-gold: #FCD116;
+  --color-mboa-gold-ink: #9A7200;
+  --color-mboa-gold-soft: #FEF8DC;
+  --color-mboa-ink: #142019;
+  --color-mboa-muted: #5A6860;
+  --color-mboa-border: #E4E9E6;
+  --color-mboa-canvas: #F7F8F7;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-lato), "Lato", sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-lato), "Lato", sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom thin scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d0d8d3;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8b5ad;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Delicate Cameroon hairline accent stripe */
+.cameroon-bar {
+  background: linear-gradient(90deg, #007A5E 0%, #007A5E 33.33%, #CE1126 33.33%, #CE1126 66.66%, #FCD116 66.66%, #FCD116 100%);
+}

@@ -1,128 +1,150 @@
 'use client';
 
 import { useEffect } from 'react';
-import { useStore } from '@/store/useStore';
+import { useStore, AppView } from '@/store/useStore';
+import LandingPage from '@/components/LandingPage';
 import ServerInterface from '@/components/ServerInterface';
 import Kitchen from '@/components/Kitchen';
 import Dashboard from '@/components/Dashboard';
 import ClientTablet from '@/components/ClientTablet';
-import { MonitorSmartphone, ChefHat, LayoutDashboard, ArrowRight, TabletSmartphone } from 'lucide-react';
+import BrandLogo from '@/components/BrandLogo';
+
+const ROLE_TABS: Array<{ id: AppView; label: string; icon: string }> = [
+  { id: 'client', label: 'Client', icon: 'fa-solid fa-tablet-screen-button' },
+  { id: 'server', label: 'Serveur', icon: 'fa-solid fa-bell-concierge' },
+  { id: 'kitchen', label: 'Cuisine', icon: 'fa-solid fa-fire-burner' },
+  { id: 'admin', label: 'Admin', icon: 'fa-solid fa-chart-pie' },
+];
 
 export default function Home() {
-  const { userRole, setUserRole, connectSocket } = useStore();
+  const { userRole, setUserRole, connectSocket, lastToast, dismissToast } = useStore();
 
   useEffect(() => {
     connectSocket();
   }, [connectSocket]);
 
-  if (!userRole) {
+  if (userRole === 'landing') {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50 p-4">
-        <div className="bg-white p-10 rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.05)] max-w-4xl w-full grid md:grid-cols-2 gap-12 items-center">
-          <div>
-            <div className="w-16 h-16 bg-blue-600 rounded-2xl flex items-center justify-center mb-6 shadow-lg shadow-blue-600/30">
-              <MonitorSmartphone className="w-8 h-8 text-white" />
-            </div>
-            <h1 className="text-4xl font-black text-gray-900 mb-4 tracking-tight">FastFood OS</h1>
-            <p className="text-lg text-gray-500 mb-8 leading-relaxed">
-              Le système de gestion complet pour votre restaurant. Choisissez votre rôle pour accéder à votre espace de travail.
-            </p>
-          </div>
-          
-          <div className="space-y-4">
-            <button 
-              onClick={() => setUserRole('server')}
-              className="w-full p-6 bg-white border-2 border-gray-100 rounded-2xl hover:border-blue-600 hover:shadow-lg hover:shadow-blue-600/10 transition-all group flex items-center justify-between text-left"
-            >
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition-colors">
-                  <MonitorSmartphone className="w-6 h-6" />
-                </div>
-                <div>
-                  <h3 className="font-bold text-gray-900 text-lg">Serveur</h3>
-                  <p className="text-sm text-gray-500">Service et suivi des commandes</p>
-                </div>
-              </div>
-              <ArrowRight className="w-5 h-5 text-gray-300 group-hover:text-blue-600 transition-colors" />
-            </button>
+      <>
+        <LandingPage onSelectRole={setUserRole} />
+        {lastToast && <ToastBanner message={lastToast.message} tone={lastToast.tone} onClose={dismissToast} />}
+      </>
+    );
+  }
 
-            <button 
-              onClick={() => setUserRole('kitchen')}
-              className="w-full p-6 bg-white border-2 border-gray-100 rounded-2xl hover:border-orange-500 hover:shadow-lg hover:shadow-orange-500/10 transition-all group flex items-center justify-between text-left"
-            >
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 bg-orange-50 text-orange-500 rounded-xl flex items-center justify-center group-hover:bg-orange-500 group-hover:text-white transition-colors">
-                  <ChefHat className="w-6 h-6" />
-                </div>
-                <div>
-                  <h3 className="font-bold text-gray-900 text-lg">Cuisine (KDS)</h3>
-                  <p className="text-sm text-gray-500">Suivi et préparation des commandes</p>
-                </div>
-              </div>
-              <ArrowRight className="w-5 h-5 text-gray-300 group-hover:text-orange-500 transition-colors" />
-            </button>
-
-            <button 
-              onClick={() => setUserRole('client')}
-              className="w-full p-6 bg-white border-2 border-gray-100 rounded-2xl hover:border-green-500 hover:shadow-lg hover:shadow-green-500/10 transition-all group flex items-center justify-between text-left"
-            >
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 bg-green-50 text-green-600 rounded-xl flex items-center justify-center group-hover:bg-green-600 group-hover:text-white transition-colors">
-                  <TabletSmartphone className="w-6 h-6" />
-                </div>
-                <div>
-                  <h3 className="font-bold text-gray-900 text-lg">Client (Tablette)</h3>
-                  <p className="text-sm text-gray-500">Passer une commande</p>
-                </div>
-              </div>
-              <ArrowRight className="w-5 h-5 text-gray-300 group-hover:text-green-600 transition-colors" />
-            </button>
-
-            <button 
-              onClick={() => setUserRole('admin')}
-              className="w-full p-6 bg-white border-2 border-gray-100 rounded-2xl hover:border-gray-900 hover:shadow-lg transition-all group flex items-center justify-between text-left"
-            >
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 bg-gray-100 text-gray-700 rounded-xl flex items-center justify-center group-hover:bg-gray-900 group-hover:text-white transition-colors">
-                  <LayoutDashboard className="w-6 h-6" />
-                </div>
-                <div>
-                  <h3 className="font-bold text-gray-900 text-lg">Dashboard Admin</h3>
-                  <p className="text-sm text-gray-500">Statistiques et gestion du menu</p>
-                </div>
-              </div>
-              <ArrowRight className="w-5 h-5 text-gray-300 group-hover:text-gray-900 transition-colors" />
-            </button>
-          </div>
-        </div>
-      </div>
+  if (userRole === 'client') {
+    return (
+      <>
+        <ClientTablet />
+        {lastToast && <ToastBanner message={lastToast.message} tone={lastToast.tone} onClose={dismissToast} />}
+      </>
     );
   }
 
   return (
-    <div className="min-h-screen flex flex-col">
-      {userRole !== 'client' && (
-        <header className="bg-white shadow-sm px-6 py-4 flex justify-between items-center">
-          <h1 className="text-xl font-bold text-gray-800">
-            {userRole === 'server' && 'Espace Serveur'}
-            {userRole === 'kitchen' && 'Écran Cuisine'}
-            {userRole === 'admin' && 'Tableau de Bord'}
-          </h1>
-          <button 
-            onClick={() => setUserRole(null)}
-            className="text-sm text-gray-500 hover:text-gray-800"
-          >
-            Retour au menu
-          </button>
-        </header>
-      )}
+    <div className="h-screen flex flex-col bg-[#F7F8F7] overflow-hidden">
+      <div className="cameroon-bar h-1 w-full shrink-0" aria-hidden="true" />
+      <header className="bg-white border-b border-[#E4E9E6] px-4 sm:px-6 h-16 flex items-center justify-between gap-4 shrink-0">
+        <div className="flex items-center gap-4 min-w-0">
+          <BrandLogo size="sm" onClick={() => setUserRole('landing')} />
+        </div>
 
+        {/* Fast Role Switcher */}
+        <nav className="hidden md:flex items-center gap-1 p-1 bg-[#F2F4F2] rounded-xl">
+          {ROLE_TABS.map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              onClick={() => setUserRole(t.id)}
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer ${
+                userRole === t.id
+                  ? 'bg-white text-[#007A5E] shadow-xs'
+                  : 'text-[#5A6860] hover:text-[#142019]'
+              }`}
+            >
+              <i className={t.icon} aria-hidden="true" />
+              {t.label}
+            </button>
+          ))}
+        </nav>
+
+        <button
+          type="button"
+          onClick={() => setUserRole('landing')}
+          className="px-3.5 py-2 rounded-lg border border-[#E4E9E6] text-xs sm:text-sm font-bold text-[#142019] hover:border-[#007A5E] hover:text-[#007A5E] transition-colors inline-flex items-center gap-2 whitespace-nowrap cursor-pointer shrink-0"
+        >
+          <i className="fa-solid fa-arrow-left text-xs" aria-hidden="true" />
+          <span>Accueil</span>
+        </button>
+      </header>
+
+      {/* Mobile Bottom Role Switcher Bar */}
       <main className="flex-1 overflow-hidden">
         {userRole === 'server' && <ServerInterface />}
         {userRole === 'kitchen' && <Kitchen />}
         {userRole === 'admin' && <Dashboard />}
-        {userRole === 'client' && <ClientTablet />}
       </main>
+
+      <nav className="md:hidden bg-white border-t border-[#E4E9E6] grid grid-cols-4 h-14 shrink-0">
+        {ROLE_TABS.map((t) => (
+          <button
+            key={t.id}
+            type="button"
+            onClick={() => setUserRole(t.id)}
+            className={`flex flex-col items-center justify-center gap-1 text-[11px] font-bold cursor-pointer ${
+              userRole === t.id ? 'text-[#007A5E]' : 'text-[#5A6860]'
+            }`}
+          >
+            <i className={`${t.icon} text-sm`} aria-hidden="true" />
+            <span>{t.label}</span>
+          </button>
+        ))}
+      </nav>
+
+      {lastToast && <ToastBanner message={lastToast.message} tone={lastToast.tone} onClose={dismissToast} />}
+    </div>
+  );
+}
+
+function ToastBanner({
+  message,
+  tone,
+  onClose,
+}: {
+  message: string;
+  tone: 'success' | 'info' | 'warning';
+  onClose: () => void;
+}) {
+  const styles =
+    tone === 'success'
+      ? 'bg-[#007A5E] text-white'
+      : tone === 'warning'
+        ? 'bg-[#CE1126] text-white'
+        : 'bg-[#142019] text-white';
+
+  const icon =
+    tone === 'success'
+      ? 'fa-solid fa-circle-check'
+      : tone === 'warning'
+        ? 'fa-solid fa-triangle-exclamation'
+        : 'fa-solid fa-circle-info';
+
+  return (
+    <div className="fixed bottom-16 md:bottom-6 left-1/2 -translate-x-1/2 z-[60] max-w-md w-[calc(100%-2rem)] animate-fade-in">
+      <div className={`${styles} rounded-xl px-4 py-3 shadow-xl flex items-center justify-between gap-3 text-sm font-bold`}>
+        <span className="inline-flex items-center gap-2.5">
+          <i className={icon} aria-hidden="true" />
+          <span>{message}</span>
+        </span>
+        <button
+          type="button"
+          onClick={onClose}
+          className="text-white/80 hover:text-white cursor-pointer"
+          aria-label="Fermer la notification"
+        >
+          <i className="fa-solid fa-xmark" aria-hidden="true" />
+        </button>
+      </div>
     </div>
   );
 }
