@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import { motion } from 'motion/react';
 import {
   BarChart,
   Bar,
@@ -10,19 +11,21 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from 'recharts';
-import { useStore, Product } from '@/store/useStore';
-import { formatFCFA, getCategoryLabel, ORDER_STATUS_META } from '@/lib/format';
+import { useStore, Product, Order } from '@/store/useStore';
+import { formatMoney, getCategoryLabel, ORDER_STATUS_META } from '@/lib/format';
 import DishImage from '@/components/DishImage';
+import AdminSettings from '@/components/AdminSettings';
+import ReceiptModal from '@/components/ReceiptModal';
 
 const LOCAL_IMAGE_CHOICES = [
   { label: 'Poulet Braisé Royal', path: '/images/item_poulet_braise.jpg' },
-  { label: 'Poisson Braisé Bar', path: '/images/item_poisson_braise.jpg' },
-  { label: 'Brochettes Soya', path: '/images/item_soya_brochettes.jpg' },
-  { label: 'Double Smash Burger', path: '/images/item_burger_smash.jpg' },
+  { label: 'Bar Grillé aux Herbes', path: '/images/item_poisson_braise.jpg' },
+  { label: 'Brochettes Épicées', path: '/images/item_soya_brochettes.jpg' },
+  { label: 'Double Smash Signature', path: '/images/item_burger_smash.jpg' },
   { label: 'Burger & Aloco', path: '/images/dish_mboa_burger_1798203857726.jpg' },
-  { label: 'Wrap Suya', path: '/images/item_wrap_suya.jpg' },
+  { label: 'Wrap Bœuf Grillé', path: '/images/item_wrap_suya.jpg' },
   { label: 'Alloco Doré', path: '/images/item_alloco_dore.jpg' },
-  { label: 'Foléré Glacé (Bissap)', path: '/images/item_bissap_glace.jpg' },
+  { label: 'Infusion Hibiscus', path: '/images/item_bissap_glace.jpg' },
   { label: 'Gingembre Passion', path: '/images/item_gingembre_passion.jpg' },
   { label: 'Brownie Cacao', path: '/images/item_brownie_cacao.jpg' },
   { label: 'Milkshake Vanille', path: '/images/item_milkshake_vanille.jpg' },
@@ -33,14 +36,18 @@ export default function Dashboard() {
     orders,
     products,
     servers,
+    billingSettings,
     addProduct,
     updateProduct,
     deleteProduct,
     toggleServerAvailability,
   } = useStore();
 
-  const [activeTab, setActiveTab] = useState<'stats' | 'orders' | 'menu' | 'team'>('stats');
+  const currency = billingSettings.currency || 'FCFA';
+
+  const [activeTab, setActiveTab] = useState<'stats' | 'orders' | 'menu' | 'team' | 'billing'>('stats');
   const [menuSearch, setMenuSearch] = useState('');
+  const [receiptView, setReceiptView] = useState<Order | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
   const [formData, setFormData] = useState({
@@ -52,16 +59,11 @@ export default function Dashboard() {
     image: LOCAL_IMAGE_CHOICES[0].path,
   });
 
-  const totalRevenue = useMemo(
-    () => orders.reduce((sum, o) => sum + o.total, 0),
-    [orders]
-  );
-
+  const totalRevenue = useMemo(() => orders.reduce((sum, o) => sum + o.total, 0), [orders]);
   const totalItemsSold = useMemo(
     () => orders.reduce((sum, o) => sum + o.items.reduce((s, i) => s + i.quantity, 0), 0),
     [orders]
   );
-
   const lowStockProducts = useMemo(
     () => products.filter((p) => p.stock <= 10).sort((a, b) => a.stock - b.stock),
     [products]
@@ -146,34 +148,36 @@ export default function Dashboard() {
       stock: Math.max(0, parseInt(formData.stock, 10) || 0),
       image: formData.image || LOCAL_IMAGE_CHOICES[0].path,
     };
-    if (editingProduct) {
-      updateProduct({ ...editingProduct, ...payload });
-    } else {
-      addProduct(payload);
-    }
+    if (editingProduct) updateProduct({ ...editingProduct, ...payload });
+    else addProduct(payload);
     setIsModalOpen(false);
   };
 
   return (
-    <div className="h-full overflow-y-auto bg-[#F7F8F7]">
+    <motion.div
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.25 }}
+      className="h-full overflow-y-auto bg-[#FAF9FD]"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
-        {/* Sub Navigation Tabs */}
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-1.5 p-1 bg-[#EBF0ED] rounded-xl">
+          <div className="flex flex-wrap items-center gap-1.5 p-1 bg-[#F0ECFA] rounded-xl">
             {[
               { id: 'stats', label: 'Statistiques', icon: 'fa-solid fa-chart-column' },
               { id: 'orders', label: 'Commandes', icon: 'fa-solid fa-receipt' },
               { id: 'menu', label: 'Menu & Stocks', icon: 'fa-solid fa-utensils' },
               { id: 'team', label: 'Équipe', icon: 'fa-solid fa-users' },
+              { id: 'billing', label: 'Facturation & QR', icon: 'fa-solid fa-gear' },
             ].map((t) => (
               <button
                 key={t.id}
                 type="button"
                 onClick={() => setActiveTab(t.id as typeof activeTab)}
-                className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-bold inline-flex items-center gap-2 whitespace-nowrap transition-colors cursor-pointer ${
+                className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold inline-flex items-center gap-2 whitespace-nowrap transition-colors cursor-pointer ${
                   activeTab === t.id
-                    ? 'bg-white text-[#007A5E] shadow-xs'
-                    : 'text-[#4A5750] hover:text-[#142019]'
+                    ? 'bg-white text-[#7C5CBF] shadow-xs'
+                    : 'text-[#655B7A] hover:text-[#1F1830]'
                 }`}
               >
                 <i className={t.icon} aria-hidden="true" />
@@ -186,7 +190,7 @@ export default function Dashboard() {
             <button
               type="button"
               onClick={() => openModal()}
-              className="px-4 py-2.5 rounded-xl bg-[#007A5E] hover:bg-[#00614B] text-white text-sm font-bold inline-flex items-center gap-2 cursor-pointer whitespace-nowrap"
+              className="px-4 py-2.5 rounded-xl bg-[#7C5CBF] hover:bg-[#6343A8] text-white text-sm font-bold inline-flex items-center gap-2 cursor-pointer whitespace-nowrap"
             >
               <i className="fa-solid fa-plus text-xs" aria-hidden="true" />
               Nouveau produit
@@ -194,23 +198,23 @@ export default function Dashboard() {
           )}
         </div>
 
-        {/* STATS TAB */}
+        {/* STATS */}
         {activeTab === 'stats' && (
           <div className="space-y-6">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {[
-                { label: "Chiffre d'affaires", value: formatFCFA(totalRevenue), icon: 'fa-solid fa-coins', tone: 'bg-[#EBF5F2] text-[#007A5E]' },
-                { label: 'Commandes totales', value: orders.length, icon: 'fa-solid fa-bag-shopping', tone: 'bg-[#142019] text-[#FCD116]' },
-                { label: 'Articles vendus', value: totalItemsSold, icon: 'fa-solid fa-arrow-trend-up', tone: 'bg-[#FEF8DC] text-[#805F00]' },
-                { label: 'Alertes stock faible', value: lowStockProducts.length, icon: 'fa-solid fa-triangle-exclamation', tone: 'bg-[#FCEEEF] text-[#CE1126]' },
+                { label: "Chiffre d'affaires", value: formatMoney(totalRevenue, currency), icon: 'fa-solid fa-coins', tone: 'bg-[#F2EDFC] text-[#7C5CBF]' },
+                { label: 'Commandes totales', value: orders.length, icon: 'fa-solid fa-bag-shopping', tone: 'bg-[#1F1830] text-[#C8B8EE]' },
+                { label: 'Articles vendus', value: totalItemsSold, icon: 'fa-solid fa-arrow-trend-up', tone: 'bg-[#E8F7F4] text-[#0E9F84]' },
+                { label: 'Alertes stock', value: lowStockProducts.length, icon: 'fa-solid fa-triangle-exclamation', tone: 'bg-[#FCEEF1] text-[#D1435B]' },
               ].map((kpi) => (
-                <div key={kpi.label} className="bg-white border border-[#E4E9E6] rounded-2xl p-5 flex items-center gap-4">
+                <div key={kpi.label} className="bg-white border border-[#EAE5F3] rounded-2xl p-5 flex items-center gap-4">
                   <span className={`w-12 h-12 rounded-xl ${kpi.tone} flex items-center justify-center shrink-0`}>
                     <i className={`${kpi.icon} text-lg`} aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
-                    <p className="text-xs font-bold text-[#5A6860] truncate">{kpi.label}</p>
-                    <p className="text-xl sm:text-2xl font-black text-[#142019] tabular-nums truncate">
+                    <p className="text-xs font-bold text-[#655B7A] truncate">{kpi.label}</p>
+                    <p className="text-xl sm:text-2xl font-black text-[#1F1830] tabular-nums truncate">
                       {kpi.value}
                     </p>
                   </div>
@@ -219,67 +223,67 @@ export default function Dashboard() {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-              <div className="lg:col-span-7 bg-white border border-[#E4E9E6] rounded-2xl p-5 sm:p-6">
-                <h3 className="text-base font-black text-[#142019] mb-5">Ventes par catégorie</h3>
+              <div className="lg:col-span-7 bg-white border border-[#EAE5F3] rounded-2xl p-5 sm:p-6">
+                <h3 className="text-base font-black text-[#1F1830] mb-5">Ventes par catégorie</h3>
                 <div className="h-72 w-full">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={chartData}>
-                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#EEF1EF" />
-                      <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: '#5A6860' }} />
-                      <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: '#5A6860' }} />
+                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#F2EDFC" />
+                      <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: '#655B7A' }} />
+                      <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: '#655B7A' }} />
                       <Tooltip
-                        cursor={{ fill: '#F7F8F7' }}
-                        contentStyle={{ borderRadius: '12px', border: '1px solid #E4E9E6', boxShadow: '0 8px 24px rgba(0,0,0,0.08)' }}
+                        cursor={{ fill: '#FAF9FD' }}
+                        contentStyle={{ borderRadius: '12px', border: '1px solid #EAE5F3', boxShadow: '0 8px 24px rgba(31,24,48,0.08)' }}
                       />
-                      <Bar dataKey="ventes" fill="#007A5E" radius={[8, 8, 0, 0]} />
+                      <Bar dataKey="ventes" fill="#7C5CBF" radius={[8, 8, 0, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
               </div>
 
               <div className="lg:col-span-5 space-y-6">
-                <div className="bg-white border border-[#E4E9E6] rounded-2xl p-5">
-                  <h3 className="text-base font-black text-[#142019] mb-4">Top 5 des plats</h3>
+                <div className="bg-white border border-[#EAE5F3] rounded-2xl p-5">
+                  <h3 className="text-base font-black text-[#1F1830] mb-4">Top 5 produits</h3>
                   <div className="space-y-3">
                     {topProducts.map((p, idx) => (
                       <div key={p.id} className="flex items-center gap-3">
-                        <span className="w-7 h-7 rounded-lg bg-[#EBF5F2] text-[#007A5E] text-xs font-black flex items-center justify-center tabular-nums shrink-0">
+                        <span className="w-7 h-7 rounded-lg bg-[#F2EDFC] text-[#7C5CBF] text-xs font-black flex items-center justify-center tabular-nums shrink-0">
                           {idx + 1}
                         </span>
-                        <div className="w-10 h-10 rounded-lg overflow-hidden border border-[#E4E9E6] shrink-0">
+                        <div className="w-10 h-10 rounded-lg overflow-hidden border border-[#EAE5F3] shrink-0">
                           <DishImage src={p.image} alt={p.name} className="w-full h-full object-cover" />
                         </div>
                         <div className="flex-1 min-w-0">
-                          <p className="text-sm font-bold text-[#142019] truncate">{p.name}</p>
-                          <p className="text-xs text-[#5A6860] tabular-nums">{p.sales} vendus</p>
+                          <p className="text-sm font-bold text-[#1F1830] truncate">{p.name}</p>
+                          <p className="text-xs text-[#655B7A] tabular-nums">{p.sales} vendus</p>
                         </div>
-                        <span className="text-xs font-black text-[#007A5E] tabular-nums whitespace-nowrap">
-                          {formatFCFA(p.price)}
+                        <span className="text-xs font-black text-[#7C5CBF] tabular-nums whitespace-nowrap">
+                          {formatMoney(p.price, currency)}
                         </span>
                       </div>
                     ))}
                   </div>
                 </div>
 
-                <div className="bg-white border border-[#E4E9E6] rounded-2xl p-5">
-                  <h3 className="text-base font-black text-[#142019] mb-4">Alertes stock faible</h3>
+                <div className="bg-white border border-[#EAE5F3] rounded-2xl p-5">
+                  <h3 className="text-base font-black text-[#1F1830] mb-4">Alertes stock faible</h3>
                   {lowStockProducts.length === 0 ? (
-                    <p className="text-sm text-[#5A6860] text-center py-4">Tous les stocks sont confortables.</p>
+                    <p className="text-sm text-[#655B7A] text-center py-4">Tous les stocks sont bons.</p>
                   ) : (
                     <div className="space-y-2.5">
                       {lowStockProducts.map((p) => (
                         <div
                           key={p.id}
-                          className="flex items-center justify-between gap-3 p-3 rounded-xl bg-[#FCEEEF] border border-[#F0C1C7]"
+                          className="flex items-center justify-between gap-3 p-3 rounded-xl bg-[#FCEEF1] border border-[#F3CCD4]"
                         >
                           <div className="min-w-0">
-                            <p className="text-sm font-bold text-[#142019] truncate">{p.name}</p>
-                            <p className="text-xs text-[#A50D1E] font-bold tabular-nums">{p.stock} restants</p>
+                            <p className="text-sm font-bold text-[#1F1830] truncate">{p.name}</p>
+                            <p className="text-xs text-[#B63249] font-bold tabular-nums">{p.stock} restants</p>
                           </div>
                           <button
                             type="button"
                             onClick={() => updateProduct({ ...p, stock: p.stock + 15 })}
-                            className="px-3 py-1.5 rounded-lg bg-[#007A5E] hover:bg-[#00614B] text-white text-xs font-bold whitespace-nowrap cursor-pointer"
+                            className="px-3 py-1.5 rounded-lg bg-[#0E9F84] hover:bg-[#0A7E68] text-white text-xs font-bold whitespace-nowrap cursor-pointer"
                           >
                             +15 stock
                           </button>
@@ -293,38 +297,48 @@ export default function Dashboard() {
           </div>
         )}
 
-        {/* ORDERS TAB */}
+        {/* ORDERS */}
         {activeTab === 'orders' && (
-          <div className="bg-white border border-[#E4E9E6] rounded-2xl overflow-hidden">
+          <div className="bg-white border border-[#EAE5F3] rounded-2xl overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-sm">
                 <thead>
-                  <tr className="bg-[#F7F8F7] text-[#5A6860] text-xs border-b border-[#E4E9E6]">
-                    <th className="py-3.5 px-5 font-bold">ID</th>
+                  <tr className="bg-[#FAF9FD] text-[#655B7A] text-xs border-b border-[#EAE5F3]">
+                    <th className="py-3.5 px-5 font-bold">Facture</th>
                     <th className="py-3.5 px-4 font-bold">Table / Client</th>
                     <th className="py-3.5 px-4 font-bold">Serveur</th>
                     <th className="py-3.5 px-4 font-bold">Statut</th>
-                    <th className="py-3.5 px-5 font-bold text-right">Total</th>
+                    <th className="py-3.5 px-4 font-bold text-right">Total</th>
+                    <th className="py-3.5 px-5 font-bold text-right">Reçu</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#EEF1EF]">
+                <tbody className="divide-y divide-[#F2EDFC]">
                   {orders.map((ord) => {
                     const st = ORDER_STATUS_META[ord.status] || ORDER_STATUS_META.pending;
                     return (
-                      <tr key={ord.id} className="hover:bg-[#FAFBFB]">
-                        <td className="py-3.5 px-5 font-black text-[#142019] tabular-nums">#{ord.id}</td>
+                      <tr key={ord.id} className="hover:bg-[#FAF9FD]">
+                        <td className="py-3.5 px-5 font-black text-[#1F1830] tabular-nums">#{ord.id}</td>
                         <td className="py-3.5 px-4">
-                          <span className="font-bold text-[#007A5E]">{ord.tableId}</span>
-                          <span className="text-[#5A6860]"> · {ord.customerName}</span>
+                          <span className="font-bold text-[#7C5CBF]">{ord.tableId}</span>
+                          <span className="text-[#655B7A]"> · {ord.customerName}</span>
                         </td>
-                        <td className="py-3.5 px-4 text-[#4A5750]">{ord.assignedServerName || 'En attente'}</td>
+                        <td className="py-3.5 px-4 text-[#655B7A]">{ord.assignedServerName || 'En attente'}</td>
                         <td className="py-3.5 px-4">
                           <span className={`px-2.5 py-1 rounded-lg text-[11px] font-black whitespace-nowrap ${st.className}`}>
                             {st.label}
                           </span>
                         </td>
-                        <td className="py-3.5 px-5 text-right font-black text-[#142019] tabular-nums whitespace-nowrap">
-                          {formatFCFA(ord.total)}
+                        <td className="py-3.5 px-4 text-right font-black text-[#1F1830] tabular-nums whitespace-nowrap">
+                          {formatMoney(ord.total, currency)}
+                        </td>
+                        <td className="py-3.5 px-5 text-right">
+                          <button
+                            type="button"
+                            onClick={() => setReceiptView(ord)}
+                            className="text-xs font-bold text-[#7C5CBF] hover:underline cursor-pointer"
+                          >
+                            QR & PDF
+                          </button>
                         </td>
                       </tr>
                     );
@@ -335,19 +349,19 @@ export default function Dashboard() {
           </div>
         )}
 
-        {/* MENU & STOCK CRUD TAB */}
+        {/* MENU & STOCK */}
         {activeTab === 'menu' && (
-          <div className="bg-white border border-[#E4E9E6] rounded-2xl overflow-hidden">
-            <div className="p-4 sm:p-5 border-b border-[#E4E9E6] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <h3 className="text-base font-black text-[#142019]">Catalogue ({filteredMenu.length} produits)</h3>
+          <div className="bg-white border border-[#EAE5F3] rounded-2xl overflow-hidden">
+            <div className="p-4 sm:p-5 border-b border-[#EAE5F3] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <h3 className="text-base font-black text-[#1F1830]">Catalogue ({filteredMenu.length} articles)</h3>
               <div className="relative w-full sm:w-64">
-                <i className="fa-solid fa-magnifying-glass text-xs text-[#9BA8A0] absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
+                <i className="fa-solid fa-magnifying-glass text-xs text-[#9E95B3] absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
                 <input
                   type="text"
                   value={menuSearch}
                   onChange={(e) => setMenuSearch(e.target.value)}
-                  placeholder="Filtrer les produits..."
-                  className="w-full pl-8 pr-3 py-2 rounded-lg border border-[#D4DCD7] text-sm outline-none focus:border-[#007A5E]"
+                  placeholder="Filtrer les articles..."
+                  className="w-full pl-8 pr-3 py-2 rounded-xl border border-[#E3DBF4] text-sm outline-none focus:border-[#7C5CBF]"
                 />
               </div>
             </div>
@@ -355,33 +369,33 @@ export default function Dashboard() {
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-sm">
                 <thead>
-                  <tr className="bg-[#F7F8F7] text-[#5A6860] text-xs border-b border-[#E4E9E6]">
-                    <th className="py-3.5 px-5 font-bold">Produit</th>
+                  <tr className="bg-[#FAF9FD] text-[#655B7A] text-xs border-b border-[#EAE5F3]">
+                    <th className="py-3.5 px-5 font-bold">Article</th>
                     <th className="py-3.5 px-4 font-bold">Catégorie</th>
                     <th className="py-3.5 px-4 font-bold text-right">Prix</th>
                     <th className="py-3.5 px-4 font-bold text-right">Stock</th>
                     <th className="py-3.5 px-5 font-bold text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#EEF1EF]">
+                <tbody className="divide-y divide-[#F2EDFC]">
                   {filteredMenu.map((product) => (
-                    <tr key={product.id} className="hover:bg-[#FAFBFB]">
+                    <tr key={product.id} className="hover:bg-[#FAF9FD]">
                       <td className="py-3 px-5">
                         <div className="flex items-center gap-3">
-                          <div className="w-11 h-11 rounded-lg overflow-hidden border border-[#E4E9E6] shrink-0">
+                          <div className="w-11 h-11 rounded-lg overflow-hidden border border-[#EAE5F3] shrink-0">
                             <DishImage src={product.image} alt={product.name} className="w-full h-full object-cover" />
                           </div>
-                          <span className="font-bold text-[#142019]">{product.name}</span>
+                          <span className="font-bold text-[#1F1830]">{product.name}</span>
                         </div>
                       </td>
-                      <td className="py-3 px-4 text-[#4A5750]">{getCategoryLabel(product.category)}</td>
-                      <td className="py-3 px-4 text-right font-black text-[#142019] tabular-nums whitespace-nowrap">
-                        {formatFCFA(product.price)}
+                      <td className="py-3 px-4 text-[#655B7A]">{getCategoryLabel(product.category)}</td>
+                      <td className="py-3 px-4 text-right font-black text-[#1F1830] tabular-nums whitespace-nowrap">
+                        {formatMoney(product.price, currency)}
                       </td>
                       <td className="py-3 px-4 text-right">
                         <span
                           className={`px-2.5 py-1 rounded-lg text-xs font-black tabular-nums ${
-                            product.stock <= 10 ? 'bg-[#FCEEEF] text-[#A50D1E]' : 'bg-[#EBF5F2] text-[#00614B]'
+                            product.stock <= 10 ? 'bg-[#FCEEF1] text-[#B63249]' : 'bg-[#E8F7F4] text-[#0A7E68]'
                           }`}
                         >
                           {product.stock}
@@ -392,7 +406,7 @@ export default function Dashboard() {
                           <button
                             type="button"
                             onClick={() => openModal(product)}
-                            className="w-8 h-8 rounded-lg text-[#007A5E] hover:bg-[#EBF5F2] inline-flex items-center justify-center cursor-pointer"
+                            className="w-8 h-8 rounded-lg text-[#7C5CBF] hover:bg-[#F2EDFC] inline-flex items-center justify-center cursor-pointer"
                             aria-label="Modifier"
                           >
                             <i className="fa-solid fa-pen-to-square" aria-hidden="true" />
@@ -400,7 +414,7 @@ export default function Dashboard() {
                           <button
                             type="button"
                             onClick={() => deleteProduct(product.id)}
-                            className="w-8 h-8 rounded-lg text-[#CE1126] hover:bg-[#FCEEEF] inline-flex items-center justify-center cursor-pointer"
+                            className="w-8 h-8 rounded-lg text-[#D1435B] hover:bg-[#FCEEF1] inline-flex items-center justify-center cursor-pointer"
                             aria-label="Supprimer"
                           >
                             <i className="fa-regular fa-trash-can" aria-hidden="true" />
@@ -415,7 +429,7 @@ export default function Dashboard() {
           </div>
         )}
 
-        {/* TEAM TAB */}
+        {/* TEAM */}
         {activeTab === 'team' && (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {servers.map((srv) => {
@@ -427,28 +441,28 @@ export default function Dashboard() {
               ).length;
 
               return (
-                <div key={srv.id} className="bg-white border border-[#E4E9E6] rounded-2xl p-5 space-y-4">
+                <div key={srv.id} className="bg-white border border-[#EAE5F3] rounded-2xl p-5 space-y-4">
                   <div className="flex items-center gap-3">
                     <span
                       className={`w-12 h-12 rounded-full text-sm font-black flex items-center justify-center shrink-0 ${
-                        srv.available ? 'bg-[#007A5E] text-white' : 'bg-[#CBD4CE] text-[#3F4D45]'
+                        srv.available ? 'bg-[#7C5CBF] text-white' : 'bg-[#D5CFE0] text-[#5B5270]'
                       }`}
                     >
                       {srv.avatarInitials}
                     </span>
                     <div className="min-w-0">
-                      <h4 className="font-black text-[#142019] truncate">{srv.name}</h4>
-                      <p className="text-xs text-[#5A6860] truncate">{srv.role} · {srv.zone}</p>
+                      <h4 className="font-black text-[#1F1830] truncate">{srv.name}</h4>
+                      <p className="text-xs text-[#655B7A] truncate">{srv.role} · {srv.zone}</p>
                     </div>
                   </div>
-                  <div className="grid grid-cols-2 gap-2 text-center bg-[#F7F8F7] rounded-xl p-3">
+                  <div className="grid grid-cols-2 gap-2 text-center bg-[#FAF9FD] rounded-xl p-3">
                     <div>
-                      <p className="text-lg font-black text-[#CE1126] tabular-nums">{pendingCount}</p>
-                      <p className="text-[11px] text-[#5A6860]">À servir</p>
+                      <p className="text-lg font-black text-[#7C5CBF] tabular-nums">{pendingCount}</p>
+                      <p className="text-[11px] text-[#655B7A]">À servir</p>
                     </div>
                     <div>
-                      <p className="text-lg font-black text-[#007A5E] tabular-nums">{servedCount}</p>
-                      <p className="text-[11px] text-[#5A6860]">Servies</p>
+                      <p className="text-lg font-black text-[#0E9F84] tabular-nums">{servedCount}</p>
+                      <p className="text-[11px] text-[#655B7A]">Servies</p>
                     </div>
                   </div>
                   <button
@@ -456,35 +470,37 @@ export default function Dashboard() {
                     onClick={() => toggleServerAvailability(srv.id)}
                     className={`w-full py-2.5 rounded-xl text-xs font-black transition-colors cursor-pointer ${
                       srv.available
-                        ? 'bg-[#EBF5F2] text-[#00614B] hover:bg-[#FCEEEF] hover:text-[#A50D1E]'
-                        : 'bg-[#FCEEEF] text-[#A50D1E] hover:bg-[#EBF5F2] hover:text-[#00614B]'
+                        ? 'bg-[#E8F7F4] text-[#0A7E68] hover:bg-[#FCEEF1] hover:text-[#B63249]'
+                        : 'bg-[#FCEEF1] text-[#B63249] hover:bg-[#E8F7F4] hover:text-[#0A7E68]'
                     }`}
                   >
-                    {srv.available ? 'Disponible (passer Occupé)' : 'Occupé (passer Disponible)'}
+                    {srv.available ? 'Libre (passer Occupé)' : 'Occupé (passer Libre)'}
                   </button>
                 </div>
               );
             })}
           </div>
         )}
+
+        {/* BILLING & QR SETTINGS */}
+        {activeTab === 'billing' && <AdminSettings />}
       </div>
 
-      {/* Product Modal */}
       {isModalOpen && (
         <div
-          className="fixed inset-0 z-50 bg-[#142019]/60 backdrop-blur-xs flex items-center justify-center p-4 animate-fade-in"
+          className="fixed inset-0 z-50 bg-[#1F1830]/50 backdrop-blur-xs flex items-center justify-center p-4"
           role="dialog"
           aria-modal="true"
         >
-          <div className="bg-white rounded-2xl w-full max-w-md overflow-hidden shadow-2xl border border-[#E4E9E6]">
-            <div className="px-6 py-4 border-b border-[#E4E9E6] flex items-center justify-between">
-              <h3 className="text-lg font-black text-[#142019]">
-                {editingProduct ? 'Modifier le produit' : 'Nouveau produit'}
+          <div className="bg-white rounded-2xl w-full max-w-md overflow-hidden shadow-2xl border border-[#E3DBF4]">
+            <div className="px-6 py-4 border-b border-[#EAE5F3] flex items-center justify-between">
+              <h3 className="text-lg font-black text-[#1F1830]">
+                {editingProduct ? 'Modifier l’article' : 'Nouvel article'}
               </h3>
               <button
                 type="button"
                 onClick={() => setIsModalOpen(false)}
-                className="w-8 h-8 rounded-lg hover:bg-[#F2F4F2] flex items-center justify-center cursor-pointer"
+                className="w-8 h-8 rounded-lg hover:bg-[#F2EDFC] flex items-center justify-center cursor-pointer"
                 aria-label="Fermer"
               >
                 <i className="fa-solid fa-xmark" aria-hidden="true" />
@@ -492,33 +508,31 @@ export default function Dashboard() {
             </div>
             <form onSubmit={handleSave} className="p-6 space-y-4">
               <div>
-                <label className="block text-xs font-bold text-[#142019] mb-1">Nom du produit</label>
+                <label className="block text-xs font-bold text-[#1F1830] mb-1">Nom</label>
                 <input
                   type="text"
                   required
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#D4DCD7] text-sm outline-none focus:border-[#007A5E]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#E3DBF4] text-sm outline-none focus:border-[#7C5CBF]"
                 />
               </div>
-
               <div>
-                <label className="block text-xs font-bold text-[#142019] mb-1">Description courte</label>
+                <label className="block text-xs font-bold text-[#1F1830] mb-1">Description</label>
                 <input
                   type="text"
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#D4DCD7] text-sm outline-none focus:border-[#007A5E]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#E3DBF4] text-sm outline-none focus:border-[#7C5CBF]"
                 />
               </div>
-
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-[#142019] mb-1">Catégorie</label>
+                  <label className="block text-xs font-bold text-[#1F1830] mb-1">Catégorie</label>
                   <select
                     value={formData.category}
                     onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                    className="w-full px-3 py-2.5 rounded-xl border border-[#D4DCD7] text-sm outline-none focus:border-[#007A5E] bg-white"
+                    className="w-full px-3 py-2.5 rounded-xl border border-[#E3DBF4] text-sm bg-white outline-none focus:border-[#7C5CBF]"
                   >
                     <option value="grillades">Grillades</option>
                     <option value="burger">Burgers</option>
@@ -529,55 +543,51 @@ export default function Dashboard() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-[#142019] mb-1">Prix (FCFA)</label>
+                  <label className="block text-xs font-bold text-[#1F1830] mb-1">Prix ({currency})</label>
                   <input
                     type="number"
                     required
                     value={formData.price}
                     onChange={(e) => setFormData({ ...formData, price: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#D4DCD7] text-sm outline-none focus:border-[#007A5E]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E3DBF4] text-sm outline-none focus:border-[#7C5CBF]"
                   />
                 </div>
               </div>
-
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-[#142019] mb-1">Stock</label>
+                  <label className="block text-xs font-bold text-[#1F1830] mb-1">Stock</label>
                   <input
                     type="number"
                     required
                     value={formData.stock}
                     onChange={(e) => setFormData({ ...formData, stock: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#D4DCD7] text-sm outline-none focus:border-[#007A5E]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E3DBF4] text-sm outline-none focus:border-[#7C5CBF]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-[#142019] mb-1">Visuel local</label>
+                  <label className="block text-xs font-bold text-[#1F1830] mb-1">Image</label>
                   <select
                     value={formData.image}
                     onChange={(e) => setFormData({ ...formData, image: e.target.value })}
-                    className="w-full px-3 py-2.5 rounded-xl border border-[#D4DCD7] text-sm outline-none focus:border-[#007A5E] bg-white"
+                    className="w-full px-3 py-2.5 rounded-xl border border-[#E3DBF4] text-sm bg-white outline-none focus:border-[#7C5CBF]"
                   >
                     {LOCAL_IMAGE_CHOICES.map((ch) => (
-                      <option key={ch.path} value={ch.path}>
-                        {ch.label}
-                      </option>
+                      <option key={ch.path} value={ch.path}>{ch.label}</option>
                     ))}
                   </select>
                 </div>
               </div>
-
               <div className="flex gap-3 pt-2">
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="flex-1 py-3 rounded-xl border border-[#D4DCD7] text-[#142019] text-sm font-bold hover:bg-[#F2F4F2] cursor-pointer"
+                  className="flex-1 py-3 rounded-xl border border-[#E3DBF4] text-[#1F1830] text-sm font-bold hover:bg-[#F2EDFC] cursor-pointer"
                 >
                   Annuler
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 py-3 rounded-xl bg-[#007A5E] hover:bg-[#00614B] text-white text-sm font-bold cursor-pointer"
+                  className="flex-1 py-3 rounded-xl bg-[#7C5CBF] hover:bg-[#6343A8] text-white text-sm font-bold cursor-pointer"
                 >
                   Enregistrer
                 </button>
@@ -586,6 +596,15 @@ export default function Dashboard() {
           </div>
         </div>
       )}
-    </div>
+
+      {receiptView && (
+        <ReceiptModal
+          order={receiptView}
+          onClose={() => setReceiptView(null)}
+          title={`Facture #${receiptView.id}`}
+          actionLabel="Fermer"
+        />
+      )}
+    </motion.div>
   );
 }

@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { io, Socket } from 'socket.io-client';
+import { computeTotals } from '@/lib/format';
 
 export type ProductOption = {
   name: string;
@@ -57,6 +58,34 @@ export type RestaurantTable = {
   status: 'vacant' | 'reserved' | 'occupied' | 'merged';
 };
 
+export type BillingSettings = {
+  institutionName: string;
+  legalName: string;
+  tagline: string;
+  address: string;
+  phone: string;
+  email: string;
+  website: string;
+  taxId: string;
+  currency: string;
+  vatEnabled: boolean;
+  vatRate: number;
+  vatIncluded: boolean;
+  serviceChargeRate: number;
+  defaultDiscountRate: number;
+  invoicePrefix: string;
+  nextInvoiceNumber: number;
+  receiptFooter: string;
+  showQrOnReceipt: boolean;
+  qrMode: 'invoice' | 'menu' | 'payment';
+  qrBaseUrl: string;
+  acceptedPayments: {
+    mobile: boolean;
+    cash: boolean;
+    card: boolean;
+  };
+};
+
 export type Order = {
   id: string;
   tableId: string;
@@ -70,6 +99,7 @@ export type Order = {
   items: OrderItem[];
   subtotal: number;
   discount: number;
+  serviceCharge?: number;
   tax: number;
   total: number;
   status: OrderStatus;
@@ -83,6 +113,34 @@ export type Order = {
 
 export type AppView = 'landing' | 'server' | 'kitchen' | 'client' | 'admin';
 
+export const DEFAULT_BILLING_SETTINGS: BillingSettings = {
+  institutionName: 'Tabléo Bistro',
+  legalName: 'Tabléo Hospitality SARL',
+  tagline: 'Restauration, café & accueil sur mesure',
+  address: '12 Avenue des Arts, Centre-Ville',
+  phone: '+237 6 90 00 00 00',
+  email: 'facturation@tableo.app',
+  website: 'https://tableo.app',
+  taxId: 'M012600045892A',
+  currency: 'FCFA',
+  vatEnabled: true,
+  vatRate: 19.25,
+  vatIncluded: true,
+  serviceChargeRate: 0,
+  defaultDiscountRate: 0,
+  invoicePrefix: 'TB',
+  nextInvoiceNumber: 2050,
+  receiptFooter: 'Merci pour votre visite ! Scannez le QR code pour retrouver votre reçu.',
+  showQrOnReceipt: true,
+  qrMode: 'invoice',
+  qrBaseUrl: 'https://tableo.app',
+  acceptedPayments: {
+    mobile: true,
+    cash: true,
+    card: true,
+  },
+};
+
 interface AppState {
   socket: Socket | null;
   connected: boolean;
@@ -90,7 +148,10 @@ interface AppState {
   orders: Order[];
   tables: RestaurantTable[];
   servers: ServerStaff[];
+  billingSettings: BillingSettings;
   cart: OrderItem[];
+  // Confidentialité client : seuls les IDs créés depuis CETTE tablette
+  clientSessionOrderIds: string[];
   userRole: AppView;
   activeServerId: string;
   tableId: string;
@@ -115,7 +176,6 @@ interface AppState {
     customerName?: string;
     customerPhone?: string;
     remarks?: string;
-    discount?: number;
     zone?: string;
   }) => Order | null;
 
@@ -127,6 +187,7 @@ interface AppState {
   assignOrderServer: (orderId: string, serverId: string) => void;
   toggleServerAvailability: (serverId: string) => void;
   updateTableStatus: (tableId: string, status: RestaurantTable['status']) => void;
+  updateBillingSettings: (settings: BillingSettings) => void;
 
   addProduct: (product: Omit<Product, 'id'>) => void;
   updateProduct: (product: Product) => void;
@@ -147,7 +208,9 @@ export const useStore = create<AppState>((set, get) => ({
   orders: [],
   tables: [],
   servers: DEFAULT_SERVERS,
+  billingSettings: DEFAULT_BILLING_SETTINGS,
   cart: [],
+  clientSessionOrderIds: [],
   userRole: 'landing',
   activeServerId: 'all',
   tableId: '',
@@ -160,20 +223,16 @@ export const useStore = create<AppState>((set, get) => ({
 
     const socket = io();
 
-    socket.on('connect', () => {
-      set({ connected: true });
-    });
+    socket.on('connect', () => set({ connected: true }));
+    socket.on('disconnect', () => set({ connected: false }));
 
-    socket.on('disconnect', () => {
-      set({ connected: false });
-    });
-
-    socket.on('init', ({ orders, products, tables, servers }) => {
+    socket.on('init', ({ orders, products, tables, servers, billingSettings }) => {
       set({
         orders: orders || [],
         products: products || [],
         tables: tables || [],
         servers: servers && servers.length > 0 ? servers : DEFAULT_SERVERS,
+        billingSettings: billingSettings || DEFAULT_BILLING_SETTINGS,
       });
     });
 
@@ -184,23 +243,25 @@ export const useStore = create<AppState>((set, get) => ({
       });
     });
 
+    socket.on('order_created_ack', (order: Order) => {
+      set((state) => ({
+        clientSessionOrderIds: state.clientSessionOrderIds.includes(order.id)
+          ? state.clientSessionOrderIds
+          : [order.id, ...state.clientSessionOrderIds],
+        receiptOrder: order,
+      }));
+    });
+
     socket.on('order_updated', (updatedOrder: Order) => {
       set((state) => ({
         orders: state.orders.map((o) => (o.id === updatedOrder.id ? updatedOrder : o)),
       }));
     });
 
-    socket.on('products_updated', (products: Product[]) => {
-      set({ products });
-    });
-
-    socket.on('tables_updated', (tables: RestaurantTable[]) => {
-      set({ tables });
-    });
-
-    socket.on('servers_updated', (servers: ServerStaff[]) => {
-      set({ servers });
-    });
+    socket.on('products_updated', (products: Product[]) => set({ products }));
+    socket.on('tables_updated', (tables: RestaurantTable[]) => set({ tables }));
+    socket.on('servers_updated', (servers: ServerStaff[]) => set({ servers }));
+    socket.on('billing_updated', (billingSettings: BillingSettings) => set({ billingSettings }));
 
     set({ socket });
   },
@@ -238,7 +299,15 @@ export const useStore = create<AppState>((set, get) => ({
             name: product.name,
             image: product.image,
             ticketType: product.ticketType || (product.category === 'drink' ? 'BOT' : 'KOT'),
-            course: product.course || (product.category === 'drink' ? 'Boisson' : product.category === 'dessert' ? 'Dessert' : product.category === 'side' ? 'Entrée' : 'Plat principal'),
+            course:
+              product.course ||
+              (product.category === 'drink'
+                ? 'Boisson'
+                : product.category === 'dessert'
+                  ? 'Dessert'
+                  : product.category === 'side'
+                    ? 'Entrée'
+                    : 'Plat principal'),
             guestNumber,
             price: product.price + optionsPrice,
             quantity: 1,
@@ -258,33 +327,38 @@ export const useStore = create<AppState>((set, get) => ({
         newCart[cartItemIndex] = { ...item, quantity: item.quantity - 1 };
         return { cart: newCart };
       }
-      return {
-        cart: state.cart.filter((_, index) => index !== cartItemIndex),
-      };
+      return { cart: state.cart.filter((_, index) => index !== cartItemIndex) };
     });
   },
 
   removeFromCart: (cartItemIndex) => {
-    set((state) => ({
-      cart: state.cart.filter((_, index) => index !== cartItemIndex),
-    }));
+    set((state) => ({ cart: state.cart.filter((_, index) => index !== cartItemIndex) }));
   },
 
   clearCart: () => set({ cart: [] }),
 
-  submitOrder: ({ paymentMethod, guestCount, customerName, customerPhone, remarks, discount = 0, zone }) => {
-    const { cart, socket, orderType, tableId } = get();
+  submitOrder: ({ paymentMethod, guestCount, customerName, customerPhone, remarks, zone }) => {
+    const { cart, socket, orderType, tableId, billingSettings } = get();
     if (cart.length === 0) return null;
 
-    const effectiveTable = orderType === 'dine_in' ? (tableId || 'T1') : orderType === 'takeaway' ? 'EMP' : 'LIV';
-    const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
-    const tax = Math.round(subtotal * 0.0); // Prix TTC affichés
-    const total = Math.max(0, subtotal - discount + tax);
+    const effectiveTable =
+      orderType === 'dine_in' ? tableId || 'T1' : orderType === 'takeaway' ? 'EMP' : 'LIV';
+    const rawSubtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+
+    const { subtotal, discount, serviceCharge, tax, total } = computeTotals({
+      subtotal: rawSubtotal,
+      discountRate: billingSettings.defaultDiscountRate,
+      vatEnabled: billingSettings.vatEnabled,
+      vatRate: billingSettings.vatRate,
+      vatIncluded: billingSettings.vatIncluded,
+      serviceChargeRate: billingSettings.serviceChargeRate,
+    });
 
     const payload = {
       items: cart,
       subtotal,
       discount,
+      serviceCharge,
       tax,
       total,
       paymentMethod,
@@ -298,12 +372,14 @@ export const useStore = create<AppState>((set, get) => ({
       remarks: remarks?.trim() || '',
     };
 
+    const tempId = `${billingSettings.invoicePrefix}-${billingSettings.nextInvoiceNumber}`;
+
     if (socket) {
       socket.emit('new_order', payload);
     }
 
     const receipt: Order = {
-      id: `MB-${Math.floor(1000 + Math.random() * 9000)}`,
+      id: tempId,
       ...payload,
       status: 'pending',
       assignedServerId: null,
@@ -313,7 +389,7 @@ export const useStore = create<AppState>((set, get) => ({
 
     set({ receiptOrder: receipt });
     get().clearCart();
-    get().showToast(`Commande envoyée en cuisine pour ${effectiveTable}`, 'success');
+    get().showToast(`Commande envoyée pour ${effectiveTable}`, 'success');
     return receipt;
   },
 
@@ -337,7 +413,7 @@ export const useStore = create<AppState>((set, get) => ({
       socket.emit('update_order_status', { orderId, status, serverId });
     }
     if (status === 'finished') {
-      get().showToast('Commande prête et attribuée automatiquement au serveur disponible', 'success');
+      get().showToast('Commande prête et attribuée automatiquement', 'success');
     } else if (status === 'served') {
       get().showToast('Commande marquée comme servie', 'info');
     }
@@ -345,35 +421,36 @@ export const useStore = create<AppState>((set, get) => ({
 
   assignOrderServer: (orderId, serverId) => {
     const { socket } = get();
-    if (socket) {
-      socket.emit('assign_order_server', { orderId, serverId });
-    }
+    if (socket) socket.emit('assign_order_server', { orderId, serverId });
   },
 
   toggleServerAvailability: (serverId) => {
     const { socket } = get();
-    if (socket) {
-      socket.emit('toggle_server_availability', { serverId });
-    }
+    if (socket) socket.emit('toggle_server_availability', { serverId });
   },
 
   updateTableStatus: (tableId, status) => {
     const { socket } = get();
-    if (socket) {
-      socket.emit('update_table_status', { tableId, status });
-    }
+    if (socket) socket.emit('update_table_status', { tableId, status });
+  },
+
+  updateBillingSettings: (settings) => {
+    set({ billingSettings: settings });
+    const { socket } = get();
+    if (socket) socket.emit('update_billing_settings', settings);
+    get().showToast('Paramètres de facturation enregistrés', 'success');
   },
 
   addProduct: (product) => {
     const { socket } = get();
     if (socket) socket.emit('add_product', product);
-    get().showToast(`Produit « ${product.name} » ajouté au menu`, 'success');
+    get().showToast(`« ${product.name} » ajouté au menu`, 'success');
   },
 
   updateProduct: (product) => {
     const { socket } = get();
     if (socket) socket.emit('update_product', product);
-    get().showToast(`Produit « ${product.name} » mis à jour`, 'success');
+    get().showToast(`« ${product.name} » mis à jour`, 'success');
   },
 
   deleteProduct: (productId) => {

@@ -1,9 +1,13 @@
-export function formatFCFA(amount: number): string {
-  return `${Math.round(amount).toLocaleString('fr-FR')} FCFA`;
+export function formatMoney(amount: number, currency: string = 'FCFA'): string {
+  const rounded = Math.round(amount).toLocaleString('fr-FR');
+  if (currency === '€' || currency === '$') {
+    return `${amount.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${currency}`;
+  }
+  return `${rounded} ${currency}`;
 }
 
-export function formatShortFCFA(amount: number): string {
-  return `${Math.round(amount).toLocaleString('fr-FR')} F`;
+export function formatFCFA(amount: number, currency: string = 'FCFA'): string {
+  return formatMoney(amount, currency);
 }
 
 export function formatTimeAgo(isoDate: string): string {
@@ -22,85 +26,60 @@ export function formatClock(isoDate: string): string {
   return d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
 }
 
+export function computeTotals(params: {
+  subtotal: number;
+  discountRate?: number;
+  vatEnabled: boolean;
+  vatRate: number;
+  vatIncluded: boolean;
+  serviceChargeRate?: number;
+}) {
+  const {
+    subtotal,
+    discountRate = 0,
+    vatEnabled,
+    vatRate,
+    vatIncluded,
+    serviceChargeRate = 0,
+  } = params;
+
+  const discount = Math.round((subtotal * Math.max(0, discountRate)) / 100);
+  const netAfterDiscount = Math.max(0, subtotal - discount);
+  const serviceCharge = Math.round((netAfterDiscount * Math.max(0, serviceChargeRate)) / 100);
+
+  let tax = 0;
+  let total = netAfterDiscount + serviceCharge;
+
+  if (vatEnabled && vatRate > 0) {
+    if (vatIncluded) {
+      // TVA extraite d'un prix TTC
+      tax = Math.round(netAfterDiscount - netAfterDiscount / (1 + vatRate / 100));
+      total = netAfterDiscount + serviceCharge;
+    } else {
+      // TVA ajoutée sur prix HT
+      tax = Math.round((netAfterDiscount * vatRate) / 100);
+      total = netAfterDiscount + tax + serviceCharge;
+    }
+  }
+
+  return { subtotal, discount, serviceCharge, tax, total };
+}
+
 export const CATEGORY_META: Record<
   string,
-  { label: string; icon: string; ticketType: 'KOT' | 'BOT'; accentBg: string; accentText: string; dotColor: string }
+  { label: string; icon: string; ticketType: 'KOT' | 'BOT' }
 > = {
-  all: {
-    label: 'Tout le menu',
-    icon: 'fa-solid fa-utensils',
-    ticketType: 'KOT',
-    accentBg: 'bg-[#007A5E]',
-    accentText: 'text-white',
-    dotColor: '#007A5E',
-  },
-  grillades: {
-    label: 'Grillades',
-    icon: 'fa-solid fa-fire-flame-curved',
-    ticketType: 'KOT',
-    accentBg: 'bg-[#CE1126]',
-    accentText: 'text-white',
-    dotColor: '#CE1126',
-  },
-  burger: {
-    label: 'Burgers',
-    icon: 'fa-solid fa-burger',
-    ticketType: 'KOT',
-    accentBg: 'bg-[#007A5E]',
-    accentText: 'text-white',
-    dotColor: '#007A5E',
-  },
-  wrap: {
-    label: 'Wraps & Tacos',
-    icon: 'fa-solid fa-bread-slice',
-    ticketType: 'KOT',
-    accentBg: 'bg-[#142019]',
-    accentText: 'text-white',
-    dotColor: '#9A7200',
-  },
-  side: {
-    label: 'Accompagnements',
-    icon: 'fa-solid fa-bowl-food',
-    ticketType: 'KOT',
-    accentBg: 'bg-[#FEF8DC]',
-    accentText: 'text-[#6B5000]',
-    dotColor: '#D4A017',
-  },
-  drink: {
-    label: 'Boissons',
-    icon: 'fa-solid fa-martini-glass-citrus',
-    ticketType: 'BOT',
-    accentBg: 'bg-[#EBF5F2]',
-    accentText: 'text-[#00614B]',
-    dotColor: '#007A5E',
-  },
-  dessert: {
-    label: 'Desserts',
-    icon: 'fa-solid fa-cake-candles',
-    ticketType: 'KOT',
-    accentBg: 'bg-[#FCEEEF]',
-    accentText: 'text-[#A50D1E]',
-    dotColor: '#CE1126',
-  },
+  all: { label: 'Tout le menu', icon: 'fa-solid fa-utensils', ticketType: 'KOT' },
+  grillades: { label: 'Grillades', icon: 'fa-solid fa-fire-flame-curved', ticketType: 'KOT' },
+  burger: { label: 'Burgers', icon: 'fa-solid fa-burger', ticketType: 'KOT' },
+  wrap: { label: 'Wraps & Tacos', icon: 'fa-solid fa-bread-slice', ticketType: 'KOT' },
+  side: { label: 'Accompagnements', icon: 'fa-solid fa-bowl-food', ticketType: 'KOT' },
+  drink: { label: 'Boissons', icon: 'fa-solid fa-martini-glass-citrus', ticketType: 'BOT' },
+  dessert: { label: 'Desserts', icon: 'fa-solid fa-ice-cream', ticketType: 'KOT' },
 };
 
 export function getCategoryIcon(category: string): string {
-  switch (category) {
-    case 'grillades':
-      return 'fa-solid fa-fire-flame-curved';
-    case 'burger':
-      return 'fa-solid fa-burger';
-    case 'wrap':
-      return 'fa-solid fa-bread-slice';
-    case 'side':
-      return 'fa-solid fa-bowl-food';
-    case 'drink':
-      return 'fa-solid fa-glass-water';
-    case 'dessert':
-      return 'fa-solid fa-ice-cream';
-    default:
-      return 'fa-solid fa-utensils';
-  }
+  return CATEGORY_META[category]?.icon || 'fa-solid fa-utensils';
 }
 
 export function getCategoryLabel(category: string): string {
@@ -115,28 +94,28 @@ export const ORDER_STATUS_META: Record<
     label: 'En attente',
     short: 'Attente',
     icon: 'fa-solid fa-hourglass-half',
-    className: 'bg-[#FEF8DC] text-[#805F00]',
-    dot: 'bg-[#D4A017]',
+    className: 'bg-[#FEF6E4] text-[#9A6700]',
+    dot: 'bg-[#D99B26]',
   },
   preparing: {
-    label: 'En cuisine',
+    label: 'En préparation',
     short: 'Cuisine',
     icon: 'fa-solid fa-fire-burner',
-    className: 'bg-[#FCEEEF] text-[#A50D1E]',
-    dot: 'bg-[#CE1126]',
+    className: 'bg-[#F2EDFC] text-[#6343A8]',
+    dot: 'bg-[#7C5CBF]',
   },
   finished: {
     label: 'Prête à servir',
     short: 'Prête',
     icon: 'fa-solid fa-bell-concierge',
-    className: 'bg-[#EBF5F2] text-[#00614B]',
-    dot: 'bg-[#007A5E]',
+    className: 'bg-[#E8F7F4] text-[#0A7E68]',
+    dot: 'bg-[#0E9F84]',
   },
   served: {
     label: 'Servie',
     short: 'Servie',
     icon: 'fa-solid fa-circle-check',
-    className: 'bg-[#EEF1EF] text-[#3F4D45]',
-    dot: 'bg-[#5A6860]',
+    className: 'bg-[#F2F0F7] text-[#5B5270]',
+    dot: 'bg-[#8E84A5]',
   },
 };

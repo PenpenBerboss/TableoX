@@ -44,12 +44,69 @@ type Product = {
   options?: { name: string; price: number }[];
 };
 
+type BillingSettings = {
+  institutionName: string;
+  legalName: string;
+  tagline: string;
+  address: string;
+  phone: string;
+  email: string;
+  website: string;
+  taxId: string;
+  currency: string;
+  vatEnabled: boolean;
+  vatRate: number;
+  vatIncluded: boolean;
+  serviceChargeRate: number;
+  defaultDiscountRate: number;
+  invoicePrefix: string;
+  nextInvoiceNumber: number;
+  receiptFooter: string;
+  showQrOnReceipt: boolean;
+  qrMode: 'invoice' | 'menu' | 'payment';
+  qrBaseUrl: string;
+  acceptedPayments: {
+    mobile: boolean;
+    cash: boolean;
+    card: boolean;
+  };
+};
+
 app.prepare().then(() => {
   const server = express();
   const httpServer = createServer(server);
   const io = new Server(httpServer, {
     cors: { origin: '*' },
   });
+
+  // Paramètres de facturation configurables depuis l'Admin
+  let billingSettings: BillingSettings = {
+    institutionName: 'Tabléo Bistro',
+    legalName: 'Tabléo Hospitality SARL',
+    tagline: 'Restauration, café & accueil sur mesure',
+    address: '12 Avenue des Arts, Centre-Ville',
+    phone: '+237 6 90 00 00 00',
+    email: 'facturation@tableo.app',
+    website: 'https://tableo.app',
+    taxId: 'M012600045892A',
+    currency: 'FCFA',
+    vatEnabled: true,
+    vatRate: 19.25,
+    vatIncluded: true,
+    serviceChargeRate: 0,
+    defaultDiscountRate: 0,
+    invoicePrefix: 'TB',
+    nextInvoiceNumber: 2050,
+    receiptFooter: 'Merci pour votre visite ! Scannez le QR code pour retrouver votre reçu.',
+    showQrOnReceipt: true,
+    qrMode: 'invoice',
+    qrBaseUrl: 'https://tableo.app',
+    acceptedPayments: {
+      mobile: true,
+      cash: true,
+      card: true,
+    },
+  };
 
   // Serveurs disponibles
   const servers: ServerStaff[] = [
@@ -75,13 +132,13 @@ app.prepare().then(() => {
     { id: 'T12', label: 'Table 12', zone: 'Terrasse', seats: 4, status: 'merged' },
   ];
 
-  // Menu MboaEATS — Prix en FCFA & images locales variées (0 lien externe cassé)
+  // Menu universel — visuels locaux variés
   let products: Product[] = [
     {
       id: 'p1',
-      sku: 'MB-G01',
+      sku: 'TB-G01',
       name: 'Poulet Braisé Royal',
-      description: 'Quart de poulet mariné aux épices du terroir, plantains caramélisés & sauce poivre vert de Penja.',
+      description: 'Quart de poulet mariné aux épices douces, plantains caramélisés & sauce poivre vert.',
       category: 'grillades',
       price: 4500,
       originalPrice: 5200,
@@ -92,15 +149,15 @@ app.prepare().then(() => {
       course: 'Plat principal',
       options: [
         { name: 'Extra Plantains', price: 500 },
-        { name: 'Sauce Piment Fort', price: 0 },
-        { name: 'Bâton de Manioc', price: 400 },
+        { name: 'Sauce Pimentée', price: 0 },
+        { name: 'Garniture Supplémentaire', price: 400 },
       ],
     },
     {
       id: 'p2',
-      sku: 'MB-G02',
-      name: 'Poisson Braisé Bar',
-      description: 'Bar entier grillé au charbon, épices njansang & citron vert avec accompagnement au choix.',
+      sku: 'TB-G02',
+      name: 'Bar Grillé aux Herbes',
+      description: 'Poisson entier grillé à la flamme, herbes aromatiques & citron vert avec accompagnement.',
       category: 'grillades',
       price: 6500,
       badge: 'Chef',
@@ -109,16 +166,16 @@ app.prepare().then(() => {
       ticketType: 'KOT',
       course: 'Plat principal',
       options: [
-        { name: 'Extra Piment Vert', price: 0 },
+        { name: 'Sauce Vierge', price: 0 },
         { name: 'Frites de Plantain', price: 700 },
-        { name: 'Miondo (2 pcs)', price: 500 },
+        { name: 'Légumes Grillés', price: 500 },
       ],
     },
     {
       id: 'p3',
-      sku: 'MB-G03',
-      name: 'Brochettes Soya Bœuf',
-      description: 'Brochettes de bœuf tendre enrobées de kankankan maison, oignons rouges & tomates grillées.',
+      sku: 'TB-G03',
+      name: 'Brochettes Épicées Bœuf',
+      description: 'Brochettes de bœuf tendre marinées maison, oignons rouges & tomates rôties.',
       category: 'grillades',
       price: 3000,
       stock: 8,
@@ -126,15 +183,15 @@ app.prepare().then(() => {
       ticketType: 'KOT',
       course: 'Entrée',
       options: [
-        { name: 'Extra Kankankan', price: 200 },
+        { name: 'Assaisonnement Fort', price: 200 },
         { name: 'Sans piment', price: 0 },
       ],
     },
     {
       id: 'p4',
-      sku: 'MB-B01',
-      name: 'Double Smash Mboa',
-      description: 'Double steak grillé, cheddar fondant, oignons caramélisés, sauce maison & frites aloco.',
+      sku: 'TB-B01',
+      name: 'Double Smash Signature',
+      description: 'Double steak saisi, cheddar fondant, oignons caramélisés, sauce maison & aloco.',
       category: 'burger',
       price: 4200,
       originalPrice: 5000,
@@ -151,9 +208,9 @@ app.prepare().then(() => {
     },
     {
       id: 'p5',
-      sku: 'MB-B02',
-      name: 'Burger Plantain Signature',
-      description: 'Pain brioché sésame, steak bœuf braisé, rondelles de plantain mûr & mayonnaise épicée.',
+      sku: 'TB-B02',
+      name: 'Burger Doré Plantain',
+      description: 'Pain brioché sésame, steak grillé, rondelles de plantain mûr & sauce épicée douce.',
       category: 'burger',
       price: 3800,
       stock: 22,
@@ -167,9 +224,9 @@ app.prepare().then(() => {
     },
     {
       id: 'p6',
-      sku: 'MB-W01',
-      name: 'Wrap Suya Bœuf',
-      description: 'Galette grillée garnie de bœuf suya, avocat frais, chou croquant & sauce yaourt aux herbes.',
+      sku: 'TB-W01',
+      name: 'Wrap Bœuf Grillé',
+      description: 'Galette toastée garnie de bœuf épicé, avocat frais, chou croquant & sauce yaourt.',
       category: 'wrap',
       price: 3500,
       badge: 'Populaire',
@@ -180,14 +237,14 @@ app.prepare().then(() => {
       options: [
         { name: 'Extra Avocat', price: 500 },
         { name: 'Fromage fondu', price: 400 },
-        { name: 'Piment doux', price: 0 },
+        { name: 'Sans sauce', price: 0 },
       ],
     },
     {
       id: 'p7',
-      sku: 'MB-W02',
-      name: 'Tacos Grillades Mixte',
-      description: 'Poulet braisé et bœuf soya dans une tortilla toastée avec sauce fromagère crémeuse.',
+      sku: 'TB-W02',
+      name: 'Tacos Duo Grillades',
+      description: 'Poulet mariné et bœuf grillé dans une tortilla dorée avec crème fromagère.',
       category: 'wrap',
       price: 3900,
       stock: 19,
@@ -201,22 +258,22 @@ app.prepare().then(() => {
     },
     {
       id: 'p8',
-      sku: 'MB-S01',
-      name: 'Alloco Doré & Sauce',
-      description: 'Bananes plantains mûres frites croustillantes servies avec une sauce tomate pimentée.',
+      sku: 'TB-S01',
+      name: 'Alloco Doré Maison',
+      description: 'Bananes plantains mûres frites croustillantes servies avec une sauce tomate relevée.',
       category: 'side',
       price: 1500,
       stock: 48,
       image: '/images/item_alloco_dore.jpg',
       ticketType: 'KOT',
       course: 'Entrée',
-      options: [{ name: 'Sauce Piment Maison', price: 0 }],
+      options: [{ name: 'Sauce Douce', price: 0 }],
     },
     {
       id: 'p9',
-      sku: 'MB-S02',
+      sku: 'TB-S02',
       name: 'Plantains Sauce Poivre',
-      description: 'Tranches de plantain caramélisées nappées de notre émulsion au poivre vert de Penja.',
+      description: 'Tranches de plantain caramélisées nappées d’une émulsion crémeuse au poivre vert.',
       category: 'side',
       price: 1800,
       stock: 7,
@@ -227,9 +284,9 @@ app.prepare().then(() => {
     },
     {
       id: 'p10',
-      sku: 'MB-S03',
-      name: 'Salade Poivrons Grillés',
-      description: 'Poivrons tricolores croquants, oignons rouges marinés, persil frais & filet de citron vert.',
+      sku: 'TB-S03',
+      name: 'Salade Poivrons Rôtis',
+      description: 'Poivrons tricolores croquants, oignons rouges marinés, persil frais & citron vert.',
       category: 'side',
       price: 2000,
       stock: 25,
@@ -240,9 +297,9 @@ app.prepare().then(() => {
     },
     {
       id: 'p11',
-      sku: 'MB-S04',
-      name: 'Coleslaw Épicé Maison',
-      description: 'Chou violet et blanc émincé finement, carottes fraîches & crème citronnée légère.',
+      sku: 'TB-S04',
+      name: 'Coleslaw Frais Maison',
+      description: 'Chou violet et blanc finement émincé, carottes croquantes & crème citronnée légère.',
       category: 'side',
       price: 1500,
       stock: 30,
@@ -253,9 +310,9 @@ app.prepare().then(() => {
     },
     {
       id: 'p12',
-      sku: 'MB-S05',
-      name: 'Salade Fraîcheur Douala',
-      description: 'Mélange croquant de crudités de saison, avocat mûr & agrumes pressés.',
+      sku: 'TB-S05',
+      name: 'Salade Fraîcheur Jardin',
+      description: 'Mélange croquant de crudités de saison, avocat mûr & vinaigrette aux agrumes.',
       category: 'side',
       price: 2200,
       stock: 16,
@@ -266,8 +323,8 @@ app.prepare().then(() => {
     },
     {
       id: 'p13',
-      sku: 'MB-D01',
-      name: 'Foléré Glacé (Bissap)',
+      sku: 'TB-D01',
+      name: 'Infusion Hibiscus Glacée',
       description: 'Infusion artisanale de fleurs d’hibiscus, menthe fraîche & pointe de vanille.',
       category: 'drink',
       price: 1200,
@@ -283,9 +340,9 @@ app.prepare().then(() => {
     },
     {
       id: 'p14',
-      sku: 'MB-D02',
+      sku: 'TB-D02',
       name: 'Gingembre Passion',
-      description: 'Jus de gingembre pressé à froid, fruit de la passion frais & rondelle de citron vert.',
+      description: 'Jus de gingembre pressé à froid, fruit de la passion frais & citron vert.',
       category: 'drink',
       price: 1500,
       stock: 52,
@@ -299,9 +356,9 @@ app.prepare().then(() => {
     },
     {
       id: 'p15',
-      sku: 'MB-D03',
-      name: 'Duo Cocktails Sans Alcool',
-      description: 'Coffret dégustation réunissant un Foléré glacé et un Gingembre Passion frais.',
+      sku: 'TB-D03',
+      name: 'Duo Mocktails Fraîcheur',
+      description: 'Assortiment dégustation réunissant notre infusion hibiscus et notre gingembre passion.',
       category: 'drink',
       price: 2400,
       originalPrice: 2700,
@@ -314,12 +371,12 @@ app.prepare().then(() => {
     },
     {
       id: 'p16',
-      sku: 'MB-DS1',
-      name: 'Brownie Cacao Cameroun',
-      description: 'Brownie fondant au chocolat noir 70% du Cameroun parsemé de grué de cacao torréfié.',
+      sku: 'TB-DS1',
+      name: 'Brownie Cacao Intense',
+      description: 'Brownie fondant au chocolat noir 70% parsemé de grué de cacao torréfié.',
       category: 'dessert',
       price: 2500,
-      badge: 'Coup de cœur',
+      badge: 'Favori',
       stock: 18,
       image: '/images/item_brownie_cacao.jpg',
       ticketType: 'KOT',
@@ -328,9 +385,9 @@ app.prepare().then(() => {
     },
     {
       id: 'p17',
-      sku: 'MB-DS2',
+      sku: 'TB-DS2',
       name: 'Milkshake Vanille Caramel',
-      description: 'Onctueux milkshake à la vanille bourbon, chantilly légère & filet de caramel beurre salé.',
+      description: 'Onctueux milkshake à la vanille bourbon, chantilly légère & filet de caramel.',
       category: 'dessert',
       price: 2200,
       stock: 21,
@@ -341,7 +398,7 @@ app.prepare().then(() => {
     },
     {
       id: 'p18',
-      sku: 'MB-DS3',
+      sku: 'TB-DS3',
       name: 'Combo Pause Gourmande',
       description: 'Notre brownie cacao intense accompagné de son milkshake vanille caramel.',
       category: 'dessert',
@@ -356,7 +413,6 @@ app.prepare().then(() => {
     },
   ];
 
-  // Sélection intelligente du serveur libre ayant le moins de commandes actives
   const pickAvailableServer = (preferredServerId?: string): ServerStaff | null => {
     if (preferredServerId) {
       const explicit = servers.find((s) => s.id === preferredServerId);
@@ -367,7 +423,6 @@ app.prepare().then(() => {
     const pool = availableList.length > 0 ? availableList : servers;
     if (pool.length === 0) return null;
 
-    // Charge actuelle = commandes 'finished' attribuées non encore servies
     const workload = pool.map((srv) => ({
       server: srv,
       activeCount: orders.filter(
@@ -381,25 +436,25 @@ app.prepare().then(() => {
     return leastBusy[Math.floor(Math.random() * leastBusy.length)].server;
   };
 
-  // Commandes initiales réalistes
   let orders: any[] = [
     {
-      id: 'MB-2041',
+      id: 'TB-2041',
       tableId: 'T1',
       zone: 'Salle principale',
       guestCount: 3,
       customerName: 'Famille Kamdem',
       customerPhone: '677 12 34 56',
-      remarks: 'Bien cuit pour le poulet, piment à part.',
+      remarks: 'Bien cuit pour le poulet, sauce à part.',
       assignedServerId: 's1',
       assignedServerName: 'Éric Mballa',
       items: [
         { productId: 'p1', name: 'Poulet Braisé Royal', price: 4500, quantity: 2, image: '/images/item_poulet_braise.jpg', ticketType: 'KOT', course: 'Plat principal', guestNumber: 1, selectedOptions: [{ name: 'Extra Plantains', price: 500 }] },
-        { productId: 'p13', name: 'Foléré Glacé (Bissap)', price: 1200, quantity: 3, image: '/images/item_bissap_glace.jpg', ticketType: 'BOT', course: 'Boisson', guestNumber: 2 },
+        { productId: 'p13', name: 'Infusion Hibiscus Glacée', price: 1200, quantity: 3, image: '/images/item_bissap_glace.jpg', ticketType: 'BOT', course: 'Boisson', guestNumber: 2 },
       ],
       subtotal: 12600,
       discount: 0,
-      tax: 0,
+      serviceCharge: 0,
+      tax: Math.round(12600 - 12600 / 1.1925),
       total: 12600,
       status: 'finished',
       paymentMethod: 'mobile',
@@ -409,7 +464,7 @@ app.prepare().then(() => {
       finishedAt: new Date(Date.now() - 1000 * 60 * 2).toISOString(),
     },
     {
-      id: 'MB-2042',
+      id: 'TB-2042',
       tableId: 'T5',
       zone: 'Terrasse',
       guestCount: 2,
@@ -418,12 +473,13 @@ app.prepare().then(() => {
       assignedServerId: 's2',
       assignedServerName: 'Clarisse Ngono',
       items: [
-        { productId: 'p2', name: 'Poisson Braisé Bar', price: 6500, quantity: 1, image: '/images/item_poisson_braise.jpg', ticketType: 'KOT', course: 'Plat principal', guestNumber: 1 },
+        { productId: 'p2', name: 'Bar Grillé aux Herbes', price: 6500, quantity: 1, image: '/images/item_poisson_braise.jpg', ticketType: 'KOT', course: 'Plat principal', guestNumber: 1 },
         { productId: 'p14', name: 'Gingembre Passion', price: 1500, quantity: 2, image: '/images/item_gingembre_passion.jpg', ticketType: 'BOT', course: 'Boisson', guestNumber: 2 },
       ],
       subtotal: 9500,
       discount: 0,
-      tax: 0,
+      serviceCharge: 0,
+      tax: Math.round(9500 - 9500 / 1.1925),
       total: 9500,
       status: 'finished',
       paymentMethod: 'card',
@@ -433,7 +489,7 @@ app.prepare().then(() => {
       finishedAt: new Date(Date.now() - 1000 * 60 * 4).toISOString(),
     },
     {
-      id: 'MB-2043',
+      id: 'TB-2043',
       tableId: 'T3',
       zone: 'Salle principale',
       guestCount: 2,
@@ -441,12 +497,13 @@ app.prepare().then(() => {
       assignedServerId: null,
       assignedServerName: null,
       items: [
-        { productId: 'p4', name: 'Double Smash Mboa', price: 4200, quantity: 2, image: '/images/item_burger_smash.jpg', ticketType: 'KOT', course: 'Plat principal', guestNumber: 1 },
-        { productId: 'p8', name: 'Alloco Doré & Sauce', price: 1500, quantity: 1, image: '/images/item_alloco_dore.jpg', ticketType: 'KOT', course: 'Entrée', guestNumber: 2 },
+        { productId: 'p4', name: 'Double Smash Signature', price: 4200, quantity: 2, image: '/images/item_burger_smash.jpg', ticketType: 'KOT', course: 'Plat principal', guestNumber: 1 },
+        { productId: 'p8', name: 'Alloco Doré Maison', price: 1500, quantity: 1, image: '/images/item_alloco_dore.jpg', ticketType: 'KOT', course: 'Entrée', guestNumber: 2 },
       ],
       subtotal: 9900,
       discount: 0,
-      tax: 0,
+      serviceCharge: 0,
+      tax: Math.round(9900 - 9900 / 1.1925),
       total: 9900,
       status: 'preparing',
       paymentMethod: 'cash',
@@ -455,21 +512,22 @@ app.prepare().then(() => {
       createdAt: new Date(Date.now() - 1000 * 60 * 7).toISOString(),
     },
     {
-      id: 'MB-2044',
+      id: 'TB-2044',
       tableId: 'T7',
       zone: 'Terrasse',
       guestCount: 4,
-      customerName: 'Table Entreprise',
+      customerName: 'Table Équipe',
       remarks: 'Sans oignons sur 1 wrap.',
       assignedServerId: null,
       assignedServerName: null,
       items: [
-        { productId: 'p6', name: 'Wrap Suya Bœuf', price: 3500, quantity: 2, image: '/images/item_wrap_suya.jpg', ticketType: 'KOT', course: 'Plat principal', guestNumber: 1 },
-        { productId: 'p3', name: 'Brochettes Soya Bœuf', price: 3000, quantity: 2, image: '/images/item_soya_brochettes.jpg', ticketType: 'KOT', course: 'Entrée', guestNumber: 3 },
+        { productId: 'p6', name: 'Wrap Bœuf Grillé', price: 3500, quantity: 2, image: '/images/item_wrap_suya.jpg', ticketType: 'KOT', course: 'Plat principal', guestNumber: 1 },
+        { productId: 'p3', name: 'Brochettes Épicées Bœuf', price: 3000, quantity: 2, image: '/images/item_soya_brochettes.jpg', ticketType: 'KOT', course: 'Entrée', guestNumber: 3 },
       ],
       subtotal: 13000,
       discount: 0,
-      tax: 0,
+      serviceCharge: 0,
+      tax: Math.round(13000 - 13000 / 1.1925),
       total: 13000,
       status: 'pending',
       paymentMethod: 'mobile',
@@ -478,7 +536,7 @@ app.prepare().then(() => {
       createdAt: new Date(Date.now() - 1000 * 60 * 3).toISOString(),
     },
     {
-      id: 'MB-2045',
+      id: 'TB-2045',
       tableId: 'T8',
       zone: 'Salon VIP',
       guestCount: 5,
@@ -487,12 +545,13 @@ app.prepare().then(() => {
       assignedServerName: 'Boris Tchamba',
       items: [
         { productId: 'p1', name: 'Poulet Braisé Royal', price: 4500, quantity: 2, image: '/images/item_poulet_braise.jpg', ticketType: 'KOT', course: 'Plat principal' },
-        { productId: 'p16', name: 'Brownie Cacao Cameroun', price: 2500, quantity: 2, image: '/images/item_brownie_cacao.jpg', ticketType: 'KOT', course: 'Dessert' },
-        { productId: 'p15', name: 'Duo Cocktails Sans Alcool', price: 2400, quantity: 2, image: '/images/dish_tropical_drink_1798203860229.jpg', ticketType: 'BOT', course: 'Boisson' },
+        { productId: 'p16', name: 'Brownie Cacao Intense', price: 2500, quantity: 2, image: '/images/item_brownie_cacao.jpg', ticketType: 'KOT', course: 'Dessert' },
+        { productId: 'p15', name: 'Duo Mocktails Fraîcheur', price: 2400, quantity: 2, image: '/images/dish_tropical_drink_1798203860229.jpg', ticketType: 'BOT', course: 'Boisson' },
       ],
       subtotal: 18800,
       discount: 0,
-      tax: 0,
+      serviceCharge: 0,
+      tax: Math.round(18800 - 18800 / 1.1925),
       total: 18800,
       status: 'served',
       paymentMethod: 'card',
@@ -502,36 +561,13 @@ app.prepare().then(() => {
       finishedAt: new Date(Date.now() - 1000 * 60 * 28).toISOString(),
       servedAt: new Date(Date.now() - 1000 * 60 * 24).toISOString(),
     },
-    {
-      id: 'MB-2046',
-      tableId: 'EMP',
-      zone: 'Comptoir',
-      guestCount: 1,
-      customerName: 'Patrick Biya',
-      assignedServerId: 's4',
-      assignedServerName: 'Sonia Fopa',
-      items: [
-        { productId: 'p7', name: 'Tacos Grillades Mixte', price: 3900, quantity: 1, image: '/images/dish_suya_wrap_1798203858506.jpg', ticketType: 'KOT', course: 'Plat principal' },
-        { productId: 'p17', name: 'Milkshake Vanille Caramel', price: 2200, quantity: 1, image: '/images/item_milkshake_vanille.jpg', ticketType: 'BOT', course: 'Dessert' },
-      ],
-      subtotal: 6100,
-      discount: 0,
-      tax: 0,
-      total: 6100,
-      status: 'served',
-      paymentMethod: 'mobile',
-      paymentStatus: 'paid',
-      orderType: 'takeaway',
-      createdAt: new Date(Date.now() - 1000 * 60 * 65).toISOString(),
-    },
   ];
 
-  // Socket.io
   io.on('connection', (socket) => {
-    socket.emit('init', { orders, products, tables, servers });
+    socket.emit('init', { orders, products, tables, servers, billingSettings });
 
     socket.on('new_order', (order) => {
-      const id = `MB-${Math.floor(2050 + orders.length * 3 + Math.random() * 10)}`;
+      const id = `${billingSettings.invoicePrefix}-${billingSettings.nextInvoiceNumber++}`;
       const newOrder = {
         ...order,
         id,
@@ -541,7 +577,6 @@ app.prepare().then(() => {
         createdAt: new Date().toISOString(),
       };
 
-      // Décrémenter le stock produit
       (newOrder.items || []).forEach((item: any) => {
         const product = products.find((p) => p.id === item.productId);
         if (product) {
@@ -549,7 +584,6 @@ app.prepare().then(() => {
         }
       });
 
-      // Mettre à jour le statut de la table si sur place
       if (newOrder.orderType === 'dine_in' && newOrder.tableId) {
         const table = tables.find((t) => t.id === newOrder.tableId);
         if (table) {
@@ -559,8 +593,11 @@ app.prepare().then(() => {
       }
 
       orders.unshift(newOrder);
+      // Accusé de réception privé pour la tablette émettrice
+      socket.emit('order_created_ack', newOrder);
       io.emit('order_added', newOrder);
       io.emit('products_updated', products);
+      io.emit('billing_updated', billingSettings);
     });
 
     socket.on('update_order_status', ({ orderId, status, serverId }) => {
@@ -569,7 +606,6 @@ app.prepare().then(() => {
 
       order.status = status;
 
-      // Quand la cuisine termine la commande : attribution auto au serveur libre le moins chargé
       if (status === 'finished') {
         order.finishedAt = new Date().toISOString();
         if (!order.assignedServerId || serverId) {
@@ -583,7 +619,6 @@ app.prepare().then(() => {
 
       if (status === 'served') {
         order.servedAt = new Date().toISOString();
-        // Libère la table uniquement si plus aucune commande active pour cette table
         const stillActive = orders.some(
           (o) => o.tableId === order.tableId && o.status !== 'served'
         );
@@ -625,14 +660,32 @@ app.prepare().then(() => {
       }
     });
 
-    // CRUD Produits
+    socket.on('update_billing_settings', (settings: BillingSettings) => {
+      billingSettings = {
+        ...billingSettings,
+        ...settings,
+        acceptedPayments: {
+          ...billingSettings.acceptedPayments,
+          ...(settings.acceptedPayments || {}),
+        },
+      };
+      io.emit('billing_updated', billingSettings);
+    });
+
     socket.on('add_product', (product) => {
       const newProduct: Product = {
         ...product,
         id: `p${Date.now()}`,
-        sku: product.sku || `MB-${Math.floor(100 + Math.random() * 900)}`,
+        sku: product.sku || `TB-${Math.floor(100 + Math.random() * 900)}`,
         ticketType: product.category === 'drink' ? 'BOT' : 'KOT',
-        course: product.category === 'drink' ? 'Boisson' : product.category === 'dessert' ? 'Dessert' : product.category === 'side' ? 'Entrée' : 'Plat principal',
+        course:
+          product.category === 'drink'
+            ? 'Boisson'
+            : product.category === 'dessert'
+              ? 'Dessert'
+              : product.category === 'side'
+                ? 'Entrée'
+                : 'Plat principal',
       };
       products.unshift(newProduct);
       io.emit('products_updated', products);
@@ -656,13 +709,12 @@ app.prepare().then(() => {
     });
   });
 
-  // Next.js handler
   server.all(/.*/, (req, res) => {
     const parsedUrl = parse(req.url!, true);
     handle(req, res, parsedUrl);
   });
 
   httpServer.listen(port, () => {
-    console.log(`> MboaEATS ready on http://${hostname}:${port}`);
+    console.log(`> Tabléo ready on http://${hostname}:${port}`);
   });
 });

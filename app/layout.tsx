@@ -11,20 +11,23 @@ const lato = Lato({
 });
 
 export const metadata: Metadata = {
-  title: 'MboaEATS — Plateforme de commande & gestion pour restaurants',
+  title: 'Tabléo — Plateforme universelle de commande & gestion',
   description:
-    'Système complet de gestion restaurant sans commission : commande sur tablette et QR, écran cuisine (KDS), suivi serveur en temps réel, gestion de tables et tableau de bord.',
+    'Solution tout-en-un pour restaurants, cafés, hôtels, lounges et cantines : tables 3D interactives, commande privée sur tablette, cuisine KDS, serveurs, facturation TVA et QR codes.',
   openGraph: {
-    title: 'MboaEATS — Commande & Gestion Restaurant',
+    title: 'Tabléo — Commande & Gestion Universelle',
     description:
-      'La plateforme camerounaise de gestion de restaurant tout-en-un : salle, cuisine, tablettes clients et pilotage analytique.',
+      'Simplifiez l’accueil, la prise de commande, la facturation et le service en salle pour tout type d’établissement.',
   },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fr" className={lato.variable}>
-      <body className="font-sans bg-[#F7F8F7] text-[#142019] antialiased selection:bg-[#007A5E]/15 selection:text-[#007A5E]" suppressHydrationWarning>
+      <body
+        className="font-sans bg-[#FAF9FD] text-[#1F1830] antialiased selection:bg-[#7C5CBF]/20 selection:text-[#5B3E9E]"
+        suppressHydrationWarning
+      >
         {children}
       </body>
     </html>
