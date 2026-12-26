@@ -102,10 +102,13 @@ export default function AdminSettings() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ dataUrl }),
-      });
-      if (!res.ok) throw new Error('Téléversement refusé');
-      const data = await res.json();
-      setDraft((prev) => ({ ...prev, logoUrl: data.url }));
+      }).catch(() => null);
+      if (res && res.ok) {
+        const data = await res.json();
+        setDraft((prev) => ({ ...prev, logoUrl: data.url }));
+      } else {
+        setDraft((prev) => ({ ...prev, logoUrl: dataUrl }));
+      }
       showToast('Logo importé ! Cliquez sur Enregistrer pour publier.', 'success');
     } catch {
       showToast("Erreur lors de l'import du logo", 'warning');

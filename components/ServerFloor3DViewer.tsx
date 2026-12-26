@@ -194,7 +194,7 @@ export default function ServerFloor3DViewer({
     renderer.toneMappingExposure = 1.08;
     renderer.setPixelRatio(profile.pixelRatio);
     renderer.shadowMap.enabled = profile.enableShadows;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
     renderer.setSize(width, height);
     container.appendChild(renderer.domElement);
 

@@ -1543,6 +1543,10 @@ app.prepare().then(() => {
   server.use(express.json({ limit: '6mb' }));
   server.use('/uploads', express.static(UPLOADS_DIR));
 
+  server.get('/api/realtime-status', (_req, res) => {
+    res.json({ socket: true });
+  });
+
   server.post('/api/upload', (req, res) => {
     try {
       const { dataUrl } = req.body || {};

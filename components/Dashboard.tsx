@@ -272,15 +272,17 @@ export default function Dashboard() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ dataUrl }),
-      });
+      }).catch(() => null);
 
-      if (!res.ok) {
+      if (res && res.ok) {
+        const data = await res.json();
+        setFormData((prev) => ({ ...prev, image: data.url }));
+      } else if (res && (res.status === 400 || res.status === 413)) {
         const err = await res.json().catch(() => ({}));
         throw new Error(err.error || 'Échec de téléversement.');
+      } else {
+        setFormData((prev) => ({ ...prev, image: dataUrl }));
       }
-
-      const data = await res.json();
-      setFormData((prev) => ({ ...prev, image: data.url }));
     } catch (err: any) {
       setUploadError(err.message || "Erreur lors de l'import de l'image.");
     } finally {

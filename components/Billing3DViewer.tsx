@@ -167,7 +167,7 @@ export default function Billing3DViewer({
     renderer.toneMappingExposure = 1.1;
     renderer.setPixelRatio(profile.pixelRatio);
     renderer.shadowMap.enabled = profile.enableShadows;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
     renderer.setSize(width, height);
     container.appendChild(renderer.domElement);
 
