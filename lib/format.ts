@@ -1,9 +1,72 @@
+export interface CurrencyMeta {
+  code: string;
+  symbol: string;
+  label: string;
+  region: 'Afrique centrale (CEMAC)' | 'Afrique de l’Ouest (UEMOA & CEDEAO)' | 'Autres marchés africains' | 'International';
+  decimals: number;
+  position: 'after' | 'before';
+}
+
+export const CURRENCIES: CurrencyMeta[] = [
+  // Afrique centrale (CEMAC) & Cameroun en premier
+  { code: 'XAF', symbol: 'FCFA', label: 'FCFA (CEMAC · Cameroun, Gabon, Tchad, Congo, RCA, Guinée éq.)', region: 'Afrique centrale (CEMAC)', decimals: 0, position: 'after' },
+  // Afrique de l'Ouest (UEMOA & CEDEAO)
+  { code: 'XOF', symbol: 'FCFA (XOF)', label: 'Franc CFA UEMOA (Sénégal, Côte d’Ivoire, Mali, Burkina, Bénin, Togo, Niger, Guinée-Bissau)', region: 'Afrique de l’Ouest (UEMOA & CEDEAO)', decimals: 0, position: 'after' },
+  { code: 'NGN', symbol: '₦', label: 'Naira nigérian (NGN · Nigeria)', region: 'Afrique de l’Ouest (UEMOA & CEDEAO)', decimals: 2, position: 'before' },
+  { code: 'GHS', symbol: 'GH₵', label: 'Cedi ghanéen (GHS · Ghana)', region: 'Afrique de l’Ouest (UEMOA & CEDEAO)', decimals: 2, position: 'before' },
+  { code: 'GNF', symbol: 'GNF', label: 'Franc guinéen (GNF · Guinée)', region: 'Afrique de l’Ouest (UEMOA & CEDEAO)', decimals: 0, position: 'after' },
+  { code: 'SLE', symbol: 'Le', label: 'Leone (SLE · Sierra Leone)', region: 'Afrique de l’Ouest (UEMOA & CEDEAO)', decimals: 2, position: 'after' },
+  { code: 'LRD', symbol: 'L$', label: 'Dollar libérien (LRD · Libéria)', region: 'Afrique de l’Ouest (UEMOA & CEDEAO)', decimals: 2, position: 'before' },
+  { code: 'GMD', symbol: 'D', label: 'Dalasi (GMD · Gambie)', region: 'Afrique de l’Ouest (UEMOA & CEDEAO)', decimals: 2, position: 'after' },
+  { code: 'CVE', symbol: 'Esc', label: 'Escudo cap-verdien (CVE · Cap-Vert)', region: 'Afrique de l’Ouest (UEMOA & CEDEAO)', decimals: 2, position: 'after' },
+  { code: 'MRU', symbol: 'UM', label: 'Ouguiya (MRU · Mauritanie)', region: 'Afrique de l’Ouest (UEMOA & CEDEAO)', decimals: 2, position: 'after' },
+  // Autres marchés africains
+  { code: 'CDF', symbol: 'FC', label: 'Franc congolais (CDF · RD Congo)', region: 'Autres marchés africains', decimals: 0, position: 'after' },
+  { code: 'KES', symbol: 'KSh', label: 'Shilling kényan (KES · Kenya)', region: 'Autres marchés africains', decimals: 2, position: 'before' },
+  { code: 'MAD', symbol: 'DH', label: 'Dirham marocain (MAD · Maroc)', region: 'Autres marchés africains', decimals: 2, position: 'after' },
+  { code: 'TND', symbol: 'DT', label: 'Dinar tunisien (TND · Tunisie)', region: 'Autres marchés africains', decimals: 3, position: 'after' },
+  { code: 'DZD', symbol: 'DA', label: 'Dinar algérien (DZD · Algérie)', region: 'Autres marchés africains', decimals: 2, position: 'after' },
+  { code: 'ZAR', symbol: 'R', label: 'Rand sud-africain (ZAR · Afrique du Sud)', region: 'Autres marchés africains', decimals: 2, position: 'before' },
+  { code: 'EGP', symbol: 'E£', label: 'Livre égyptienne (EGP · Égypte)', region: 'Autres marchés africains', decimals: 2, position: 'before' },
+  // International (après l'Afrique)
+  { code: 'EUR', symbol: '€', label: 'Euro (EUR)', region: 'International', decimals: 2, position: 'after' },
+  { code: 'USD', symbol: '$', label: 'Dollar américain (USD)', region: 'International', decimals: 2, position: 'before' },
+];
+
+export function getCurrencyMeta(currency?: string): CurrencyMeta {
+  const key = (currency || 'FCFA').trim();
+  const byExact = CURRENCIES.find(
+    (c) => c.code.toLowerCase() === key.toLowerCase() || c.symbol.toLowerCase() === key.toLowerCase()
+  );
+  if (byExact) return byExact;
+  if (key === 'FCFA') return CURRENCIES[0];
+  if (key === 'XOF' || key === 'CFA') return CURRENCIES[1];
+  if (key === '€') return CURRENCIES.find((c) => c.code === 'EUR')!;
+  if (key === '$') return CURRENCIES.find((c) => c.code === 'USD')!;
+  return {
+    code: key,
+    symbol: key,
+    label: key,
+    region: 'Autres marchés africains',
+    decimals: 0,
+    position: 'after',
+  };
+}
+
+export function roundForCurrency(amount: number, currency: string = 'FCFA'): number {
+  const meta = getCurrencyMeta(currency);
+  const factor = Math.pow(10, meta.decimals);
+  return Math.round((Number.isFinite(amount) ? amount : 0) * factor) / factor;
+}
+
 export function formatMoney(amount: number, currency: string = 'FCFA'): string {
-  const rounded = Math.round(amount).toLocaleString('fr-FR');
-  if (currency === '€' || currency === '$') {
-    return `${amount.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${currency}`;
-  }
-  return `${rounded} ${currency}`;
+  const meta = getCurrencyMeta(currency);
+  const safe = Number.isFinite(amount) ? amount : 0;
+  const formatted = safe.toLocaleString('fr-FR', {
+    minimumFractionDigits: meta.decimals,
+    maximumFractionDigits: meta.decimals,
+  });
+  return meta.position === 'before' ? `${meta.symbol} ${formatted}` : `${formatted} ${meta.symbol}`;
 }
 
 export function formatFCFA(amount: number, currency: string = 'FCFA'): string {
@@ -33,6 +96,7 @@ export function computeTotals(params: {
   vatRate: number;
   vatIncluded: boolean;
   serviceChargeRate?: number;
+  currency?: string;
 }) {
   const {
     subtotal,
@@ -41,28 +105,29 @@ export function computeTotals(params: {
     vatRate,
     vatIncluded,
     serviceChargeRate = 0,
+    currency = 'FCFA',
   } = params;
 
-  const discount = Math.round((subtotal * Math.max(0, discountRate)) / 100);
-  const netAfterDiscount = Math.max(0, subtotal - discount);
-  const serviceCharge = Math.round((netAfterDiscount * Math.max(0, serviceChargeRate)) / 100);
+  const r = (val: number) => roundForCurrency(val, currency);
+  const safeSubtotal = r(subtotal);
+  const discount = r((safeSubtotal * Math.max(0, discountRate)) / 100);
+  const netAfterDiscount = r(Math.max(0, safeSubtotal - discount));
+  const serviceCharge = r((netAfterDiscount * Math.max(0, serviceChargeRate)) / 100);
 
   let tax = 0;
-  let total = netAfterDiscount + serviceCharge;
+  let total = r(netAfterDiscount + serviceCharge);
 
   if (vatEnabled && vatRate > 0) {
     if (vatIncluded) {
-      // TVA extraite d'un prix TTC
-      tax = Math.round(netAfterDiscount - netAfterDiscount / (1 + vatRate / 100));
-      total = netAfterDiscount + serviceCharge;
+      tax = r(netAfterDiscount - netAfterDiscount / (1 + vatRate / 100));
+      total = r(netAfterDiscount + serviceCharge);
     } else {
-      // TVA ajoutée sur prix HT
-      tax = Math.round((netAfterDiscount * vatRate) / 100);
-      total = netAfterDiscount + tax + serviceCharge;
+      tax = r((netAfterDiscount * vatRate) / 100);
+      total = r(netAfterDiscount + tax + serviceCharge);
     }
   }
 
-  return { subtotal, discount, serviceCharge, tax, total };
+  return { subtotal: safeSubtotal, discount, serviceCharge, tax, total };
 }
 
 export const CATEGORY_META: Record<
@@ -78,11 +143,15 @@ export const CATEGORY_META: Record<
   dessert: { label: 'Desserts', icon: 'fa-solid fa-ice-cream', ticketType: 'KOT' },
 };
 
-export function getCategoryIcon(category: string): string {
+export function getCategoryIcon(category: string, customList?: Array<{ id: string; icon: string }>): string {
+  const custom = customList?.find((c) => c.id === category);
+  if (custom) return custom.icon;
   return CATEGORY_META[category]?.icon || 'fa-solid fa-utensils';
 }
 
-export function getCategoryLabel(category: string): string {
+export function getCategoryLabel(category: string, customList?: Array<{ id: string; label: string }>): string {
+  const custom = customList?.find((c) => c.id === category);
+  if (custom) return custom.label;
   return CATEGORY_META[category]?.label || category;
 }
 
@@ -101,21 +170,96 @@ export const ORDER_STATUS_META: Record<
     label: 'En préparation',
     short: 'Cuisine',
     icon: 'fa-solid fa-fire-burner',
-    className: 'bg-[#F2EDFC] text-[#6343A8]',
-    dot: 'bg-[#7C5CBF]',
+    className: 'bg-[#FBF1E8] text-[#A85816]',
+    dot: 'bg-[#CA6E20]',
   },
   finished: {
     label: 'Prête à servir',
     short: 'Prête',
     icon: 'fa-solid fa-bell-concierge',
-    className: 'bg-[#E8F7F4] text-[#0A7E68]',
-    dot: 'bg-[#0E9F84]',
+    className: 'bg-[#E8F1F4] text-[#153A47]',
+    dot: 'bg-[#1E4E5F]',
   },
   served: {
     label: 'Servie',
     short: 'Servie',
     icon: 'fa-solid fa-circle-check',
-    className: 'bg-[#F2F0F7] text-[#5B5270]',
-    dot: 'bg-[#8E84A5]',
+    className: 'bg-[#F4EFE9] text-[#615247]',
+    dot: 'bg-[#938275]',
   },
+};
+
+export const PAYMENT_PROVIDER_META: Record<
+  string,
+  { label: string; short: string; icon: string; badgeClass: string; color: string }
+> = {
+  orange_money: {
+    label: 'Orange Money',
+    short: 'Orange Money',
+    icon: 'fa-solid fa-mobile-screen',
+    badgeClass: 'bg-[#FFF0E6] text-[#C24F00]',
+    color: '#FF6A00',
+  },
+  mtn_momo: {
+    label: 'MTN MoMo',
+    short: 'MTN MoMo',
+    icon: 'fa-solid fa-mobile-screen',
+    badgeClass: 'bg-[#FEF6E4] text-[#8A6100]',
+    color: '#D99B26',
+  },
+  card: {
+    label: 'Carte bancaire',
+    short: 'Carte',
+    icon: 'fa-regular fa-credit-card',
+    badgeClass: 'bg-[#FBF1E8] text-[#A85816]',
+    color: '#CA6E20',
+  },
+  cash: {
+    label: 'Espèces',
+    short: 'Espèces',
+    icon: 'fa-solid fa-money-bill-wave',
+    badgeClass: 'bg-[#E8F1F4] text-[#153A47]',
+    color: '#1E4E5F',
+  },
+};
+
+export function getPaymentLabel(method?: string, provider?: string): string {
+  if (provider && PAYMENT_PROVIDER_META[provider]) {
+    return PAYMENT_PROVIDER_META[provider].label;
+  }
+  if (method === 'mobile') return 'Mobile Money';
+  if (method === 'card') return 'Carte bancaire';
+  return 'Espèces';
+}
+
+export const PAYMENT_STATUS_META: Record<
+  string,
+  { label: string; className: string; icon: string }
+> = {
+  unpaid: {
+    label: 'À régler',
+    className: 'bg-[#F4EFE9] text-[#6B5B50]',
+    icon: 'fa-solid fa-clock',
+  },
+  awaiting_cashier: {
+    label: 'En attente Caisse',
+    className: 'bg-[#FEF6E4] text-[#9A6700]',
+    icon: 'fa-solid fa-hourglass-half',
+  },
+  paid: {
+    label: 'Validé Caisse',
+    className: 'bg-[#E8F1F4] text-[#153A47]',
+    icon: 'fa-solid fa-circle-check',
+  },
+};
+
+export const USER_ROLE_META: Record<
+  string,
+  { label: string; icon: string; badgeClass: string }
+> = {
+  admin: { label: 'Administrateur', icon: 'fa-solid fa-shield-halved', badgeClass: 'bg-[#231A14] text-white' },
+  cashier: { label: 'Caissier(ère)', icon: 'fa-solid fa-cash-register', badgeClass: 'bg-[#E8F1F4] text-[#153A47]' },
+  kitchen: { label: 'Chef / Cuisine', icon: 'fa-solid fa-fire-burner', badgeClass: 'bg-[#FEF6E4] text-[#9A6700]' },
+  server: { label: 'Serveur(se)', icon: 'fa-solid fa-bell-concierge', badgeClass: 'bg-[#FBF1E8] text-[#A85816]' },
+  host: { label: 'Accueil', icon: 'fa-solid fa-door-open', badgeClass: 'bg-[#FCEEF1] text-[#B63249]' },
 };

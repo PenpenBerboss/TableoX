@@ -15,7 +15,7 @@ interface QrCodeImgProps {
 export default function QrCodeImg({
   value,
   size = 160,
-  darkColor = '#1F1830',
+  darkColor = '#231A14',
   lightColor = '#FFFFFF',
   className = '',
   alt = 'QR Code',
@@ -24,7 +24,7 @@ export default function QrCodeImg({
 
   useEffect(() => {
     let active = true;
-    QRCode.toDataURL(value || 'https://tableo.app', {
+    QRCode.toDataURL(value || 'https://tableox.app', {
       width: size * 2,
       margin: 1,
       color: {
@@ -48,7 +48,7 @@ export default function QrCodeImg({
     return (
       <div
         style={{ width: size, height: size }}
-        className={`rounded-xl bg-[#F2EDFC] flex items-center justify-center text-[#7C5CBF] ${className}`}
+        className={`rounded-xl bg-[#FBF1E8] flex items-center justify-center text-[#CA6E20] ${className}`}
       >
         <i className="fa-solid fa-qrcode text-2xl opacity-50" aria-hidden="true" />
       </div>

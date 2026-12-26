@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { attachContextLossHandlers, getGraphicsProfile, observeElementVisibility } from '@/lib/webgl';
 
 export type TableFinish = 'oak' | 'walnut' | 'marble';
 export type CameraPreset = 'perspective' | 'top' | 'front';
@@ -17,15 +18,15 @@ interface Table3DViewerProps {
 }
 
 const CAMERA_PRESETS: Record<CameraPreset, { pos: [number, number, number]; target: [number, number, number] }> = {
-  perspective: { pos: [3.2, 2.55, 3.6], target: [0, 0.55, 0] },
-  top: { pos: [0.01, 5.2, 0.9], target: [0, 0.4, 0] },
-  front: { pos: [0, 1.75, 4.4], target: [0, 0.65, 0] },
+  perspective: { pos: [3.4, 2.55, 3.85], target: [0, 0.72, 0] },
+  top: { pos: [0.01, 5.6, 1.0], target: [0, 0.45, 0] },
+  front: { pos: [0, 1.85, 4.7], target: [0, 0.76, 0] },
 };
 
 function createProceduralSurfaceTexture(finish: TableFinish, maxAnisotropy: number): THREE.CanvasTexture {
   const canvas = document.createElement('canvas');
-  canvas.width = 512;
-  canvas.height = 512;
+  canvas.width = 256;
+  canvas.height = 256;
   const ctx = canvas.getContext('2d');
   if (!ctx) {
     const tex = new THREE.CanvasTexture(canvas);
@@ -34,15 +35,15 @@ function createProceduralSurfaceTexture(finish: TableFinish, maxAnisotropy: numb
   }
 
   if (finish === 'marble') {
-    ctx.fillStyle = '#F6F4FA';
-    ctx.fillRect(0, 0, 512, 512);
-    for (let i = 0; i < 24; i++) {
-      ctx.strokeStyle = i % 3 === 0 ? 'rgba(124, 92, 191, 0.14)' : 'rgba(120, 114, 138, 0.11)';
-      ctx.lineWidth = 1 + (i % 3);
+    ctx.fillStyle = '#F8F4F0';
+    ctx.fillRect(0, 0, 256, 256);
+    for (let i = 0; i < 16; i++) {
+      ctx.strokeStyle = i % 3 === 0 ? 'rgba(202, 110, 32, 0.14)' : 'rgba(130, 114, 100, 0.11)';
+      ctx.lineWidth = 1 + (i % 2);
       ctx.beginPath();
-      const startY = Math.random() * 512;
+      const startY = ((i * 53) % 240) + 8;
       ctx.moveTo(0, startY);
-      ctx.bezierCurveTo(170, startY + (Math.random() - 0.5) * 140, 340, startY + (Math.random() - 0.5) * 140, 512, startY + (Math.random() - 0.5) * 100);
+      ctx.bezierCurveTo(85, startY + ((i % 5) - 2) * 18, 170, startY + (((i + 2) % 5) - 2) * 18, 256, startY + ((i % 3) - 1) * 14);
       ctx.stroke();
     }
   } else {
@@ -50,14 +51,14 @@ function createProceduralSurfaceTexture(finish: TableFinish, maxAnisotropy: numb
     const grain = finish === 'oak' ? 'rgba(130, 92, 52, 0.14)' : 'rgba(42, 24, 15, 0.22)';
     const highlight = finish === 'oak' ? 'rgba(255, 244, 226, 0.14)' : 'rgba(155, 110, 82, 0.12)';
     ctx.fillStyle = base;
-    ctx.fillRect(0, 0, 512, 512);
-    for (let y = 0; y < 512; y += 3) {
+    ctx.fillRect(0, 0, 256, 256);
+    for (let y = 0; y < 256; y += 3) {
       ctx.strokeStyle = y % 9 === 0 ? highlight : grain;
-      ctx.lineWidth = 1 + (y % 4 === 0 ? 1 : 0);
+      ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(0, y);
-      for (let x = 0; x <= 512; x += 64) {
-        const wave = Math.sin(x * 0.015 + y * 0.09) * 3.5;
+      for (let x = 0; x <= 256; x += 64) {
+        const wave = Math.sin(x * 0.03 + y * 0.14) * 2.5;
         ctx.lineTo(x, y + wave);
       }
       ctx.stroke();
@@ -68,7 +69,7 @@ function createProceduralSurfaceTexture(finish: TableFinish, maxAnisotropy: numb
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.wrapS = THREE.RepeatWrapping;
   texture.wrapT = THREE.RepeatWrapping;
-  texture.anisotropy = Math.min(8, maxAnisotropy || 1);
+  texture.anisotropy = maxAnisotropy;
   texture.needsUpdate = true;
   return texture;
 }
@@ -97,9 +98,9 @@ function createContactShadowTexture(): THREE.CanvasTexture {
   const ctx = canvas.getContext('2d');
   if (ctx) {
     const grad = ctx.createRadialGradient(128, 128, 14, 128, 128, 124);
-    grad.addColorStop(0, 'rgba(31, 24, 48, 0.22)');
-    grad.addColorStop(0.55, 'rgba(92, 68, 150, 0.08)');
-    grad.addColorStop(1, 'rgba(244, 241, 250, 0)');
+    grad.addColorStop(0, 'rgba(35, 26, 20, 0.28)');
+    grad.addColorStop(0.55, 'rgba(130, 72, 24, 0.1)');
+    grad.addColorStop(1, 'rgba(247, 242, 236, 0)');
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, 256, 256);
   }
@@ -108,46 +109,59 @@ function createContactShadowTexture(): THREE.CanvasTexture {
   return tex;
 }
 
-function buildChair(
-  upholsteryMat: THREE.MeshStandardMaterial,
-  legMat: THREE.MeshStandardMaterial,
-  trimMat: THREE.MeshStandardMaterial
-): THREE.Group {
+interface SharedTableAssets {
+  chairSeatGeo: THREE.ExtrudeGeometry;
+  chairBackGeo: THREE.BoxGeometry;
+  chairPipeGeo: THREE.CylinderGeometry;
+  chairLegGeo: THREE.CylinderGeometry;
+  chairSpineGeo: THREE.BoxGeometry;
+  plateGeo: THREE.CylinderGeometry;
+  innerPlateGeo: THREE.CylinderGeometry;
+  napkinGeo: THREE.BoxGeometry;
+  glassGeo: THREE.CylinderGeometry;
+  hipsGeo: THREE.BoxGeometry;
+  chestGeo: THREE.CylinderGeometry;
+  shouldersGeo: THREE.CapsuleGeometry;
+  neckGeo: THREE.CylinderGeometry;
+  headGeo: THREE.SphereGeometry;
+  hairGeo: THREE.SphereGeometry;
+  bunGeo: THREE.SphereGeometry;
+  upperArmGeo: THREE.CylinderGeometry;
+  foreArmGeo: THREE.CylinderGeometry;
+  thighGeo: THREE.CylinderGeometry;
+  calfGeo: THREE.CylinderGeometry;
+  shoeGeo: THREE.BoxGeometry;
+  skinMats: THREE.MeshStandardMaterial[];
+  topMats: THREE.MeshStandardMaterial[];
+  bottomMats: THREE.MeshStandardMaterial[];
+  hairMats: THREE.MeshStandardMaterial[];
+  shoeMat: THREE.MeshStandardMaterial;
+  legMat: THREE.MeshStandardMaterial;
+  upholsteryMat: THREE.MeshStandardMaterial;
+  mintTrimMat: THREE.MeshStandardMaterial;
+  plateMat: THREE.MeshStandardMaterial;
+  glassMat: THREE.MeshStandardMaterial;
+}
+
+function buildChair(shared: SharedTableAssets, castShadow: boolean): THREE.Group {
   const group = new THREE.Group();
 
-  // Seat cushion (rounded box via extrude)
-  const seatShape = createRoundedRectShape(0.44, 0.42, 0.09);
-  const seatGeo = new THREE.ExtrudeGeometry(seatShape, {
-    depth: 0.06,
-    bevelEnabled: true,
-    bevelThickness: 0.02,
-    bevelSize: 0.02,
-    bevelSegments: 2,
-  });
-  seatGeo.rotateX(Math.PI / 2);
-  const seatMesh = new THREE.Mesh(seatGeo, upholsteryMat);
+  const seatMesh = new THREE.Mesh(shared.chairSeatGeo, shared.upholsteryMat);
   seatMesh.position.y = 0.48;
-  seatMesh.castShadow = true;
+  seatMesh.castShadow = castShadow;
   seatMesh.receiveShadow = true;
   group.add(seatMesh);
 
-  // Curved backrest
-  const backGeo = new THREE.BoxGeometry(0.42, 0.34, 0.065);
-  const backMesh = new THREE.Mesh(backGeo, upholsteryMat);
+  const backMesh = new THREE.Mesh(shared.chairBackGeo, shared.upholsteryMat);
   backMesh.position.set(0, 0.72, -0.18);
   backMesh.rotation.x = -0.1;
-  backMesh.castShadow = true;
+  backMesh.castShadow = castShadow;
   group.add(backMesh);
 
-  // Subtle mint accent piping bar across back top
-  const pipeGeo = new THREE.CylinderGeometry(0.012, 0.012, 0.36, 8);
-  pipeGeo.rotateZ(Math.PI / 2);
-  const pipeMesh = new THREE.Mesh(pipeGeo, trimMat);
+  const pipeMesh = new THREE.Mesh(shared.chairPipeGeo, shared.mintTrimMat);
   pipeMesh.position.set(0, 0.89, -0.2);
   group.add(pipeMesh);
 
-  // 4 tapered legs sitting flush at y = 0
-  const legGeo = new THREE.CylinderGeometry(0.018, 0.012, 0.46, 10);
   const offsets: Array<[number, number, number, number]> = [
     [-0.17, 0.15, 0.05, -0.05],
     [0.17, 0.15, 0.05, 0.05],
@@ -155,17 +169,15 @@ function buildChair(
     [0.17, -0.16, -0.06, 0.05],
   ];
   offsets.forEach(([x, z, rx, rz]) => {
-    const leg = new THREE.Mesh(legGeo, legMat);
+    const leg = new THREE.Mesh(shared.chairLegGeo, shared.legMat);
     leg.position.set(x, 0.225, z);
     leg.rotation.set(rx, 0, rz);
-    leg.castShadow = true;
+    leg.castShadow = castShadow;
     group.add(leg);
   });
 
-  // Support spine connecting seat to backrest
-  const spineGeo = new THREE.BoxGeometry(0.04, 0.24, 0.03);
   [-0.12, 0.12].forEach((sx) => {
-    const spine = new THREE.Mesh(spineGeo, legMat);
+    const spine = new THREE.Mesh(shared.chairSpineGeo, shared.legMat);
     spine.position.set(sx, 0.57, -0.16);
     spine.rotation.x = -0.12;
     group.add(spine);
@@ -174,87 +186,353 @@ function buildChair(
   return group;
 }
 
-function buildPlaceSetting(
-  plateMat: THREE.MeshStandardMaterial,
-  napkinMat: THREE.MeshStandardMaterial,
-  glassMat: THREE.MeshPhysicalMaterial
-): THREE.Group {
+function buildPlaceSetting(shared: SharedTableAssets, castShadow: boolean): THREE.Group {
   const g = new THREE.Group();
 
-  // Ceramic dinner plate
-  const plateGeo = new THREE.CylinderGeometry(0.14, 0.1, 0.022, 24);
-  const plate = new THREE.Mesh(plateGeo, plateMat);
+  const plate = new THREE.Mesh(shared.plateGeo, shared.plateMat);
   plate.position.y = 0.011;
   plate.receiveShadow = true;
-  plate.castShadow = true;
+  plate.castShadow = castShadow;
   g.add(plate);
 
-  // Subtle inner plate rim
-  const innerGeo = new THREE.CylinderGeometry(0.098, 0.095, 0.026, 20);
-  const inner = new THREE.Mesh(innerGeo, plateMat);
+  const inner = new THREE.Mesh(shared.innerPlateGeo, shared.plateMat);
   inner.position.y = 0.012;
   g.add(inner);
 
-  // Mint sage folded napkin
-  const napkinGeo = new THREE.BoxGeometry(0.11, 0.014, 0.065);
-  const napkin = new THREE.Mesh(napkinGeo, napkinMat);
+  const napkin = new THREE.Mesh(shared.napkinGeo, shared.mintTrimMat);
   napkin.position.set(0, 0.028, 0.01);
   napkin.rotation.y = 0.12;
   g.add(napkin);
 
-  // Glass tumbler
-  const glassGeo = new THREE.CylinderGeometry(0.034, 0.028, 0.095, 16);
-  const glass = new THREE.Mesh(glassGeo, glassMat);
+  const glass = new THREE.Mesh(shared.glassGeo, shared.glassMat);
   glass.position.set(0.16, 0.048, -0.08);
   g.add(glass);
 
   return g;
 }
 
+const GUEST_PALETTES = [
+  { skin: 0x5c3a21, top: 0x0f6b84, bottom: 0x1f2730, hair: 0x19120d },
+  { skin: 0x7b4c2d, top: 0xe66f14, bottom: 0x2a2420, hair: 0x1e1510 },
+  { skin: 0x4b2e19, top: 0xf4ece3, bottom: 0x143845, hair: 0x140e0a },
+  { skin: 0x8f5b38, top: 0x1d4e5f, bottom: 0x3b2d24, hair: 0x241913 },
+  { skin: 0x674025, top: 0xc94f1c, bottom: 0x22262d, hair: 0x19120d },
+  { skin: 0x76472a, top: 0x2e7d63, bottom: 0x26201c, hair: 0x1c140e },
+  { skin: 0x53331d, top: 0x231a14, bottom: 0x52453c, hair: 0x120d0a },
+  { skin: 0x875432, top: 0xd98a12, bottom: 0x1d2b36, hair: 0x1c140e },
+];
+
+function buildSeatedPerson(index: number, shared: SharedTableAssets, castShadow: boolean): THREE.Group {
+  const pIdx = index % GUEST_PALETTES.length;
+  const g = new THREE.Group();
+
+  const skinMat = shared.skinMats[pIdx];
+  const topMat = shared.topMats[pIdx];
+  const bottomMat = shared.bottomMats[pIdx];
+  const hairMat = shared.hairMats[pIdx];
+
+  const hips = new THREE.Mesh(shared.hipsGeo, bottomMat);
+  hips.position.set(0, 0.545, -0.02);
+  hips.castShadow = castShadow;
+  g.add(hips);
+
+  const torsoGroup = new THREE.Group();
+  torsoGroup.position.set(0, 0.6, -0.02);
+  torsoGroup.rotation.x = 0.08;
+
+  const chest = new THREE.Mesh(shared.chestGeo, topMat);
+  chest.position.y = 0.18;
+  chest.scale.set(1.1, 1, 0.78);
+  chest.castShadow = castShadow;
+  torsoGroup.add(chest);
+
+  const shoulders = new THREE.Mesh(shared.shouldersGeo, topMat);
+  shoulders.rotation.z = Math.PI / 2;
+  shoulders.position.set(0, 0.33, 0);
+  shoulders.castShadow = castShadow;
+  torsoGroup.add(shoulders);
+
+  const neck = new THREE.Mesh(shared.neckGeo, skinMat);
+  neck.position.set(0, 0.39, 0.01);
+  torsoGroup.add(neck);
+
+  const head = new THREE.Mesh(shared.headGeo, skinMat);
+  head.position.set(0, 0.5, 0.015);
+  head.scale.set(0.92, 1.06, 0.96);
+  head.castShadow = castShadow;
+  torsoGroup.add(head);
+
+  const hair = new THREE.Mesh(shared.hairGeo, hairMat);
+  hair.position.set(0, 0.515, -0.004);
+  hair.rotation.x = -0.2;
+  hair.scale.set(0.94, 1.05, 0.98);
+  torsoGroup.add(hair);
+
+  if (index % 2 === 1) {
+    const bun = new THREE.Mesh(shared.bunGeo, hairMat);
+    bun.position.set(0, 0.555, -0.095);
+    torsoGroup.add(bun);
+  }
+
+  [-1, 1].forEach((side) => {
+    const upperArm = new THREE.Mesh(shared.upperArmGeo, topMat);
+    upperArm.position.set(side * 0.17, 0.22, 0.06);
+    upperArm.rotation.set(0.55, 0, side * -0.14);
+    upperArm.castShadow = castShadow;
+    torsoGroup.add(upperArm);
+
+    const foreArm = new THREE.Mesh(shared.foreArmGeo, skinMat);
+    foreArm.position.set(side * 0.145, 0.15, 0.21);
+    foreArm.rotation.set(Math.PI / 2 - 0.16, 0, side * 0.18);
+    torsoGroup.add(foreArm);
+  });
+
+  g.add(torsoGroup);
+
+  [-0.085, 0.085].forEach((lx) => {
+    const thigh = new THREE.Mesh(shared.thighGeo, bottomMat);
+    thigh.rotation.x = Math.PI / 2;
+    thigh.position.set(lx, 0.54, 0.13);
+    thigh.castShadow = castShadow;
+    g.add(thigh);
+
+    const calf = new THREE.Mesh(shared.calfGeo, bottomMat);
+    calf.position.set(lx, 0.27, 0.265);
+    calf.castShadow = castShadow;
+    g.add(calf);
+
+    const shoe = new THREE.Mesh(shared.shoeGeo, shared.shoeMat);
+    shoe.position.set(lx, 0.03, 0.305);
+    shoe.castShadow = castShadow;
+    g.add(shoe);
+  });
+
+  return g;
+}
+
+function makeTabletScreenTexture(seatCount: number): THREE.CanvasTexture {
+  const canvas = document.createElement('canvas');
+  canvas.width = 512;
+  canvas.height = 356;
+  const ctx = canvas.getContext('2d')!;
+  ctx.scale(0.5, 0.5);
+
+  // Crisp high-contrast warm alabaster UI background (coordinates scaled for 1024x712 virtual viewport)
+  ctx.fillStyle = '#F7F1EA';
+  ctx.fillRect(0, 0, 1024, 712);
+
+  ctx.fillStyle = '#1E150F';
+  ctx.fillRect(0, 0, 1024, 108);
+  ctx.fillStyle = '#E56B14';
+  ctx.fillRect(0, 102, 1024, 6);
+
+  // Brand logo wordmark
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = '800 50px Inter, Arial, sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillText('Tableo', 36, 70);
+  ctx.fillStyle = '#F58A34';
+  ctx.fillText('X', 214, 70);
+
+  // Table badge
+  ctx.fillStyle = '#E56B14';
+  ctx.fillRect(284, 28, 250, 52);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = '700 28px Inter, Arial, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText(`Table · ${seatCount} places`, 409, 64);
+
+  // Carte 3D active chip
+  ctx.fillStyle = '#0E6E8A';
+  ctx.fillRect(790, 28, 198, 52);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = '700 26px Inter, Arial, sans-serif';
+  ctx.fillText('CARTE 3D', 889, 63);
+
+  // Category strip
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#E56B14';
+  ctx.fillRect(34, 134, 126, 46);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = '700 24px Inter, Arial, sans-serif';
+  ctx.fillText('Tous', 68, 166);
+
+  ctx.fillStyle = '#FFFFFF';
+  ctx.strokeStyle = '#D9C5B2';
+  ctx.lineWidth = 3;
+  ctx.fillRect(176, 134, 164, 46);
+  ctx.strokeRect(176, 134, 164, 46);
+  ctx.fillStyle = '#231A14';
+  ctx.fillText('Grillades', 202, 166);
+
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fillRect(356, 134, 164, 46);
+  ctx.strokeRect(356, 134, 164, 46);
+  ctx.fillText('Boissons', 382, 166);
+
+  // Left side: 4 crisp high-contrast ordering cards
+  const dishes = [
+    { x: 34, y: 204, title: 'Poulet Braisé', price: '4 500 FCFA', ring: '#E56B14', core: '#B6490B' },
+    { x: 356, y: 204, title: 'Risotto Gambas', price: '6 500 FCFA', ring: '#D98A00', core: '#9F6100' },
+    { x: 34, y: 448, title: 'Côtes Agneau', price: '5 500 FCFA', ring: '#0E6E8A', core: '#08485B' },
+    { x: 356, y: 448, title: 'Cocktail Ambré', price: '2 200 FCFA', ring: '#C94F1C', core: '#8D330C' },
+  ];
+
+  dishes.forEach((d) => {
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(d.x, d.y, 300, 224);
+    ctx.strokeStyle = '#D7C2AE';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(d.x, d.y, 300, 224);
+
+    // Vivid porcelain plate graphic
+    ctx.beginPath();
+    ctx.arc(d.x + 150, d.y + 78, 54, 0, Math.PI * 2);
+    ctx.fillStyle = '#F7EFE6';
+    ctx.fill();
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = '#E5D3C2';
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(d.x + 150, d.y + 78, 38, 0, Math.PI * 2);
+    ctx.fillStyle = d.ring;
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(d.x + 150, d.y + 78, 18, 0, Math.PI * 2);
+    ctx.fillStyle = d.core;
+    ctx.fill();
+
+    ctx.fillStyle = '#1E150F';
+    ctx.font = '800 25px Inter, Arial, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText(d.title, d.x + 20, d.y + 168);
+
+    ctx.fillStyle = '#CA5A0B';
+    ctx.font = '800 22px Inter, Arial, sans-serif';
+    ctx.fillText(d.price, d.x + 20, d.y + 202);
+
+    ctx.fillStyle = '#0E6E8A';
+    ctx.fillRect(d.x + 230, d.y + 160, 52, 48);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '800 34px Inter, Arial, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('+', d.x + 256, d.y + 196);
+  });
+
+  // Cart panel right column
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fillRect(684, 108, 340, 604);
+  ctx.fillStyle = '#D7C2AE';
+  ctx.fillRect(684, 108, 5, 604);
+
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#1E150F';
+  ctx.font = '800 32px Inter, Arial, sans-serif';
+  ctx.fillText('Ma commande', 714, 166);
+
+  ctx.fillStyle = '#5D4C40';
+  ctx.font = '700 22px Inter, Arial, sans-serif';
+  ctx.fillText('2 articles · TTC', 714, 204);
+
+  // Cart item 1
+  ctx.fillStyle = '#FBF2E9';
+  ctx.fillRect(712, 230, 286, 98);
+  ctx.strokeStyle = '#E8C5A5';
+  ctx.lineWidth = 3;
+  ctx.strokeRect(712, 230, 286, 98);
+  ctx.fillStyle = '#1E150F';
+  ctx.font = '800 24px Inter, Arial, sans-serif';
+  ctx.fillText('1× Poulet Braisé', 730, 272);
+  ctx.fillStyle = '#CA5A0B';
+  ctx.font = '800 23px Inter, Arial, sans-serif';
+  ctx.fillText('4 500 FCFA', 730, 308);
+
+  // Cart item 2
+  ctx.fillStyle = '#EBF3F6';
+  ctx.fillRect(712, 348, 286, 98);
+  ctx.strokeStyle = '#BDD7E0';
+  ctx.strokeRect(712, 348, 286, 98);
+  ctx.fillStyle = '#1E150F';
+  ctx.font = '800 24px Inter, Arial, sans-serif';
+  ctx.fillText('1× Cocktail Ambré', 730, 390);
+  ctx.fillStyle = '#0E6E8A';
+  ctx.font = '800 23px Inter, Arial, sans-serif';
+  ctx.fillText('2 200 FCFA', 730, 426);
+
+  // Total divider
+  ctx.fillStyle = '#D7C2AE';
+  ctx.fillRect(712, 488, 286, 3);
+
+  ctx.fillStyle = '#5D4C40';
+  ctx.font = '700 22px Inter, Arial, sans-serif';
+  ctx.fillText('TOTAL TTC', 714, 534);
+  ctx.fillStyle = '#1E150F';
+  ctx.font = '900 38px Inter, Arial, sans-serif';
+  ctx.fillText('6 700 FCFA', 714, 578);
+
+  // Bold vivid CTA button
+  ctx.fillStyle = '#E56B14';
+  ctx.fillRect(712, 608, 286, 78);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = '800 30px Inter, Arial, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('Commander', 855, 658);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.minFilter = THREE.LinearFilter;
+  tex.magFilter = THREE.LinearFilter;
+  tex.needsUpdate = true;
+  return tex;
+}
+
 function buildCenterPiece(
   accentMat: THREE.MeshStandardMaterial,
   bodyMat: THREE.MeshStandardMaterial,
-  screenMat: THREE.MeshStandardMaterial
+  screenMat: THREE.Material
 ): THREE.Group {
   const g = new THREE.Group();
 
-  // Sleek ordering tablet stand
-  const baseGeo = new THREE.BoxGeometry(0.16, 0.015, 0.11);
+  // Slightly larger sleek ordering tablet stand for clear readability
+  const baseGeo = new THREE.BoxGeometry(0.24, 0.018, 0.14);
   const base = new THREE.Mesh(baseGeo, bodyMat);
-  base.position.set(0.08, 0.008, 0);
+  base.position.set(0.08, 0.009, 0);
   g.add(base);
 
-  const screenGeo = new THREE.BoxGeometry(0.19, 0.14, 0.014);
+  const screenGeo = new THREE.BoxGeometry(0.32, 0.23, 0.018);
   const screen = new THREE.Mesh(screenGeo, bodyMat);
-  screen.position.set(0.08, 0.08, -0.01);
-  screen.rotation.x = -0.35;
+  screen.position.set(0.08, 0.128, -0.01);
+  screen.rotation.x = -0.26;
   screen.castShadow = true;
   g.add(screen);
 
-  const faceGeo = new THREE.PlaneGeometry(0.165, 0.115);
+  // High-contrast crisp unlit display plane placed cleanly in front of bezel
+  const faceGeo = new THREE.PlaneGeometry(0.295, 0.205);
   const face = new THREE.Mesh(faceGeo, screenMat);
-  face.position.set(0.08, 0.081, -0.001);
-  face.rotation.x = -0.35;
+  face.position.set(0.08, 0.129, 0.001);
+  face.rotation.x = -0.26;
   g.add(face);
 
-  // Minimal ceramic vase with subtle lavender bud
+  // Minimal ceramic vase with vivid tropical botanical accent
   const vaseGeo = new THREE.LatheGeometry(
     [
-      new THREE.Vector2(0.03, 0),
-      new THREE.Vector2(0.055, 0.05),
-      new THREE.Vector2(0.045, 0.13),
-      new THREE.Vector2(0.028, 0.17),
+      new THREE.Vector2(0.032, 0),
+      new THREE.Vector2(0.058, 0.055),
+      new THREE.Vector2(0.046, 0.13),
+      new THREE.Vector2(0.03, 0.17),
     ],
     18
   );
   const vase = new THREE.Mesh(vaseGeo, accentMat);
-  vase.position.set(-0.14, 0, -0.02);
+  vase.position.set(-0.22, 0, -0.02);
   vase.castShadow = true;
   g.add(vase);
 
-  const budGeo = new THREE.SphereGeometry(0.034, 12, 12);
-  const bud = new THREE.Mesh(budGeo, new THREE.MeshStandardMaterial({ color: 0x0e9f84, roughness: 0.65 }));
-  bud.position.set(-0.14, 0.21, -0.02);
+  const budGeo = new THREE.SphereGeometry(0.038, 12, 12);
+  const bud = new THREE.Mesh(budGeo, new THREE.MeshStandardMaterial({ color: 0x168f6e, roughness: 0.55 }));
+  bud.position.set(-0.22, 0.21, -0.02);
   g.add(bud);
 
   return g;
@@ -271,6 +549,7 @@ export default function Table3DViewer({
   const [finish, setFinish] = useState<TableFinish>(initialFinish);
   const [preset, setPreset] = useState<CameraPreset>('perspective');
   const [dockOpen, setDockOpen] = useState<boolean>(true);
+  const [contextLost, setContextLost] = useState(false);
 
   const sceneRef = useRef<{
     rebuild: (seatCount: number, matFinish: TableFinish) => void;
@@ -281,76 +560,72 @@ export default function Table3DViewer({
     const container = mountRef.current;
     if (!container) return;
 
-    const isSoftwareGl = (() => {
-      const gl = document.createElement('canvas').getContext('webgl2');
-      if (!gl) return true;
-      const ext = gl.getExtension('WEBGL_debug_renderer_info');
-      const param = ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER;
-      const gpu = String(gl.getParameter(param));
-      gl.getExtension('WEBGL_lose_context')?.loseContext();
-      return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
-    })();
-
+    const profile = getGraphicsProfile();
     const width = container.clientWidth || 500;
     const height = container.clientHeight || 340;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color('#F5F2FB');
-    scene.fog = new THREE.Fog('#F5F2FB', 9, 20);
+    scene.background = new THREE.Color('#F7F2EC');
+    scene.fog = new THREE.Fog('#F7F2EC', 9, 20);
 
     const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 60);
     camera.position.set(...CAMERA_PRESETS.perspective.pos);
 
     const renderer = new THREE.WebGLRenderer({
-      antialias: !isSoftwareGl,
+      antialias: profile.antialias,
       powerPreference: 'high-performance',
     });
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.08;
-    renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2));
-    renderer.shadowMap.enabled = !isSoftwareGl;
+    renderer.setPixelRatio(profile.pixelRatio);
+    renderer.shadowMap.enabled = profile.enableShadows;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.setSize(width, height);
     container.appendChild(renderer.domElement);
 
-    const pmremGenerator = new THREE.PMREMGenerator(renderer);
-    scene.environment = pmremGenerator.fromScene(new RoomEnvironment(), 0.04).texture;
-    pmremGenerator.dispose();
+    const maxAniso = Math.min(profile.maxAnisotropy, renderer.capabilities.getMaxAnisotropy() || 1);
+    let envTex: THREE.Texture | null = null;
+    if (profile.enableEnvMap) {
+      const pmremGenerator = new THREE.PMREMGenerator(renderer);
+      envTex = pmremGenerator.fromScene(new RoomEnvironment(), 0.04).texture;
+      scene.environment = envTex;
+      pmremGenerator.dispose();
+    }
 
-    // Balanced warm/cool 3-point lighting rig
-    const hemiLight = new THREE.HemisphereLight(0xf6f3ff, 0xddd4ec, 0.95);
+    // Balanced warm/cool 3-point lighting rig (tuned cleanly when PMREM is skipped on tablets)
+    const hemiLight = new THREE.HemisphereLight(0xffffff, 0xe0d1c1, profile.enableEnvMap ? 0.85 : 1.18);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight(0xfff5e8, 1.85);
+    const keyLight = new THREE.DirectionalLight(0xfff6ea, profile.enableEnvMap ? 1.75 : 1.9);
     keyLight.position.set(4.5, 6.5, 4.0);
-    keyLight.castShadow = !isSoftwareGl;
-    keyLight.shadow.mapSize.set(1024, 1024);
-    keyLight.shadow.camera.left = -4;
-    keyLight.shadow.camera.right = 4;
-    keyLight.shadow.camera.top = 4;
-    keyLight.shadow.camera.bottom = -4;
-    keyLight.shadow.bias = -0.0005;
-    keyLight.shadow.normalBias = 0.02;
+    keyLight.castShadow = profile.enableShadows;
+    if (profile.enableShadows) {
+      keyLight.shadow.mapSize.set(profile.shadowMapSize, profile.shadowMapSize);
+      keyLight.shadow.camera.left = -4;
+      keyLight.shadow.camera.right = 4;
+      keyLight.shadow.camera.top = 4;
+      keyLight.shadow.camera.bottom = -4;
+      keyLight.shadow.bias = -0.0005;
+      keyLight.shadow.normalBias = 0.02;
+    }
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0xd7c7f5, 0.7);
+    const rimLight = new THREE.DirectionalLight(0xc2dce6, profile.enableEnvMap ? 0.65 : 0.8);
     rimLight.position.set(-4, 3.5, -4);
     scene.add(rimLight);
 
-    // Subtle studio floor
-    const floorGeo = new THREE.CircleGeometry(9, 48);
+    const floorGeo = new THREE.CircleGeometry(9, 40);
     floorGeo.rotateX(-Math.PI / 2);
     const floorMat = new THREE.MeshStandardMaterial({
-      color: 0xf4f1fa,
+      color: 0xf4eee6,
       roughness: 0.92,
       metalness: 0.0,
     });
     const floor = new THREE.Mesh(floorGeo, floorMat);
-    floor.receiveShadow = true;
+    floor.receiveShadow = profile.enableShadows;
     scene.add(floor);
 
-    // Soft contact shadow plane
     const shadowTex = createContactShadowTexture();
     const shadowPlaneGeo = new THREE.PlaneGeometry(4.2, 3.2);
     shadowPlaneGeo.rotateX(-Math.PI / 2);
@@ -366,33 +641,109 @@ export default function Table3DViewer({
     shadowPlane.position.y = 0.015;
     scene.add(shadowPlane);
 
+    // Pre-built shared geometries & materials (0ms re-allocation on seat/finish switches!)
+    const seatShape = createRoundedRectShape(0.44, 0.42, 0.09);
+    const chairSeatGeo = new THREE.ExtrudeGeometry(seatShape, {
+      depth: 0.06,
+      bevelEnabled: true,
+      bevelThickness: 0.02,
+      bevelSize: 0.02,
+      bevelSegments: 2,
+    });
+    chairSeatGeo.rotateX(Math.PI / 2);
+    const chairPipeGeo = new THREE.CylinderGeometry(0.012, 0.012, 0.36, 8);
+    chairPipeGeo.rotateZ(Math.PI / 2);
+
+    const shared: SharedTableAssets = {
+      chairSeatGeo,
+      chairBackGeo: new THREE.BoxGeometry(0.42, 0.34, 0.065),
+      chairPipeGeo,
+      chairLegGeo: new THREE.CylinderGeometry(0.018, 0.012, 0.46, 8),
+      chairSpineGeo: new THREE.BoxGeometry(0.04, 0.24, 0.03),
+      plateGeo: new THREE.CylinderGeometry(0.14, 0.1, 0.022, 18),
+      innerPlateGeo: new THREE.CylinderGeometry(0.098, 0.095, 0.026, 16),
+      napkinGeo: new THREE.BoxGeometry(0.11, 0.014, 0.065),
+      glassGeo: new THREE.CylinderGeometry(0.034, 0.028, 0.095, 12),
+      hipsGeo: new THREE.BoxGeometry(0.28, 0.11, 0.22),
+      chestGeo: new THREE.CylinderGeometry(0.145, 0.12, 0.36, 12),
+      shouldersGeo: new THREE.CapsuleGeometry(0.068, 0.22, 4, 8),
+      neckGeo: new THREE.CylinderGeometry(0.048, 0.052, 0.08, 10),
+      headGeo: new THREE.SphereGeometry(0.105, 14, 12),
+      hairGeo: new THREE.SphereGeometry(0.109, 12, 10, 0, Math.PI * 2, 0, Math.PI * 0.58),
+      bunGeo: new THREE.SphereGeometry(0.046, 10, 8),
+      upperArmGeo: new THREE.CylinderGeometry(0.042, 0.036, 0.22, 8),
+      foreArmGeo: new THREE.CylinderGeometry(0.033, 0.027, 0.2, 8),
+      thighGeo: new THREE.CylinderGeometry(0.062, 0.052, 0.3, 10),
+      calfGeo: new THREE.CylinderGeometry(0.048, 0.038, 0.44, 8),
+      shoeGeo: new THREE.BoxGeometry(0.085, 0.06, 0.16),
+      skinMats: GUEST_PALETTES.map((p) => new THREE.MeshStandardMaterial({ color: p.skin, roughness: 0.62, metalness: 0.02 })),
+      topMats: GUEST_PALETTES.map((p) => new THREE.MeshStandardMaterial({ color: p.top, roughness: 0.78, metalness: 0.04 })),
+      bottomMats: GUEST_PALETTES.map((p) => new THREE.MeshStandardMaterial({ color: p.bottom, roughness: 0.85, metalness: 0.03 })),
+      hairMats: GUEST_PALETTES.map((p) => new THREE.MeshStandardMaterial({ color: p.hair, roughness: 0.9, metalness: 0.02 })),
+      shoeMat: new THREE.MeshStandardMaterial({ color: 0x201712, roughness: 0.45, metalness: 0.12 }),
+      legMat: new THREE.MeshStandardMaterial({ color: 0x1d140e, roughness: 0.28, metalness: 0.8 }),
+      upholsteryMat: new THREE.MeshStandardMaterial({ color: 0xe56b14, roughness: 0.68, metalness: 0.05 }),
+      mintTrimMat: new THREE.MeshStandardMaterial({ color: 0x0e6e8a, roughness: 0.36, metalness: 0.22 }),
+      plateMat: new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.16, metalness: 0.06 }),
+      glassMat: new THREE.MeshStandardMaterial({
+        color: 0xd4eaf2,
+        roughness: 0.12,
+        metalness: 0.12,
+        transparent: true,
+        opacity: profile.isSoftwareGl ? 0.38 : 0.56,
+      }),
+    };
+
+    const finishTextureCache = new Map<TableFinish, THREE.CanvasTexture>();
+    const finishMaterialCache = new Map<TableFinish, THREE.MeshStandardMaterial>();
+    (['oak', 'walnut', 'marble'] as TableFinish[]).forEach((f) => {
+      const tex = createProceduralSurfaceTexture(f, maxAniso);
+      finishTextureCache.set(f, tex);
+      finishMaterialCache.set(
+        f,
+        new THREE.MeshStandardMaterial({
+          map: tex,
+          roughness: f === 'marble' ? 0.22 : f === 'walnut' ? 0.42 : 0.55,
+          metalness: f === 'marble' ? 0.06 : 0.02,
+        })
+      );
+    });
+
+    const tabletTextureCache = new Map<number, THREE.CanvasTexture>();
+    const tabletMaterialCache = new Map<number, THREE.MeshBasicMaterial>();
+
     const tableAssembly = new THREE.Group();
     scene.add(tableAssembly);
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.target.set(...CAMERA_PRESETS.perspective.target);
     controls.enablePan = false;
-    controls.enableDamping = !isSoftwareGl;
+    controls.enableDamping = profile.damping;
     controls.dampingFactor = 0.07;
     controls.minDistance = 2.0;
     controls.maxDistance = 8.5;
     controls.maxPolarAngle = Math.PI / 2 - 0.08;
     controls.update();
 
-    let currentCamTargetPos = new THREE.Vector3(...CAMERA_PRESETS.perspective.pos);
-    let currentLookTarget = new THREE.Vector3(...CAMERA_PRESETS.perspective.target);
+    const currentCamTargetPos = new THREE.Vector3(...CAMERA_PRESETS.perspective.pos);
+    const currentLookTarget = new THREE.Vector3(...CAMERA_PRESETS.perspective.target);
     let isTransitioning = false;
     let frameId = 0;
     let renderBusy = false;
     let renderDirty = false;
+    let disposed = false;
+    let isVisible = true;
     let lastTime = performance.now();
-    let activeTexture: THREE.CanvasTexture | null = null;
 
     const afterDraw = (cb: () => void) => {
       const gl = renderer.getContext() as WebGL2RenderingContext;
       const sync = gl.fenceSync?.(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
       gl.flush();
       const poll = () => {
+        if (disposed) {
+          if (sync) gl.deleteSync(sync);
+          return;
+        }
         const state = sync && gl.getSyncParameter(sync, gl.SYNC_STATUS);
         if (state === gl.UNSIGNALED) {
           frameId = window.setTimeout(poll, 5);
@@ -405,42 +756,51 @@ export default function Table3DViewer({
     };
 
     const requestRender = () => {
+      if (disposed || !isVisible) return;
       if (renderBusy) {
         renderDirty = true;
         return;
       }
       renderBusy = true;
       frameId = requestAnimationFrame((now) => {
+        if (disposed) return;
         renderDirty = false;
         const delta = Math.min(0.05, (now - lastTime) / 1000);
         lastTime = now;
 
         if (isTransitioning) {
-          camera.position.x = THREE.MathUtils.damp(camera.position.x, currentCamTargetPos.x, 7, delta);
-          camera.position.y = THREE.MathUtils.damp(camera.position.y, currentCamTargetPos.y, 7, delta);
-          camera.position.z = THREE.MathUtils.damp(camera.position.z, currentCamTargetPos.z, 7, delta);
-          controls.target.x = THREE.MathUtils.damp(controls.target.x, currentLookTarget.x, 7, delta);
-          controls.target.y = THREE.MathUtils.damp(controls.target.y, currentLookTarget.y, 7, delta);
-          controls.target.z = THREE.MathUtils.damp(controls.target.z, currentLookTarget.z, 7, delta);
-
-          if (
-            camera.position.distanceTo(currentCamTargetPos) < 0.02 &&
-            controls.target.distanceTo(currentLookTarget) < 0.02
-          ) {
+          if (profile.isSoftwareGl) {
+            camera.position.copy(currentCamTargetPos);
+            controls.target.copy(currentLookTarget);
             isTransitioning = false;
           } else {
-            renderDirty = true;
+            camera.position.x = THREE.MathUtils.damp(camera.position.x, currentCamTargetPos.x, 7, delta);
+            camera.position.y = THREE.MathUtils.damp(camera.position.y, currentCamTargetPos.y, 7, delta);
+            camera.position.z = THREE.MathUtils.damp(camera.position.z, currentCamTargetPos.z, 7, delta);
+            controls.target.x = THREE.MathUtils.damp(controls.target.x, currentLookTarget.x, 7, delta);
+            controls.target.y = THREE.MathUtils.damp(controls.target.y, currentLookTarget.y, 7, delta);
+            controls.target.z = THREE.MathUtils.damp(controls.target.z, currentLookTarget.z, 7, delta);
+
+            if (
+              camera.position.distanceTo(currentCamTargetPos) < 0.02 &&
+              controls.target.distanceTo(currentLookTarget) < 0.02
+            ) {
+              isTransitioning = false;
+            } else {
+              renderDirty = true;
+            }
           }
         }
 
-        controls.update();
+        const stillMoving = controls.update();
+        if (stillMoving) renderDirty = true;
         renderer.render(scene, camera);
 
         const done = () => {
           renderBusy = false;
-          if (renderDirty) requestRender();
+          if (renderDirty && !disposed && isVisible) requestRender();
         };
-        if (isSoftwareGl) afterDraw(done);
+        if (profile.isSoftwareGl) afterDraw(done);
         else done();
       });
     };
@@ -450,15 +810,14 @@ export default function Table3DViewer({
       isTransitioning = false;
     });
 
-    const clearGroup = (group: THREE.Group) => {
+    const clearDynamicTableMeshes = (group: THREE.Group) => {
       group.traverse((child) => {
         if ((child as THREE.Mesh).isMesh) {
           const m = child as THREE.Mesh;
-          m.geometry.dispose();
-          if (Array.isArray(m.material)) {
-            m.material.forEach((mat) => mat.dispose());
-          } else {
-            m.material.dispose();
+          if (m.userData.dynamicGeo) m.geometry.dispose();
+          if (m.userData.dynamicMat) {
+            if (Array.isArray(m.material)) m.material.forEach((mat) => mat.dispose());
+            else m.material.dispose();
           }
         }
       });
@@ -466,101 +825,63 @@ export default function Table3DViewer({
     };
 
     const rebuild = (seatCount: number, matFinish: TableFinish) => {
-      clearGroup(tableAssembly);
-      if (activeTexture) {
-        activeTexture.dispose();
-        activeTexture = null;
-      }
+      clearDynamicTableMeshes(tableAssembly);
 
-      const maxAniso = renderer.capabilities.getMaxAnisotropy();
-      activeTexture = createProceduralSurfaceTexture(matFinish, maxAniso);
-
-      const topMat = new THREE.MeshStandardMaterial({
-        map: activeTexture,
-        roughness: matFinish === 'marble' ? 0.22 : matFinish === 'walnut' ? 0.42 : 0.55,
-        metalness: matFinish === 'marble' ? 0.06 : 0.02,
-      });
-
-      const legMat = new THREE.MeshStandardMaterial({
-        color: 0x2a213d,
-        roughness: 0.3,
-        metalness: 0.78,
-      });
-
-      const upholsteryMat = new THREE.MeshStandardMaterial({
-        color: 0x8d70cc,
-        roughness: 0.85,
-        metalness: 0.04,
-      });
-
-      const mintTrimMat = new THREE.MeshStandardMaterial({
-        color: 0x0e9f84,
-        roughness: 0.4,
-        metalness: 0.2,
-      });
-
-      const plateMat = new THREE.MeshStandardMaterial({
-        color: 0xfbfafe,
-        roughness: 0.18,
-        metalness: 0.05,
-      });
-
-      const glassMat = new THREE.MeshPhysicalMaterial({
-        color: 0xe6f8f4,
-        roughness: 0.08,
-        metalness: 0,
-        transparent: true,
-        opacity: isSoftwareGl ? 0.38 : 0.52,
-        clearcoat: 1.0,
-      });
-
-      const tabletScreenMat = new THREE.MeshStandardMaterial({
-        color: 0x9b80d8,
-        emissive: 0x5c3e9e,
-        emissiveIntensity: 0.4,
-        roughness: 0.25,
-      });
-
+      const topMat = finishMaterialCache.get(matFinish)!;
       const clamped = Math.max(1, Math.min(8, Math.round(seatCount)));
       const tableY = 0.76;
 
+      let tabletScreenMat = tabletMaterialCache.get(clamped);
+      if (!tabletScreenMat) {
+        const tex = makeTabletScreenTexture(clamped);
+        tex.anisotropy = maxAniso;
+        tabletTextureCache.set(clamped, tex);
+        tabletScreenMat = new THREE.MeshBasicMaterial({ map: tex, toneMapped: false });
+        tabletMaterialCache.set(clamped, tabletScreenMat);
+      }
+
       if (clamped <= 2) {
-        // Bistro round pedestal table
         const radius = 0.58;
-        const topGeo = new THREE.CylinderGeometry(radius, radius * 0.98, 0.055, 36);
-        const top = new THREE.Mesh(topGeo, topMat);
+        const top = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius * 0.98, 0.055, 28), topMat);
         top.position.y = tableY;
-        top.castShadow = true;
+        top.castShadow = profile.enableShadows;
         top.receiveShadow = true;
+        top.userData.dynamicGeo = true;
         tableAssembly.add(top);
 
-        const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.06, tableY - 0.03, 18), legMat);
+        const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.06, tableY - 0.03, 14), shared.legMat);
         pole.position.y = (tableY - 0.03) / 2 + 0.02;
-        pole.castShadow = true;
+        pole.castShadow = profile.enableShadows;
+        pole.userData.dynamicGeo = true;
         tableAssembly.add(pole);
 
-        const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.35, 0.035, 24), legMat);
+        const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.35, 0.035, 18), shared.legMat);
         foot.position.y = 0.018;
-        foot.castShadow = true;
+        foot.castShadow = profile.enableShadows;
+        foot.userData.dynamicGeo = true;
         tableAssembly.add(foot);
 
         shadowPlane.scale.set(0.62, 0.62, 1);
 
         const angles = clamped === 1 ? [0] : [Math.PI / 2, -Math.PI / 2];
-        angles.forEach((a) => {
-          const dist = radius + 0.3;
-          const chair = buildChair(upholsteryMat, legMat, mintTrimMat);
+        angles.forEach((a, idx) => {
+          const dist = radius + 0.32;
+          const chair = buildChair(shared, profile.enableShadows);
           chair.position.set(Math.sin(a) * dist, 0, Math.cos(a) * dist);
           chair.rotation.y = a + Math.PI;
           tableAssembly.add(chair);
 
-          const setting = buildPlaceSetting(plateMat, mintTrimMat, glassMat);
+          const guest = buildSeatedPerson(idx, shared, profile.enableShadows);
+          guest.position.copy(chair.position);
+          guest.rotation.y = chair.rotation.y;
+          tableAssembly.add(guest);
+
+          const setting = buildPlaceSetting(shared, profile.enableShadows);
           setting.position.set(Math.sin(a) * (radius - 0.22), tableY + 0.028, Math.cos(a) * (radius - 0.22));
           setting.rotation.y = a + Math.PI;
           tableAssembly.add(setting);
         });
       } else {
-        // Rectangular rounded table scaled by seat count
         const isSmallRect = clamped <= 4;
         const w = isSmallRect ? 1.48 : clamped <= 6 ? 2.12 : 2.65;
         const d = isSmallRect ? 1.05 : 1.12;
@@ -575,12 +896,12 @@ export default function Table3DViewer({
         geo.rotateX(Math.PI / 2);
         const top = new THREE.Mesh(geo, topMat);
         top.position.y = tableY + 0.025;
-        top.castShadow = true;
+        top.castShadow = profile.enableShadows;
         top.receiveShadow = true;
+        top.userData.dynamicGeo = true;
         tableAssembly.add(top);
 
-        // 4 sturdy angled metal legs
-        const legGeo = new THREE.CylinderGeometry(0.032, 0.022, tableY, 14);
+        const legGeo = new THREE.CylinderGeometry(0.032, 0.022, tableY, 10);
         const lx = w / 2 - 0.18;
         const lz = d / 2 - 0.18;
         [
@@ -588,16 +909,16 @@ export default function Table3DViewer({
           [lx, -lz],
           [-lx, lz],
           [lx, lz],
-        ].forEach(([x, z]) => {
-          const leg = new THREE.Mesh(legGeo, legMat);
+        ].forEach(([x, z], idx) => {
+          const leg = new THREE.Mesh(legGeo, shared.legMat);
           leg.position.set(x, tableY / 2, z);
-          leg.castShadow = true;
+          leg.castShadow = profile.enableShadows;
+          if (idx === 0) leg.userData.dynamicGeo = true;
           tableAssembly.add(leg);
         });
 
         shadowPlane.scale.set(w / 2.6 + 0.35, d / 1.8 + 0.35, 1);
 
-        // Compute harmonious chair coordinates around the perimeter
         const chairPositions: Array<{ x: number; z: number; rot: number }> = [];
         if (clamped === 3) {
           chairPositions.push(
@@ -652,14 +973,18 @@ export default function Table3DViewer({
           );
         }
 
-        chairPositions.forEach(({ x, z, rot }) => {
-          const chair = buildChair(upholsteryMat, legMat, mintTrimMat);
+        chairPositions.forEach(({ x, z, rot }, idx) => {
+          const chair = buildChair(shared, profile.enableShadows);
           chair.position.set(x, 0, z);
           chair.rotation.y = rot;
           tableAssembly.add(chair);
 
-          const setting = buildPlaceSetting(plateMat, mintTrimMat, glassMat);
-          // Inset place setting nicely onto the table top
+          const guest = buildSeatedPerson(idx, shared, profile.enableShadows);
+          guest.position.set(x, 0, z);
+          guest.rotation.y = rot;
+          tableAssembly.add(guest);
+
+          const setting = buildPlaceSetting(shared, profile.enableShadows);
           const sx = x === -(w / 2 + 0.34) ? -w / 2 + 0.24 : x === w / 2 + 0.34 ? w / 2 - 0.24 : x;
           const sz = Math.abs(z) > d / 2 ? Math.sign(z) * (d / 2 - 0.24) : z;
           setting.position.set(sx, tableY + 0.036, sz);
@@ -668,12 +993,19 @@ export default function Table3DViewer({
         });
       }
 
-      // Centerpiece ordering tablet & ceramic vase
-      const center = buildCenterPiece(plateMat, legMat, tabletScreenMat);
+      const center = buildCenterPiece(shared.plateMat, shared.legMat, tabletScreenMat);
       center.position.y = tableY + 0.036;
+      center.traverse((child) => {
+        if ((child as THREE.Mesh).isMesh) {
+          const mesh = child as THREE.Mesh;
+          mesh.userData.dynamicGeo = true;
+          if (mesh.material !== shared.plateMat && mesh.material !== shared.legMat && mesh.material !== tabletScreenMat) {
+            mesh.userData.dynamicMat = true;
+          }
+        }
+      });
       tableAssembly.add(center);
 
-      // Pull camera gently back for larger banquet tables
       const zoomScale = clamped >= 7 ? 1.32 : clamped >= 5 ? 1.15 : 1.0;
       currentCamTargetPos.set(
         CAMERA_PRESETS[preset].pos[0] * zoomScale,
@@ -699,12 +1031,12 @@ export default function Table3DViewer({
     sceneRef.current = { rebuild, goToPreset };
     rebuild(seats, finish);
 
-    if (!isSoftwareGl) {
+    if (!profile.isSoftwareGl) {
       renderer.compile(scene, camera);
     }
 
     const onResize = () => {
-      if (!container) return;
+      if (!container || disposed) return;
       const nw = container.clientWidth || 500;
       const nh = container.clientHeight || 340;
       camera.aspect = nw / nh;
@@ -716,18 +1048,46 @@ export default function Table3DViewer({
     const ro = new ResizeObserver(onResize);
     ro.observe(container);
 
+    const stopVis = observeElementVisibility(container, (vis) => {
+      isVisible = vis;
+      if (vis && !disposed) {
+        lastTime = performance.now();
+        requestRender();
+      }
+    });
+
+    const detachCtx = attachContextLossHandlers(
+      renderer.domElement,
+      () => setContextLost(true),
+      () => {
+        setContextLost(false);
+        requestRender();
+      }
+    );
+
     return () => {
+      disposed = true;
       ro.disconnect();
+      stopVis();
+      detachCtx();
       cancelAnimationFrame(frameId);
       clearTimeout(frameId);
       controls.dispose();
-      clearGroup(tableAssembly);
+      clearDynamicTableMeshes(tableAssembly);
+      Object.values(shared).forEach((val) => {
+        if (Array.isArray(val)) val.forEach((m) => m.dispose());
+        else (val as { dispose?: () => void }).dispose?.();
+      });
+      finishTextureCache.forEach((t) => t.dispose());
+      finishMaterialCache.forEach((m) => m.dispose());
+      tabletTextureCache.forEach((t) => t.dispose());
+      tabletMaterialCache.forEach((m) => m.dispose());
+      if (envTex) envTex.dispose();
       floorGeo.dispose();
       floorMat.dispose();
       shadowPlaneGeo.dispose();
       shadowPlaneMat.dispose();
       shadowTex.dispose();
-      if (activeTexture) activeTexture.dispose();
       renderer.dispose();
       if (renderer.domElement.parentNode === container) {
         container.removeChild(renderer.domElement);
@@ -746,15 +1106,22 @@ export default function Table3DViewer({
   };
 
   return (
-    <div className={`relative w-full ${heightClass} rounded-2xl overflow-hidden border border-[#E3DBF4] bg-[#F5F2FB]`}>
+    <div className={`relative w-full ${heightClass} rounded-2xl overflow-hidden border border-[#F0D5BC] bg-[#F7F2EC]`}>
       {/* Dedicated WebGL Mount Container */}
       <div ref={mountRef} className="w-full h-full cursor-grab active:cursor-grabbing" />
+      {contextLost && (
+        <div className="absolute inset-0 bg-[#F7F2EC]/95 flex flex-col items-center justify-center gap-2 text-center p-6 z-30">
+          <i className="fa-solid fa-cube text-2xl text-[#CA6E20]" aria-hidden="true" />
+          <p className="text-sm font-black text-[#231A14]">Aperçu 3D temporairement en pause</p>
+          <p className="text-xs text-[#6B5B50]">Les ressources graphiques seront restaurées automatiquement.</p>
+        </div>
+      )}
 
       {/* Minimal Top-Left Info Label */}
-      <div className="absolute top-3.5 left-3.5 pointer-events-none select-none flex items-center gap-2 bg-white/95 border border-[#E3DBF4] rounded-xl px-3 py-1.5 text-xs">
-        <span className="font-black text-[#1F1830]">{tableLabel}</span>
-        <span className="text-[#8E84A5]">·</span>
-        <span className="font-bold text-[#7C5CBF] tabular-nums">
+      <div className="absolute top-3.5 left-3.5 pointer-events-none select-none flex items-center gap-2 bg-white/95 border border-[#F0D5BC] rounded-xl px-3 py-1.5 text-xs">
+        <span className="font-black text-[#231A14]">{tableLabel}</span>
+        <span className="text-[#938275]">·</span>
+        <span className="font-bold text-[#CA6E20] tabular-nums">
           {seats} {seats > 1 ? 'places' : 'place'}
         </span>
       </div>
@@ -765,13 +1132,13 @@ export default function Table3DViewer({
           <button
             type="button"
             onClick={() => setDockOpen((v) => !v)}
-            className="mb-1 px-2.5 py-0.5 rounded-t-lg bg-white/95 border border-[#E3DBF4] border-b-0 text-[10px] font-bold text-[#655B7A] hover:text-[#7C5CBF] cursor-pointer flex items-center gap-1"
+            className="mb-1 px-2.5 py-0.5 rounded-t-lg bg-white/95 border border-[#F0D5BC] border-b-0 text-[10px] font-bold text-[#6B5B50] hover:text-[#CA6E20] cursor-pointer flex items-center gap-1"
           >
             <i className={`fa-solid ${dockOpen ? 'fa-chevron-down' : 'fa-chevron-up'} text-[9px]`} aria-hidden="true" />
             {dockOpen ? 'Masquer' : 'Options 3D'}
           </button>
           {dockOpen && (
-            <div className="bg-white/95 border border-[#E3DBF4] rounded-xl px-2.5 py-1.5 shadow-sm flex flex-wrap items-center justify-center gap-2">
+            <div className="bg-white/95 border border-[#F0D5BC] rounded-xl px-2.5 py-1.5 shadow-sm flex flex-wrap items-center justify-center gap-2">
               <div className="flex items-center gap-1">
                 {(
                   [
@@ -786,8 +1153,8 @@ export default function Table3DViewer({
                     onClick={() => setFinish(f.id)}
                     className={`px-2 py-1 rounded-lg text-[11px] font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
                       finish === f.id
-                        ? 'bg-[#F2EDFC] text-[#6343A8]'
-                        : 'text-[#655B7A] hover:bg-[#FAF9FD]'
+                        ? 'bg-[#FBF1E8] text-[#A85816]'
+                        : 'text-[#6B5B50] hover:bg-[#FBF9F6]'
                     }`}
                     title={f.label}
                   >
@@ -800,7 +1167,7 @@ export default function Table3DViewer({
                 ))}
               </div>
 
-              <span className="h-4 w-px bg-[#E3DBF4] hidden sm:block" />
+              <span className="h-4 w-px bg-[#F0D5BC] hidden sm:block" />
 
               <div className="flex items-center gap-1">
                 {(
@@ -816,8 +1183,8 @@ export default function Table3DViewer({
                     onClick={() => handlePreset(c.id)}
                     className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors cursor-pointer ${
                       preset === c.id
-                        ? 'bg-[#7C5CBF] text-white'
-                        : 'text-[#655B7A] hover:bg-[#F2EDFC]'
+                        ? 'bg-[#CA6E20] text-white'
+                        : 'text-[#6B5B50] hover:bg-[#FBF1E8]'
                     }`}
                   >
                     {c.label}

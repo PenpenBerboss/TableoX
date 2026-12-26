@@ -1,5 +1,5 @@
 {
-  "name": "MboaEATS",
-  "description": "Plateforme moderne de commande et gestion de restaurant inspirée du Cameroun — POS, Commande Tablette, KDS Cuisine, Service en Salle & Tableau de bord.",
+  "name": "TableoX",
+  "description": "Plateforme universelle multi-établissements - commande tablette 3D, cuisine 3D, serveurs 3D, caisse temps réel, facturation QR/TVA, SMS/WhatsApp et Super Admin.",
   "requestFramePermissions": []
 }
