@@ -24,7 +24,7 @@ import Menu3DShowcase from '@/components/Menu3DShowcase';
 const Table3DViewer = dynamic(() => import('@/components/Table3DViewer'), {
   ssr: false,
   loading: () => (
-    <div className="w-full h-[300px] sm:h-[360px] rounded-2xl bg-[#FBF1E8] flex flex-col items-center justify-center text-[#CA6E20]">
+    <div className="w-full h-[300px] sm:h-[360px] rounded-2xl bg-[#EEF0FF] flex flex-col items-center justify-center text-[#474AF0]">
       <i className="fa-solid fa-cube text-3xl mb-2 opacity-60" aria-hidden="true" />
       <p className="text-xs font-bold">Chargement de la table 3D…</p>
     </div>
@@ -34,9 +34,9 @@ const Table3DViewer = dynamic(() => import('@/components/Table3DViewer'), {
 const RestaurantFloor3D = dynamic(() => import('@/components/RestaurantFloor3D'), {
   ssr: false,
   loading: () => (
-    <div className="w-full h-[380px] sm:h-[460px] rounded-2xl bg-white border border-[#ECE8E3] flex flex-col items-center justify-center text-[#CA6E20]">
+    <div className="w-full h-[380px] sm:h-[460px] rounded-2xl bg-white border border-[#E4E7F2] flex flex-col items-center justify-center text-[#474AF0]">
       <i className="fa-solid fa-layer-group text-2xl mb-2 opacity-70" aria-hidden="true" />
-      <p className="text-xs font-bold text-[#6B5B50]">Chargement du plan 3D…</p>
+      <p className="text-xs font-bold text-[#5A607F]">Chargement du plan 3D…</p>
     </div>
   ),
 });
@@ -352,20 +352,20 @@ export default function ClientTablet() {
   // ========== STEP 1: TABLE PICKER (Clean, zero leaked orders from other tables) ==========
   if (step === 'table') {
     return (
-      <div className="min-h-screen bg-[#FBF9F6] flex flex-col">
+      <div className="min-h-screen bg-[#F6F7FC] flex flex-col">
         <div className="brand-accent-bar h-1 w-full" aria-hidden="true" />
-        <header className="bg-white border-b border-[#EDE6DE] px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <header className="bg-white border-b border-[#E2E5F0] px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setUserRole('landing')}
-              className="px-3 py-2 rounded-xl border border-[#EDE6DE] text-sm font-bold text-[#231A14] hover:border-[#CA6E20] hover:text-[#CA6E20] transition-colors inline-flex items-center gap-2 whitespace-nowrap cursor-pointer"
+              className="px-3 py-2 rounded-xl border border-[#E2E5F0] text-sm font-bold text-[#14162B] hover:border-[#474AF0] hover:text-[#474AF0] transition-colors inline-flex items-center gap-2 whitespace-nowrap cursor-pointer"
             >
               <i className="fa-solid fa-arrow-left text-xs" aria-hidden="true" />
               <span className="hidden sm:inline">Retour</span>
             </button>
             <BrandLogo size="sm" onClick={() => setUserRole('landing')} />
-            <div className="hidden sm:flex items-center gap-2 pl-2.5 border-l border-[#EDE6DE]">
+            <div className="hidden sm:flex items-center gap-2 pl-2.5 border-l border-[#E2E5F0]">
               <InstitutionLogo
                 logoUrl={effectiveLogoUrl}
                 name={billingSettings.institutionName}
@@ -373,12 +373,12 @@ export default function ClientTablet() {
                 sizeClass="w-8 h-8"
                 roundedClass="rounded-lg"
               />
-              <span className="text-xs font-black text-[#231A14] truncate max-w-[160px]">
+              <span className="text-xs font-black text-[#14162B] truncate max-w-[160px]">
                 {billingSettings.institutionName}
               </span>
             </div>
           </div>
-          <span className="text-xs sm:text-sm font-bold text-[#6B5B50] whitespace-nowrap">
+          <span className="text-xs sm:text-sm font-bold text-[#5A607F] whitespace-nowrap">
             Étape 1 / 3 · Emplacement
           </span>
         </header>
@@ -390,10 +390,10 @@ export default function ClientTablet() {
           className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8"
         >
           <div className="text-center max-w-xl mx-auto">
-            <h1 className="text-2xl sm:text-4xl font-black text-[#231A14] tracking-tight">
+            <h1 className="text-2xl sm:text-4xl font-black text-[#14162B] tracking-tight">
               Bienvenue chez {billingSettings.institutionName}
             </h1>
-            <p className="text-[#6B5B50] mt-2 text-sm sm:text-base">
+            <p className="text-[#5A607F] mt-2 text-sm sm:text-base">
               Sélectionnez votre mode de service et choisissez votre emplacement.
             </p>
           </div>
@@ -420,8 +420,8 @@ export default function ClientTablet() {
                 }}
                 className={`py-3.5 px-3 rounded-xl font-bold text-sm border transition-all flex flex-col sm:flex-row items-center justify-center gap-2 cursor-pointer ${
                   orderType === svc.id
-                    ? 'bg-[#CA6E20] text-white border-[#CA6E20] shadow-sm'
-                    : 'bg-white text-[#6B5B50] border-[#EDE6DE] hover:border-[#CA6E20]'
+                    ? 'bg-[#474AF0] text-white border-[#474AF0] shadow-sm'
+                    : 'bg-white text-[#5A607F] border-[#E2E5F0] hover:border-[#474AF0]'
                 }`}
               >
                 <i className={svc.icon} aria-hidden="true" />
@@ -431,15 +431,15 @@ export default function ClientTablet() {
           </div>
 
           {/* Réservation & Accès rapide par identifiant TB-XXXX */}
-          <div className="bg-white border border-[#F0D5BC] rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-xs">
+          <div className="bg-white border border-[#CFD2FB] rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-xs">
             <div className="flex items-start sm:items-center gap-3">
-              <span className="w-10 h-10 rounded-xl bg-[#FBF1E8] text-[#CA6E20] inline-flex items-center justify-center shrink-0">
+              <span className="w-10 h-10 rounded-xl bg-[#EEF0FF] text-[#474AF0] inline-flex items-center justify-center shrink-0">
                 <i className="fa-solid fa-key" aria-hidden="true" />
               </span>
               <div>
-                <h2 className="text-sm font-bold text-[#231A14]">Vous avez réservé une table ?</h2>
-                <p className="text-xs text-[#6B5B50]">
-                  Entrez votre code personnel (ex : <span className="font-mono font-bold text-[#CA6E20]">TB-4821</span>) pour ouvrir instantanément votre table.
+                <h2 className="text-sm font-bold text-[#14162B]">Vous avez réservé une table ?</h2>
+                <p className="text-xs text-[#5A607F]">
+                  Entrez votre code personnel (ex : <span className="font-mono font-bold text-[#474AF0]">TB-4821</span>) pour ouvrir instantanément votre table.
                 </p>
               </div>
             </div>
@@ -459,11 +459,11 @@ export default function ClientTablet() {
                     if (checkinError) clearCheckinError();
                   }}
                   placeholder="Code TB-XXXX"
-                  className="w-full sm:w-36 px-3 py-2 rounded-xl border border-[#F0D5BC] font-mono text-sm uppercase outline-none focus:border-[#CA6E20]"
+                  className="w-full sm:w-36 px-3 py-2 rounded-xl border border-[#CFD2FB] font-mono text-sm uppercase outline-none focus:border-[#474AF0]"
                 />
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-xl bg-[#1E4E5F] hover:bg-[#153A47] text-white text-xs sm:text-sm font-bold whitespace-nowrap cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-[#0F9B8E] hover:bg-[#0A7A70] text-white text-xs sm:text-sm font-bold whitespace-nowrap cursor-pointer"
                 >
                   Ouvrir
                 </button>
@@ -471,7 +471,7 @@ export default function ClientTablet() {
               <button
                 type="button"
                 onClick={() => setReservationModalOpen(true)}
-                className="px-4 py-2 rounded-xl border border-[#CA6E20] text-[#CA6E20] hover:bg-[#FBF1E8] text-xs sm:text-sm font-bold whitespace-nowrap cursor-pointer inline-flex items-center justify-center gap-1.5"
+                className="px-4 py-2 rounded-xl border border-[#474AF0] text-[#474AF0] hover:bg-[#EEF0FF] text-xs sm:text-sm font-bold whitespace-nowrap cursor-pointer inline-flex items-center justify-center gap-1.5"
               >
                 <i className="fa-regular fa-calendar-check" aria-hidden="true" />
                 Réserver
@@ -485,7 +485,7 @@ export default function ClientTablet() {
             </p>
           )}
 
-          <div className="bg-white border border-[#EDE6DE] rounded-2xl p-5 sm:p-7 space-y-6">
+          <div className="bg-white border border-[#E2E5F0] rounded-2xl p-5 sm:p-7 space-y-6">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div className="flex flex-wrap items-center gap-2">
                 {zones.map((z) => (
@@ -495,8 +495,8 @@ export default function ClientTablet() {
                     onClick={() => setSelectedZone(z)}
                     className={`px-4 py-2.5 min-h-[42px] rounded-xl text-xs sm:text-sm font-bold transition-colors whitespace-nowrap cursor-pointer ${
                       selectedZone === z
-                        ? 'bg-[#231A14] text-white'
-                        : 'bg-[#FBF3EC] text-[#6B5B50] hover:bg-[#F2E0CE]'
+                        ? 'bg-[#14162B] text-white'
+                        : 'bg-[#F1F3FF] text-[#5A607F] hover:bg-[#D6D9FD]'
                     }`}
                   >
                     {z}
@@ -516,11 +516,11 @@ export default function ClientTablet() {
                   value={manualTable}
                   onChange={(e) => setManualTable(e.target.value)}
                   placeholder="N° table (ex : T4)"
-                  className="flex-1 md:w-44 px-3.5 py-2.5 min-h-[44px] rounded-xl border border-[#F0D5BC] text-sm outline-none focus:border-[#CA6E20]"
+                  className="flex-1 md:w-44 px-3.5 py-2.5 min-h-[44px] rounded-xl border border-[#CFD2FB] text-sm outline-none focus:border-[#474AF0]"
                 />
                 <button
                   type="submit"
-                  className="px-4 py-2.5 min-h-[44px] rounded-xl bg-[#CA6E20] hover:bg-[#A85816] text-white text-sm font-bold whitespace-nowrap cursor-pointer transition-colors"
+                  className="px-4 py-2.5 min-h-[44px] rounded-xl bg-[#474AF0] hover:bg-[#3437D6] text-white text-sm font-bold whitespace-nowrap cursor-pointer transition-colors"
                 >
                   Continuer
                 </button>
@@ -528,9 +528,9 @@ export default function ClientTablet() {
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-4">
-              <div className="flex flex-wrap items-center gap-5 text-xs font-bold text-[#6B5B50]">
+              <div className="flex flex-wrap items-center gap-5 text-xs font-bold text-[#5A607F]">
                 <span className="inline-flex items-center gap-1.5">
-                  <i className="fa-solid fa-square text-[#1E4E5F]" aria-hidden="true" /> Libre
+                  <i className="fa-solid fa-square text-[#0F9B8E]" aria-hidden="true" /> Libre
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <i className="fa-solid fa-square text-[#D99B26]" aria-hidden="true" /> Réservée (bloquée)
@@ -540,12 +540,12 @@ export default function ClientTablet() {
                 </span>
               </div>
 
-              <div className="inline-flex items-center gap-1 p-1 rounded-xl border border-[#EDE6DE] bg-[#FBF9F6]">
+              <div className="inline-flex items-center gap-1 p-1 rounded-xl border border-[#E2E5F0] bg-[#F6F7FC]">
                 <button
                   type="button"
                   onClick={() => setTablePickerView('grid')}
                   className={`px-3.5 py-2 min-h-[40px] rounded-lg text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
-                    tablePickerView === 'grid' ? 'bg-white text-[#CA6E20] shadow-xs' : 'text-[#6B5B50] hover:text-[#231A14]'
+                    tablePickerView === 'grid' ? 'bg-white text-[#474AF0] shadow-xs' : 'text-[#5A607F] hover:text-[#14162B]'
                   }`}
                 >
                   <i className="fa-solid fa-border-all text-[11px]" aria-hidden="true" />
@@ -555,7 +555,7 @@ export default function ClientTablet() {
                   type="button"
                   onClick={() => setTablePickerView('floor3d')}
                   className={`px-3.5 py-2 min-h-[40px] rounded-lg text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
-                    tablePickerView === 'floor3d' ? 'bg-[#CA6E20] text-white' : 'text-[#6B5B50] hover:text-[#231A14]'
+                    tablePickerView === 'floor3d' ? 'bg-[#474AF0] text-white' : 'text-[#5A607F] hover:text-[#14162B]'
                   }`}
                 >
                   <i className="fa-solid fa-layer-group text-[11px]" aria-hidden="true" />
@@ -589,14 +589,14 @@ export default function ClientTablet() {
                   const isLocked = isReservedLocked || isOccupiedLocked;
 
                   const style = ownConfirmed
-                    ? 'bg-[#E8F1F4] border-[#1E4E5F] text-[#153A47] ring-2 ring-[#1E4E5F]/25 hover:bg-[#1E4E5F] hover:text-white cursor-pointer hover:-translate-y-0.5'
+                    ? 'bg-[#E6F6F4] border-[#0F9B8E] text-[#0A7A70] ring-2 ring-[#0F9B8E]/25 hover:bg-[#0F9B8E] hover:text-white cursor-pointer hover:-translate-y-0.5'
                     : t.status === 'vacant'
-                      ? 'bg-[#E8F1F4] border-[#8EC0CE] text-[#153A47] hover:bg-[#1E4E5F] hover:text-white cursor-pointer hover:-translate-y-0.5'
+                      ? 'bg-[#E6F6F4] border-[#76E0D7] text-[#0A7A70] hover:bg-[#0F9B8E] hover:text-white cursor-pointer hover:-translate-y-0.5'
                       : isReservedLocked
                         ? 'bg-[#FBF6EB] border-[#E6D5B3] text-[#8E7A56] opacity-65 grayscale-[35%] cursor-not-allowed'
                         : isOccupiedLocked
                           ? 'bg-[#ECE9E6] border-[#D4CFC9] text-[#8E867F] opacity-60 grayscale cursor-not-allowed'
-                          : 'bg-[#F6F1EC] border-[#E5DBD1] text-[#5F5046] hover:border-[#CA6E20] cursor-pointer hover:-translate-y-0.5';
+                          : 'bg-[#EFF1F9] border-[#D7DBEA] text-[#4E5470] hover:border-[#474AF0] cursor-pointer hover:-translate-y-0.5';
 
                   const label = ownConfirmed
                     ? 'Votre table'
@@ -667,14 +667,14 @@ export default function ClientTablet() {
   // ========== STEP 2: NUMBER OF SEATS + LIVE INTERACTIVE 3D TABLE ==========
   if (step === 'people') {
     return (
-      <div className="min-h-screen bg-[#FBF9F6] flex flex-col">
+      <div className="min-h-screen bg-[#F6F7FC] flex flex-col">
         <div className="brand-accent-bar h-1 w-full" aria-hidden="true" />
-        <header className="bg-white border-b border-[#EDE6DE] px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <header className="bg-white border-b border-[#E2E5F0] px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-2 sm:gap-3">
             <button
               type="button"
               onClick={handleBack}
-              className="px-3 py-2 rounded-xl border border-[#EDE6DE] text-sm font-bold text-[#231A14] hover:border-[#CA6E20] inline-flex items-center gap-2 whitespace-nowrap cursor-pointer"
+              className="px-3 py-2 rounded-xl border border-[#E2E5F0] text-sm font-bold text-[#14162B] hover:border-[#474AF0] inline-flex items-center gap-2 whitespace-nowrap cursor-pointer"
             >
               <i className="fa-solid fa-arrow-left text-xs" aria-hidden="true" />
               Retour
@@ -682,12 +682,12 @@ export default function ClientTablet() {
             <button
               type="button"
               onClick={() => setUserRole('landing')}
-              className="text-sm font-bold text-[#6B5B50] hover:text-[#231A14] whitespace-nowrap cursor-pointer px-2"
+              className="text-sm font-bold text-[#5A607F] hover:text-[#14162B] whitespace-nowrap cursor-pointer px-2"
             >
               Accueil
             </button>
           </div>
-          <span className="text-xs sm:text-sm font-bold text-[#CA6E20] whitespace-nowrap">
+          <span className="text-xs sm:text-sm font-bold text-[#474AF0] whitespace-nowrap">
             {orderType === 'delivery'
               ? 'Livraison · Étape 2 / 3'
               : orderType === 'takeaway'
@@ -710,13 +710,13 @@ export default function ClientTablet() {
                 tableLabel={`Table ${tableId}`}
                 heightClass="h-[280px] sm:h-[340px] md:h-[380px] lg:h-[420px]"
               />
-              <p className="text-xs text-[#6B5B50] text-center">
-                <i className="fa-solid fa-hand-pointer mr-1.5 text-[#CA6E20]" aria-hidden="true" />
+              <p className="text-xs text-[#5A607F] text-center">
+                <i className="fa-solid fa-hand-pointer mr-1.5 text-[#474AF0]" aria-hidden="true" />
                 Faites pivoter votre table 3D pour prévisualiser la disposition des {numPeople} {numPeople > 1 ? 'places' : 'place'}.
               </p>
             </div>
           ) : (
-            <div className="md:col-span-6 bg-white border border-[#EDE6DE] rounded-2xl p-6 sm:p-8 space-y-6">
+            <div className="md:col-span-6 bg-white border border-[#E2E5F0] rounded-2xl p-6 sm:p-8 space-y-6">
               <div className="flex items-center gap-4">
                 <InstitutionLogo
                   logoUrl={effectiveLogoUrl}
@@ -726,11 +726,11 @@ export default function ClientTablet() {
                   roundedClass="rounded-2xl"
                 />
                 <div>
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-[#CA6E20]">
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-[#474AF0]">
                     <i className={`fa-solid ${orderType === 'delivery' ? 'fa-motorcycle' : 'fa-bag-shopping'}`} aria-hidden="true" />
                     {orderType === 'delivery' ? 'Livraison à domicile' : 'Retrait au comptoir'}
                   </span>
-                  <h2 className="text-xl font-black text-[#231A14] mt-0.5">
+                  <h2 className="text-xl font-black text-[#14162B] mt-0.5">
                     {billingSettings.institutionName}
                   </h2>
                 </div>
@@ -759,14 +759,14 @@ export default function ClientTablet() {
                 ].map((row) => (
                   <div
                     key={row.title}
-                    className="flex items-start gap-3.5 p-3.5 rounded-xl bg-[#FBF9F6] border border-[#EDE6DE]"
+                    className="flex items-start gap-3.5 p-3.5 rounded-xl bg-[#F6F7FC] border border-[#E2E5F0]"
                   >
-                    <span className="w-9 h-9 rounded-lg bg-[#FBF1E8] text-[#CA6E20] inline-flex items-center justify-center shrink-0">
+                    <span className="w-9 h-9 rounded-lg bg-[#EEF0FF] text-[#474AF0] inline-flex items-center justify-center shrink-0">
                       <i className={`${row.icon} text-sm`} aria-hidden="true" />
                     </span>
                     <div className="min-w-0">
-                      <p className="text-xs font-black text-[#231A14]">{row.title}</p>
-                      <p className="text-xs text-[#6B5B50] mt-0.5 leading-relaxed">{row.desc}</p>
+                      <p className="text-xs font-black text-[#14162B]">{row.title}</p>
+                      <p className="text-xs text-[#5A607F] mt-0.5 leading-relaxed">{row.desc}</p>
                     </div>
                   </div>
                 ))}
@@ -775,16 +775,16 @@ export default function ClientTablet() {
           )}
 
           {/* Right Panel: Guest Count (dine_in only) & Customer Info */}
-          <div className={`${orderType === 'dine_in' ? 'md:col-span-6 lg:col-span-5' : 'md:col-span-6'} bg-white border border-[#EDE6DE] rounded-2xl p-5 sm:p-6 lg:p-7 space-y-5`}>
+          <div className={`${orderType === 'dine_in' ? 'md:col-span-6 lg:col-span-5' : 'md:col-span-6'} bg-white border border-[#E2E5F0] rounded-2xl p-5 sm:p-6 lg:p-7 space-y-5`}>
             <div>
-              <h2 className="text-2xl font-black text-[#231A14] tracking-tight">
+              <h2 className="text-2xl font-black text-[#14162B] tracking-tight">
                 {orderType === 'delivery'
                   ? 'Coordonnées de livraison'
                   : orderType === 'takeaway'
                     ? 'Informations de retrait'
                     : 'Combien êtes-vous ?'}
               </h2>
-              <p className="text-sm text-[#6B5B50] mt-1.5">
+              <p className="text-sm text-[#5A607F] mt-1.5">
                 {orderType === 'delivery'
                   ? 'Renseignez votre nom, téléphone et adresse pour acheminer votre commande.'
                   : orderType === 'takeaway'
@@ -802,8 +802,8 @@ export default function ClientTablet() {
                     onClick={() => setNumPeople(n)}
                     className={`min-h-[54px] py-3.5 rounded-xl border text-xl font-black tabular-nums transition-all cursor-pointer ${
                       numPeople === n
-                        ? 'bg-[#CA6E20] text-white border-[#CA6E20] shadow-sm'
-                        : 'bg-[#FBF9F6] text-[#231A14] border-[#EDE6DE] hover:border-[#CA6E20] hover:bg-white'
+                        ? 'bg-[#474AF0] text-white border-[#474AF0] shadow-sm'
+                        : 'bg-[#F6F7FC] text-[#14162B] border-[#E2E5F0] hover:border-[#474AF0] hover:bg-white'
                     }`}
                   >
                     {n}
@@ -814,7 +814,7 @@ export default function ClientTablet() {
 
             <div className="space-y-3">
               <div>
-                <label className="block text-xs font-bold text-[#6B5B50] mb-1">
+                <label className="block text-xs font-bold text-[#5A607F] mb-1">
                   {orderType === 'delivery' ? 'Votre nom complet *' : 'Votre nom ou groupe (optionnel)'}
                 </label>
                 <input
@@ -822,11 +822,11 @@ export default function ClientTablet() {
                   value={customerName}
                   onChange={(e) => setCustomerName(e.target.value)}
                   placeholder={orderType === 'delivery' ? 'Ex : Brice Ndongo' : 'Ex : Table Invités'}
-                  className="w-full px-3.5 py-3 min-h-[44px] rounded-xl border border-[#F0D5BC] text-sm outline-none focus:border-[#CA6E20]"
+                  className="w-full px-3.5 py-3 min-h-[44px] rounded-xl border border-[#CFD2FB] text-sm outline-none focus:border-[#474AF0]"
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-[#6B5B50] mb-1">
+                <label className="block text-xs font-bold text-[#5A607F] mb-1">
                   {orderType === 'delivery' ? 'Téléphone / WhatsApp livraison *' : 'Téléphone pour le reçu (optionnel)'}
                 </label>
                 <input
@@ -834,18 +834,18 @@ export default function ClientTablet() {
                   value={customerPhone}
                   onChange={(e) => setCustomerPhone(e.target.value)}
                   placeholder="Ex : +237 6XX XX XX XX"
-                  className="w-full px-3.5 py-3 min-h-[44px] rounded-xl border border-[#F0D5BC] text-sm outline-none focus:border-[#CA6E20]"
+                  className="w-full px-3.5 py-3 min-h-[44px] rounded-xl border border-[#CFD2FB] text-sm outline-none focus:border-[#474AF0]"
                 />
               </div>
               {orderType === 'delivery' && (
                 <>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-xs font-bold text-[#6B5B50] mb-1">Quartier</label>
+                      <label className="block text-xs font-bold text-[#5A607F] mb-1">Quartier</label>
                       <select
                         value={deliveryQuarter}
                         onChange={(e) => setDeliveryQuarter(e.target.value)}
-                        className="w-full px-3 py-3 min-h-[44px] rounded-xl border border-[#F0D5BC] text-sm bg-white outline-none focus:border-[#CA6E20]"
+                        className="w-full px-3 py-3 min-h-[44px] rounded-xl border border-[#CFD2FB] text-sm bg-white outline-none focus:border-[#474AF0]"
                       >
                         <option value="Akwa">Akwa</option>
                         <option value="Bonapriso">Bonapriso</option>
@@ -858,24 +858,24 @@ export default function ClientTablet() {
                       </select>
                     </div>
                     <div>
-                      <label className="block text-xs font-bold text-[#6B5B50] mb-1">Repère / adresse</label>
+                      <label className="block text-xs font-bold text-[#5A607F] mb-1">Repère / adresse</label>
                       <input
                         type="text"
                         value={deliveryAddress}
                         onChange={(e) => setDeliveryAddress(e.target.value)}
                         placeholder="Ex : Face pharmacie, immeuble 2"
-                        className="w-full px-3.5 py-3 min-h-[44px] rounded-xl border border-[#F0D5BC] text-sm outline-none focus:border-[#CA6E20]"
+                        className="w-full px-3.5 py-3 min-h-[44px] rounded-xl border border-[#CFD2FB] text-sm outline-none focus:border-[#474AF0]"
                       />
                     </div>
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-[#6B5B50] mb-1">Note au livreur (optionnel)</label>
+                    <label className="block text-xs font-bold text-[#5A607F] mb-1">Note au livreur (optionnel)</label>
                     <input
                       type="text"
                       value={deliveryNote}
                       onChange={(e) => setDeliveryNote(e.target.value)}
                       placeholder="Ex : Appelez à l’entrée du portail"
-                      className="w-full px-3.5 py-3 min-h-[44px] rounded-xl border border-[#F0D5BC] text-sm outline-none focus:border-[#CA6E20]"
+                      className="w-full px-3.5 py-3 min-h-[44px] rounded-xl border border-[#CFD2FB] text-sm outline-none focus:border-[#474AF0]"
                     />
                   </div>
                 </>
@@ -885,7 +885,7 @@ export default function ClientTablet() {
             <button
               type="button"
               onClick={() => handleStartOrdering(orderType === 'dine_in' ? numPeople : 1)}
-              className="w-full min-h-[52px] py-3.5 rounded-xl bg-[#CA6E20] hover:bg-[#A85816] text-white font-bold text-sm sm:text-base transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full min-h-[52px] py-3.5 rounded-xl bg-[#474AF0] hover:bg-[#3437D6] text-white font-bold text-sm sm:text-base transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
             >
               <span>
                 {orderType === 'dine_in'
@@ -903,10 +903,10 @@ export default function ClientTablet() {
   // ========== STEP 3: CLEAN PRIVATE ORDERING WORKSPACE ==========
   const CartPanelContent = (
     <div className="flex flex-col h-full">
-      <div className="p-4 sm:p-5 border-b border-[#EDE6DE] flex items-center justify-between gap-2 shrink-0">
+      <div className="p-4 sm:p-5 border-b border-[#E2E5F0] flex items-center justify-between gap-2 shrink-0">
         <div>
-          <h2 className="text-lg font-black text-[#231A14]">Ma commande</h2>
-          <p className="text-xs text-[#6B5B50] font-bold">
+          <h2 className="text-lg font-black text-[#14162B]">Ma commande</h2>
+          <p className="text-xs text-[#5A607F] font-bold">
             {orderType === 'delivery'
               ? `Livraison · ${deliveryQuarter}`
               : orderType === 'takeaway'
@@ -915,12 +915,12 @@ export default function ClientTablet() {
             · {totalItemsCount} art.
           </p>
         </div>
-        <div className="flex items-center gap-1 bg-[#FBF1E8] p-1 rounded-lg">
+        <div className="flex items-center gap-1 bg-[#EEF0FF] p-1 rounded-lg">
           <button
             type="button"
             onClick={() => setCartViewMode('guest')}
             className={`px-2.5 py-1 rounded text-[11px] font-bold transition-colors cursor-pointer whitespace-nowrap ${
-              cartViewMode === 'guest' ? 'bg-white text-[#CA6E20] shadow-xs' : 'text-[#6B5B50]'
+              cartViewMode === 'guest' ? 'bg-white text-[#474AF0] shadow-xs' : 'text-[#5A607F]'
             }`}
           >
             Convives
@@ -929,7 +929,7 @@ export default function ClientTablet() {
             type="button"
             onClick={() => setCartViewMode('course')}
             className={`px-2.5 py-1 rounded text-[11px] font-bold transition-colors cursor-pointer whitespace-nowrap ${
-              cartViewMode === 'course' ? 'bg-white text-[#CA6E20] shadow-xs' : 'text-[#6B5B50]'
+              cartViewMode === 'course' ? 'bg-white text-[#474AF0] shadow-xs' : 'text-[#5A607F]'
             }`}
           >
             Services
@@ -939,39 +939,39 @@ export default function ClientTablet() {
 
       <div className="flex-1 overflow-y-auto p-4 space-y-3">
         {cart.length === 0 ? (
-          <div className="h-full min-h-[200px] flex flex-col items-center justify-center text-center text-[#6B5B50] p-6">
-            <span className="w-14 h-14 rounded-2xl bg-[#FBF1E8] inline-flex items-center justify-center text-2xl text-[#DF8B42] mb-3">
+          <div className="h-full min-h-[200px] flex flex-col items-center justify-center text-center text-[#5A607F] p-6">
+            <span className="w-14 h-14 rounded-2xl bg-[#EEF0FF] inline-flex items-center justify-center text-2xl text-[#6B6EF5] mb-3">
               <i className="fa-solid fa-basket-shopping" aria-hidden="true" />
             </span>
-            <p className="font-bold text-sm text-[#231A14]">Sélection vide</p>
+            <p className="font-bold text-sm text-[#14162B]">Sélection vide</p>
             <p className="text-xs mt-1">
-              Ajoutez des articles pour <span className="font-bold text-[#CA6E20]">Personne {currentPerson}</span>.
+              Ajoutez des articles pour <span className="font-bold text-[#474AF0]">Personne {currentPerson}</span>.
             </p>
           </div>
         ) : (
           groupedCart.map(([groupName, group]) => (
-            <div key={groupName} className="bg-[#FBF9F6] border border-[#EDE6DE] rounded-xl overflow-hidden">
-              <div className="px-3.5 py-2.5 bg-white border-b border-[#EDE6DE] flex items-center justify-between text-xs font-black">
-                <span className="text-[#231A14] inline-flex items-center gap-2">
+            <div key={groupName} className="bg-[#F6F7FC] border border-[#E2E5F0] rounded-xl overflow-hidden">
+              <div className="px-3.5 py-2.5 bg-white border-b border-[#E2E5F0] flex items-center justify-between text-xs font-black">
+                <span className="text-[#14162B] inline-flex items-center gap-2">
                   <i
                     className={`fa-solid ${
-                      cartViewMode === 'guest' ? 'fa-user text-[#CA6E20]' : 'fa-bell-concierge text-[#1E4E5F]'
+                      cartViewMode === 'guest' ? 'fa-user text-[#474AF0]' : 'fa-bell-concierge text-[#0F9B8E]'
                     }`}
                     aria-hidden="true"
                   />
                   {groupName}
                 </span>
-                <span className="text-[#CA6E20] tabular-nums">{formatMoney(group.total, currency)}</span>
+                <span className="text-[#474AF0] tabular-nums">{formatMoney(group.total, currency)}</span>
               </div>
-              <div className="divide-y divide-[#EDE6DE]">
+              <div className="divide-y divide-[#E2E5F0]">
                 {group.items.map(({ item, idx }) => (
                   <div key={`${item.productId}-${idx}`} className="p-3 flex items-start gap-2.5 bg-white">
-                    <div className="w-11 h-11 rounded-lg overflow-hidden shrink-0 border border-[#EDE6DE]">
+                    <div className="w-11 h-11 rounded-lg overflow-hidden shrink-0 border border-[#E2E5F0]">
                       <DishImage src={item.image} alt={item.name} className="w-full h-full object-cover" />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm font-bold text-[#231A14] leading-tight truncate">{item.name}</p>
-                      <p className="text-xs font-black text-[#1E4E5F] tabular-nums mt-0.5">
+                      <p className="text-sm font-bold text-[#14162B] leading-tight truncate">{item.name}</p>
+                      <p className="text-xs font-black text-[#0F9B8E] tabular-nums mt-0.5">
                         {formatMoney(item.price * item.quantity, currency)}
                       </p>
                       {item.selectedOptions && item.selectedOptions.length > 0 && (
@@ -979,7 +979,7 @@ export default function ClientTablet() {
                           {item.selectedOptions.map((o) => (
                             <span
                               key={o.name}
-                              className="text-[10px] font-bold bg-[#FBF1E8] text-[#A85816] px-1.5 py-0.5 rounded"
+                              className="text-[10px] font-bold bg-[#EEF0FF] text-[#3437D6] px-1.5 py-0.5 rounded"
                             >
                               + {o.name}
                             </span>
@@ -991,16 +991,16 @@ export default function ClientTablet() {
                       <button
                         type="button"
                         onClick={() => removeFromCart(idx)}
-                        className="w-8 h-8 rounded-lg hover:bg-[#FCEEF1] text-[#A19185] hover:text-[#D1435B] text-xs flex items-center justify-center cursor-pointer"
+                        className="w-8 h-8 rounded-lg hover:bg-[#FCEEF1] text-[#8F95B0] hover:text-[#D1435B] text-xs flex items-center justify-center cursor-pointer"
                         aria-label={`Retirer ${item.name}`}
                       >
                         <i className="fa-regular fa-trash-can" aria-hidden="true" />
                       </button>
-                      <div className="flex items-center gap-1 bg-[#FBF9F6] border border-[#EDE6DE] rounded-xl p-0.5">
+                      <div className="flex items-center gap-1 bg-[#F6F7FC] border border-[#E2E5F0] rounded-xl p-0.5">
                         <button
                           type="button"
                           onClick={() => decreaseQuantity(idx)}
-                          className="w-8 h-8 rounded-lg hover:bg-[#EDE6DE] text-xs flex items-center justify-center cursor-pointer"
+                          className="w-8 h-8 rounded-lg hover:bg-[#E2E5F0] text-xs flex items-center justify-center cursor-pointer"
                           aria-label="Diminuer"
                         >
                           <i className="fa-solid fa-minus text-[10px]" aria-hidden="true" />
@@ -1012,7 +1012,7 @@ export default function ClientTablet() {
                             const prod = products.find((p) => p.id === item.productId);
                             if (prod) addToCart(prod, item.selectedOptions || [], item.guestNumber || 1);
                           }}
-                          className="w-8 h-8 rounded-lg bg-[#CA6E20] text-white hover:bg-[#A85816] text-xs flex items-center justify-center cursor-pointer"
+                          className="w-8 h-8 rounded-lg bg-[#474AF0] text-white hover:bg-[#3437D6] text-xs flex items-center justify-center cursor-pointer"
                           aria-label="Augmenter"
                         >
                           <i className="fa-solid fa-plus text-[10px]" aria-hidden="true" />
@@ -1027,7 +1027,7 @@ export default function ClientTablet() {
         )}
       </div>
 
-      <div className="p-4 border-t border-[#EDE6DE] bg-white space-y-3 shrink-0">
+      <div className="p-4 border-t border-[#E2E5F0] bg-white space-y-3 shrink-0">
         {currentPerson === numPeople && (
           <>
             <input
@@ -1035,7 +1035,7 @@ export default function ClientTablet() {
               value={remarks}
               onChange={(e) => setRemarks(e.target.value)}
               placeholder="Instruction particulière (ex : allergies, sans piment)..."
-              className="w-full px-3 py-2.5 min-h-[42px] rounded-xl border border-[#F0D5BC] text-xs outline-none focus:border-[#CA6E20]"
+              className="w-full px-3 py-2.5 min-h-[42px] rounded-xl border border-[#CFD2FB] text-xs outline-none focus:border-[#474AF0]"
             />
             <div className="grid grid-cols-3 gap-1.5">
               {availablePayments.map((m) => (
@@ -1045,8 +1045,8 @@ export default function ClientTablet() {
                   onClick={() => setPaymentMethod(m.id)}
                   className={`py-2.5 px-2 min-h-[44px] rounded-xl border text-[11px] font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap ${
                     paymentMethod === m.id
-                      ? 'bg-[#FBF1E8] border-[#CA6E20] text-[#964D12]'
-                      : 'bg-white border-[#EDE6DE] text-[#6B5B50]'
+                      ? 'bg-[#EEF0FF] border-[#474AF0] text-[#2B2EC0]'
+                      : 'bg-white border-[#E2E5F0] text-[#5A607F]'
                   }`}
                 >
                   <i className={m.icon} aria-hidden="true" />
@@ -1058,27 +1058,27 @@ export default function ClientTablet() {
         )}
 
         <div className="space-y-1 text-xs pt-1">
-          <div className="flex justify-between text-[#6B5B50]">
+          <div className="flex justify-between text-[#5A607F]">
             <span>Sous-total</span>
-            <span className="font-bold text-[#231A14] tabular-nums">{formatMoney(totals.subtotal, currency)}</span>
+            <span className="font-bold text-[#14162B] tabular-nums">{formatMoney(totals.subtotal, currency)}</span>
           </div>
           {totals.discount > 0 && (
-            <div className="flex justify-between text-[#1E4E5F]">
+            <div className="flex justify-between text-[#0F9B8E]">
               <span>Remise ({billingSettings.defaultDiscountRate}%)</span>
               <span className="tabular-nums">- {formatMoney(totals.discount, currency)}</span>
             </div>
           )}
           {billingSettings.vatEnabled && (
-            <div className="flex justify-between text-[#6B5B50]">
+            <div className="flex justify-between text-[#5A607F]">
               <span>
                 TVA {billingSettings.vatRate}%{billingSettings.vatIncluded ? ' incl.' : ''}
               </span>
               <span className="tabular-nums">{formatMoney(totals.tax, currency)}</span>
             </div>
           )}
-          <div className="flex justify-between text-base font-black pt-1.5 border-t border-[#EDE6DE]">
-            <span className="text-[#231A14]">Total</span>
-            <span className="text-[#CA6E20] tabular-nums">{formatMoney(totals.total, currency)}</span>
+          <div className="flex justify-between text-base font-black pt-1.5 border-t border-[#E2E5F0]">
+            <span className="text-[#14162B]">Total</span>
+            <span className="text-[#474AF0] tabular-nums">{formatMoney(totals.total, currency)}</span>
           </div>
         </div>
 
@@ -1087,7 +1087,7 @@ export default function ClientTablet() {
             <button
               type="button"
               onClick={clearCart}
-              className="px-3.5 py-3 rounded-xl border border-[#EDE6DE] text-[#6B5B50] hover:text-[#D1435B] hover:border-[#D1435B] transition-colors cursor-pointer"
+              className="px-3.5 py-3 rounded-xl border border-[#E2E5F0] text-[#5A607F] hover:text-[#D1435B] hover:border-[#D1435B] transition-colors cursor-pointer"
               aria-label="Vider le panier"
             >
               <i className="fa-regular fa-trash-can" aria-hidden="true" />
@@ -1097,7 +1097,7 @@ export default function ClientTablet() {
             type="button"
             disabled={currentPerson === numPeople && cart.length === 0}
             onClick={handleNextOrSubmit}
-            className="flex-1 py-3.5 px-4 rounded-xl bg-[#CA6E20] hover:bg-[#A85816] disabled:opacity-45 disabled:cursor-not-allowed text-white font-bold text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
+            className="flex-1 py-3.5 px-4 rounded-xl bg-[#474AF0] hover:bg-[#3437D6] disabled:opacity-45 disabled:cursor-not-allowed text-white font-bold text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
           >
             {currentPerson < numPeople ? (
               <>
@@ -1117,21 +1117,21 @@ export default function ClientTablet() {
   );
 
   return (
-    <div className="h-screen flex flex-col bg-[#FBF9F6] overflow-hidden">
+    <div className="h-screen flex flex-col bg-[#F6F7FC] overflow-hidden">
       <div className="brand-accent-bar h-1 w-full shrink-0" aria-hidden="true" />
 
-      <header className="bg-white border-b border-[#EDE6DE] px-3 sm:px-5 h-16 flex items-center justify-between gap-3 shrink-0">
+      <header className="bg-white border-b border-[#E2E5F0] px-3 sm:px-5 h-16 flex items-center justify-between gap-3 shrink-0">
         <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           <button
             type="button"
             onClick={handleBack}
-            className="h-10 min-h-[40px] px-3.5 rounded-xl border border-[#EDE6DE] text-xs sm:text-sm font-bold text-[#231A14] hover:border-[#CA6E20] inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+            className="h-10 min-h-[40px] px-3.5 rounded-xl border border-[#E2E5F0] text-xs sm:text-sm font-bold text-[#14162B] hover:border-[#474AF0] inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
           >
             <i className="fa-solid fa-arrow-left text-xs" aria-hidden="true" />
             <span className="hidden sm:inline">Retour</span>
           </button>
           <BrandLogo size="sm" onClick={() => setUserRole('landing')} />
-          <div className="hidden md:flex items-center gap-2 pl-2 border-l border-[#EDE6DE] text-xs font-bold text-[#6B5B50] whitespace-nowrap">
+          <div className="hidden md:flex items-center gap-2 pl-2 border-l border-[#E2E5F0] text-xs font-bold text-[#5A607F] whitespace-nowrap">
             <InstitutionLogo
               logoUrl={effectiveLogoUrl}
               name={billingSettings.institutionName}
@@ -1139,7 +1139,7 @@ export default function ClientTablet() {
               sizeClass="w-7 h-7"
               roundedClass="rounded-lg"
             />
-            <span className="text-[#CA6E20]">
+            <span className="text-[#474AF0]">
               {orderType === 'delivery'
                 ? `Livraison · ${deliveryQuarter}`
                 : orderType === 'takeaway'
@@ -1150,7 +1150,7 @@ export default function ClientTablet() {
               <>
                 <span>·</span>
                 <span>
-                  Convive <span className="text-[#231A14] tabular-nums">{currentPerson}/{numPeople}</span>
+                  Convive <span className="text-[#14162B] tabular-nums">{currentPerson}/{numPeople}</span>
                 </span>
               </>
             )}
@@ -1158,13 +1158,13 @@ export default function ClientTablet() {
         </div>
 
         <div className="relative flex-1 max-w-sm hidden sm:block">
-          <i className="fa-solid fa-magnifying-glass text-[#A19185] text-xs absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
+          <i className="fa-solid fa-magnifying-glass text-[#8F95B0] text-xs absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Rechercher dans la carte..."
-            className="w-full pl-9 pr-3 py-2.5 min-h-[42px] rounded-xl bg-[#FBF3EC] text-sm outline-none focus:bg-white focus:ring-2 focus:ring-[#CA6E20]/20 border border-transparent focus:border-[#CA6E20]"
+            className="w-full pl-9 pr-3 py-2.5 min-h-[42px] rounded-xl bg-[#F1F3FF] text-sm outline-none focus:bg-white focus:ring-2 focus:ring-[#474AF0]/20 border border-transparent focus:border-[#474AF0]"
           />
         </div>
 
@@ -1174,7 +1174,7 @@ export default function ClientTablet() {
             <button
               type="button"
               onClick={() => setMyOrdersModalOpen(true)}
-              className="px-3.5 py-2 min-h-[42px] rounded-xl bg-[#E8F1F4] text-[#153A47] text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer hover:bg-[#CCE1E8] transition-colors"
+              className="px-3.5 py-2 min-h-[42px] rounded-xl bg-[#E6F6F4] text-[#0A7A70] text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer hover:bg-[#BCE4DF] transition-colors"
             >
               <i className="fa-solid fa-clock-rotate-left" aria-hidden="true" />
               <span className="hidden sm:inline">Mes commandes</span>
@@ -1184,7 +1184,7 @@ export default function ClientTablet() {
           <button
             type="button"
             onClick={() => setMobileCartOpen(true)}
-            className="md:hidden px-3.5 py-2 min-h-[42px] rounded-xl bg-[#CA6E20] text-white text-xs font-bold inline-flex items-center gap-2 cursor-pointer whitespace-nowrap"
+            className="md:hidden px-3.5 py-2 min-h-[42px] rounded-xl bg-[#474AF0] text-white text-xs font-bold inline-flex items-center gap-2 cursor-pointer whitespace-nowrap"
           >
             <i className="fa-solid fa-basket-shopping" aria-hidden="true" />
             <span className="tabular-nums">{totalItemsCount}</span>
@@ -1204,8 +1204,8 @@ export default function ClientTablet() {
                   onClick={() => setCurrentPerson(p)}
                   className={`px-4 py-2 min-h-[42px] rounded-xl text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap transition-all cursor-pointer ${
                     currentPerson === p
-                      ? 'bg-[#231A14] text-white shadow-xs'
-                      : 'bg-white border border-[#EDE6DE] text-[#6B5B50] hover:border-[#CA6E20]'
+                      ? 'bg-[#14162B] text-white shadow-xs'
+                      : 'bg-white border border-[#E2E5F0] text-[#5A607F] hover:border-[#474AF0]'
                   }`}
                 >
                   <i className="fa-solid fa-user text-[10px]" aria-hidden="true" />
@@ -1216,13 +1216,13 @@ export default function ClientTablet() {
           )}
 
           <div className="sm:hidden relative w-full">
-            <i className="fa-solid fa-magnifying-glass text-[#A19185] text-xs absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
+            <i className="fa-solid fa-magnifying-glass text-[#8F95B0] text-xs absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Rechercher dans la carte..."
-              className="w-full pl-8 pr-3 py-2.5 min-h-[42px] rounded-xl bg-white border border-[#EDE6DE] text-sm outline-none focus:border-[#CA6E20]"
+              className="w-full pl-8 pr-3 py-2.5 min-h-[42px] rounded-xl bg-white border border-[#E2E5F0] text-sm outline-none focus:border-[#474AF0]"
             />
           </div>
 
@@ -1240,19 +1240,19 @@ export default function ClientTablet() {
                     className={`relative px-4 py-2 min-h-[42px] rounded-full text-xs font-bold inline-flex items-center gap-2 shrink-0 cursor-pointer transition-colors ${
                       active
                         ? 'text-white'
-                        : 'bg-white text-[#6B5B50] border border-[#EDE6DE] hover:border-[#CA6E20] hover:text-[#231A14]'
+                        : 'bg-white text-[#5A607F] border border-[#E2E5F0] hover:border-[#474AF0] hover:text-[#14162B]'
                     }`}
                   >
                     {active && (
                       <motion.span
                         layoutId="client-menu-cat-pill"
                         transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                        className="absolute inset-0 rounded-full bg-[#CA6E20] shadow-sm"
+                        className="absolute inset-0 rounded-full bg-[#474AF0] shadow-sm"
                         aria-hidden="true"
                       />
                     )}
                     <i
-                      className={`${cat.icon} text-[11px] relative z-10 ${active ? 'text-white' : 'text-[#CA6E20]'}`}
+                      className={`${cat.icon} text-[11px] relative z-10 ${active ? 'text-white' : 'text-[#474AF0]'}`}
                       aria-hidden="true"
                     />
                     <span className="relative z-10 whitespace-nowrap">{cat.label}</span>
@@ -1261,7 +1261,7 @@ export default function ClientTablet() {
               })}
             </div>
 
-            <div className="flex items-center gap-1 p-1 bg-white border border-[#EDE6DE] rounded-full self-start sm:self-auto shrink-0">
+            <div className="flex items-center gap-1 p-1 bg-white border border-[#E2E5F0] rounded-full self-start sm:self-auto shrink-0">
               {(
                 [
                   { id: '3d', label: 'Carte 3D', icon: 'fa-solid fa-cube' },
@@ -1273,14 +1273,14 @@ export default function ClientTablet() {
                   type="button"
                   onClick={() => setMenuViewMode(m.id)}
                   className={`relative px-3.5 py-2 min-h-[40px] rounded-full text-[11px] font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap ${
-                    menuViewMode === m.id ? 'text-white' : 'text-[#6B5B50] hover:text-[#231A14]'
+                    menuViewMode === m.id ? 'text-white' : 'text-[#5A607F] hover:text-[#14162B]'
                   }`}
                 >
                   {menuViewMode === m.id && (
                     <motion.span
                       layoutId="client-menu-view-pill"
                       transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                      className="absolute inset-0 rounded-full bg-[#231A14]"
+                      className="absolute inset-0 rounded-full bg-[#14162B]"
                       aria-hidden="true"
                     />
                   )}
@@ -1293,16 +1293,16 @@ export default function ClientTablet() {
 
           {/* Product Grid */}
           {filteredProducts.length === 0 ? (
-            <div className="bg-white border border-[#EDE6DE] rounded-2xl py-16 text-center text-[#6B5B50]">
+            <div className="bg-white border border-[#E2E5F0] rounded-2xl py-16 text-center text-[#5A607F]">
               <i className="fa-solid fa-magnifying-glass text-3xl mb-3 opacity-30" aria-hidden="true" />
-              <p className="font-bold text-sm text-[#231A14]">Aucun article trouvé</p>
+              <p className="font-bold text-sm text-[#14162B]">Aucun article trouvé</p>
               <button
                 type="button"
                 onClick={() => {
                   setSelectedCategory('all');
                   setSearchQuery('');
                 }}
-                className="mt-2 text-xs font-bold text-[#CA6E20] hover:underline cursor-pointer"
+                className="mt-2 text-xs font-bold text-[#474AF0] hover:underline cursor-pointer"
               >
                 Afficher toute la carte
               </button>
@@ -1335,13 +1335,13 @@ export default function ClientTablet() {
                     whileTap={{ scale: outOfStock ? 1 : 0.98 }}
                     disabled={outOfStock}
                     onClick={() => handleProductClick(product)}
-                    className={`group text-left bg-white border border-[#EDE6DE] rounded-2xl overflow-hidden transition-all duration-150 flex flex-col ${
+                    className={`group text-left bg-white border border-[#E2E5F0] rounded-2xl overflow-hidden transition-all duration-150 flex flex-col ${
                       outOfStock
                         ? 'opacity-50 cursor-not-allowed'
-                        : 'hover:border-[#CA6E20] hover:shadow-md cursor-pointer'
+                        : 'hover:border-[#474AF0] hover:shadow-md cursor-pointer'
                     }`}
                   >
-                    <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#FBF3EC]">
+                    <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F1F3FF]">
                       <DishImage
                         src={product.image}
                         alt={product.name}
@@ -1349,36 +1349,36 @@ export default function ClientTablet() {
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                       />
                       {product.badge && (
-                        <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-lg bg-[#CA6E20] text-white text-[10px] font-black">
+                        <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-lg bg-[#474AF0] text-white text-[10px] font-black">
                           {product.badge}
                         </span>
                       )}
                       {outOfStock && (
-                        <span className="absolute inset-0 bg-[#231A14]/50 text-white text-xs font-black flex items-center justify-center">
+                        <span className="absolute inset-0 bg-[#14162B]/50 text-white text-xs font-black flex items-center justify-center">
                           Indisponible
                         </span>
                       )}
                     </div>
 
                     <div className="p-3.5 flex-1 flex flex-col">
-                      <h3 className="text-sm font-black text-[#231A14] leading-snug line-clamp-1">
+                      <h3 className="text-sm font-black text-[#14162B] leading-snug line-clamp-1">
                         {product.name}
                       </h3>
-                      <p className="text-xs text-[#6B5B50] mt-1 line-clamp-2 flex-1">
+                      <p className="text-xs text-[#5A607F] mt-1 line-clamp-2 flex-1">
                         {product.description}
                       </p>
-                      <div className="flex items-center justify-between gap-2 mt-3 pt-2.5 border-t border-[#FBF1E8]">
+                      <div className="flex items-center justify-between gap-2 mt-3 pt-2.5 border-t border-[#EEF0FF]">
                         <div className="flex items-baseline gap-1.5">
-                          <span className="text-sm font-black text-[#CA6E20] tabular-nums">
+                          <span className="text-sm font-black text-[#474AF0] tabular-nums">
                             {formatMoney(product.price, currency)}
                           </span>
                           {product.originalPrice && (
-                            <span className="text-[11px] text-[#A19185] line-through tabular-nums">
+                            <span className="text-[11px] text-[#8F95B0] line-through tabular-nums">
                               {formatMoney(product.originalPrice, currency)}
                             </span>
                           )}
                         </div>
-                        <span className="w-8 h-8 rounded-lg bg-[#FBF1E8] text-[#CA6E20] group-hover:bg-[#CA6E20] group-hover:text-white inline-flex items-center justify-center transition-colors shrink-0">
+                        <span className="w-8 h-8 rounded-lg bg-[#EEF0FF] text-[#474AF0] group-hover:bg-[#474AF0] group-hover:text-white inline-flex items-center justify-center transition-colors shrink-0">
                           <i className="fa-solid fa-plus text-xs" aria-hidden="true" />
                         </span>
                       </div>
@@ -1404,20 +1404,20 @@ export default function ClientTablet() {
           onDrop={handleCartDrop}
           className={`hidden md:flex md:w-[305px] lg:w-[350px] xl:w-[385px] border-l flex-col shrink-0 transition-all duration-200 relative ${
             isCartDropActive
-              ? 'bg-[#FBF1E8] border-[#CA6E20] ring-2 ring-inset ring-[#CA6E20]'
+              ? 'bg-[#EEF0FF] border-[#474AF0] ring-2 ring-inset ring-[#474AF0]'
               : draggingProduct
-                ? 'bg-[#FFF9F2] border-[#DF8B42]'
-                : 'bg-white border-[#EDE6DE]'
+                ? 'bg-[#F5F6FF] border-[#6B6EF5]'
+                : 'bg-white border-[#E2E5F0]'
           }`}
         >
           {(draggingProduct || isCartDropActive) && (
-            <div className="mx-4 mt-3 px-3 py-2 rounded-xl border border-dashed border-[#CA6E20] bg-white text-center text-xs font-bold text-[#964D12] pointer-events-none shrink-0">
+            <div className="mx-4 mt-3 px-3 py-2 rounded-xl border border-dashed border-[#474AF0] bg-white text-center text-xs font-bold text-[#2B2EC0] pointer-events-none shrink-0">
               <i className="fa-solid fa-arrow-down mr-1.5" aria-hidden="true" />
               {isCartDropActive ? 'Relâchez pour ajouter à Ma commande' : `Déposez « ${draggingProduct?.name} » ici`}
             </div>
           )}
           {dropAddedName && (
-            <div className="mx-4 mt-3 px-3 py-2 rounded-xl bg-[#1E4E5F] text-white text-xs font-bold text-center shrink-0">
+            <div className="mx-4 mt-3 px-3 py-2 rounded-xl bg-[#0F9B8E] text-white text-xs font-bold text-center shrink-0">
               <i className="fa-solid fa-check mr-1.5" aria-hidden="true" />
               {dropAddedName} ajouté à la commande
             </div>
@@ -1432,7 +1432,7 @@ export default function ClientTablet() {
           <button
             type="button"
             onClick={() => setMobileCartOpen(true)}
-            className="w-full min-h-[50px] px-4 py-3 rounded-2xl bg-[#CA6E20] text-white shadow-xl flex items-center justify-between gap-3 font-bold text-sm cursor-pointer"
+            className="w-full min-h-[50px] px-4 py-3 rounded-2xl bg-[#474AF0] text-white shadow-xl flex items-center justify-between gap-3 font-bold text-sm cursor-pointer"
           >
             <span className="inline-flex items-center gap-2">
               <span className="w-6 h-6 rounded-lg bg-white/20 text-xs font-black inline-flex items-center justify-center tabular-nums">
@@ -1453,7 +1453,7 @@ export default function ClientTablet() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setMobileCartOpen(false)}
-            className="md:hidden fixed inset-0 z-50 bg-[#231A14]/45 flex justify-end"
+            className="md:hidden fixed inset-0 z-50 bg-[#14162B]/45 flex justify-end"
           >
             <motion.div
               onClick={(e) => e.stopPropagation()}
@@ -1467,7 +1467,7 @@ export default function ClientTablet() {
                 <button
                   type="button"
                   onClick={() => setMobileCartOpen(false)}
-                  className="w-10 h-10 rounded-lg hover:bg-[#FBF1E8] flex items-center justify-center text-[#231A14] cursor-pointer"
+                  className="w-10 h-10 rounded-lg hover:bg-[#EEF0FF] flex items-center justify-center text-[#14162B] cursor-pointer"
                   aria-label="Fermer"
                 >
                   <i className="fa-solid fa-xmark text-lg" aria-hidden="true" />
@@ -1483,20 +1483,20 @@ export default function ClientTablet() {
       {myOrdersModalOpen && (
         <div
           onClick={() => setMyOrdersModalOpen(false)}
-          className="fixed inset-0 z-50 bg-[#231A14]/50 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-[#14162B]/50 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
           role="dialog"
           aria-modal="true"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-white rounded-2xl w-full max-w-md overflow-hidden shadow-2xl border border-[#F0D5BC] max-h-[88vh] flex flex-col my-auto"
+            className="bg-white rounded-2xl w-full max-w-md overflow-hidden shadow-2xl border border-[#CFD2FB] max-h-[88vh] flex flex-col my-auto"
           >
-            <div className="px-5 py-4 border-b border-[#EDE6DE] flex items-center justify-between">
-              <h3 className="text-base font-black text-[#231A14]">Suivi de vos commandes</h3>
+            <div className="px-5 py-4 border-b border-[#E2E5F0] flex items-center justify-between">
+              <h3 className="text-base font-black text-[#14162B]">Suivi de vos commandes</h3>
               <button
                 type="button"
                 onClick={() => setMyOrdersModalOpen(false)}
-                className="w-8 h-8 rounded-lg hover:bg-[#FBF1E8] flex items-center justify-center cursor-pointer"
+                className="w-8 h-8 rounded-lg hover:bg-[#EEF0FF] flex items-center justify-center cursor-pointer"
                 aria-label="Fermer"
               >
                 <i className="fa-solid fa-xmark" aria-hidden="true" />
@@ -1507,9 +1507,9 @@ export default function ClientTablet() {
                 const st = ORDER_STATUS_META[ord.status] || ORDER_STATUS_META.pending;
                 const pMeta = PAYMENT_STATUS_META[ord.paymentStatus] || PAYMENT_STATUS_META.unpaid;
                 return (
-                  <div key={ord.id} className="border border-[#EDE6DE] rounded-xl p-4 space-y-2.5 bg-[#FBF9F6]">
+                  <div key={ord.id} className="border border-[#E2E5F0] rounded-xl p-4 space-y-2.5 bg-[#F6F7FC]">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-black text-sm text-[#231A14] tabular-nums">#{ord.id}</span>
+                      <span className="font-black text-sm text-[#14162B] tabular-nums">#{ord.id}</span>
                       <div className="flex items-center gap-1.5">
                         <span className={`px-2 py-0.5 rounded-lg text-[10px] font-bold ${pMeta.className}`}>
                           {pMeta.label}
@@ -1519,9 +1519,9 @@ export default function ClientTablet() {
                         </span>
                       </div>
                     </div>
-                    <p className="text-xs text-[#6B5B50]">
+                    <p className="text-xs text-[#5A607F]">
                       {ord.items.reduce((s, i) => s + i.quantity, 0)} articles ·{' '}
-                      <span className="font-black text-[#CA6E20] tabular-nums">{formatMoney(ord.total, currency)}</span>
+                      <span className="font-black text-[#474AF0] tabular-nums">{formatMoney(ord.total, currency)}</span>
                     </p>
                     <div className="flex flex-wrap gap-2">
                       {ord.orderType === 'delivery' && (
@@ -1531,7 +1531,7 @@ export default function ClientTablet() {
                             setMyOrdersModalOpen(false);
                             setDeliveryModalOrder(ord);
                           }}
-                          className="flex-1 py-2 rounded-lg bg-[#CA6E20] hover:bg-[#A85816] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                          className="flex-1 py-2 rounded-lg bg-[#474AF0] hover:bg-[#3437D6] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer"
                         >
                           <i className="fa-solid fa-motorcycle" aria-hidden="true" />
                           Suivi livraison
@@ -1544,7 +1544,7 @@ export default function ClientTablet() {
                             setMyOrdersModalOpen(false);
                             setPaymentModalOrder(ord);
                           }}
-                          className="flex-1 py-2 rounded-lg bg-[#1E4E5F] hover:bg-[#153A47] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                          className="flex-1 py-2 rounded-lg bg-[#0F9B8E] hover:bg-[#0A7A70] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer"
                         >
                           <i className="fa-solid fa-qrcode" aria-hidden="true" />
                           Payer (OM / MoMo / Carte)
@@ -1563,7 +1563,7 @@ export default function ClientTablet() {
       {optionProduct && (
         <div
           onClick={() => setOptionProduct(null)}
-          className="fixed inset-0 z-50 bg-[#231A14]/50 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-[#14162B]/50 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
           role="dialog"
           aria-modal="true"
         >
@@ -1572,10 +1572,10 @@ export default function ClientTablet() {
             initial={{ opacity: 0, scale: 0.96, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="bg-white rounded-2xl w-full max-w-md overflow-hidden shadow-2xl border border-[#F0D5BC] max-h-[88vh] flex flex-col my-auto"
+            className="bg-white rounded-2xl w-full max-w-md overflow-hidden shadow-2xl border border-[#CFD2FB] max-h-[88vh] flex flex-col my-auto"
           >
             {/* Fixed top image header */}
-            <div className="relative h-40 sm:h-44 bg-[#FBF3EC] shrink-0">
+            <div className="relative h-40 sm:h-44 bg-[#F1F3FF] shrink-0">
               <DishImage
                 src={optionProduct.image}
                 alt={optionProduct.name}
@@ -1585,7 +1585,7 @@ export default function ClientTablet() {
               <button
                 type="button"
                 onClick={() => setOptionProduct(null)}
-                className="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/95 text-[#231A14] flex items-center justify-center shadow-md cursor-pointer"
+                className="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/95 text-[#14162B] flex items-center justify-center shadow-md cursor-pointer"
                 aria-label="Fermer"
               >
                 <i className="fa-solid fa-xmark" aria-hidden="true" />
@@ -1595,14 +1595,14 @@ export default function ClientTablet() {
             {/* Scrollable body */}
             <div className="p-5 space-y-4 overflow-y-auto flex-1 min-h-0">
               <div>
-                <h3 className="text-xl font-black text-[#231A14]">{optionProduct.name}</h3>
-                <p className="text-xs text-[#6B5B50] mt-1">{optionProduct.description}</p>
-                <p className="text-base font-black text-[#CA6E20] mt-2 tabular-nums">
+                <h3 className="text-xl font-black text-[#14162B]">{optionProduct.name}</h3>
+                <p className="text-xs text-[#5A607F] mt-1">{optionProduct.description}</p>
+                <p className="text-base font-black text-[#474AF0] mt-2 tabular-nums">
                   {formatMoney(optionProduct.price, currency)} · Personne {currentPerson}
                 </p>
               </div>
               <div className="space-y-2">
-                <p className="text-xs font-black text-[#231A14]">Personnaliser (optionnel)</p>
+                <p className="text-xs font-black text-[#14162B]">Personnaliser (optionnel)</p>
                 {optionProduct.options?.map((opt) => {
                   const active = chosenOptions.some((o) => o.name === opt.name);
                   return (
@@ -1612,13 +1612,13 @@ export default function ClientTablet() {
                       onClick={() => toggleOption(opt)}
                       className={`w-full px-3.5 py-2.5 rounded-xl border flex items-center justify-between text-sm transition-colors cursor-pointer ${
                         active
-                          ? 'bg-[#FBF1E8] border-[#CA6E20] text-[#964D12] font-bold'
-                          : 'bg-white border-[#EDE6DE] text-[#231A14] hover:border-[#CA6E20]'
+                          ? 'bg-[#EEF0FF] border-[#474AF0] text-[#2B2EC0] font-bold'
+                          : 'bg-white border-[#E2E5F0] text-[#14162B] hover:border-[#474AF0]'
                       }`}
                     >
                       <span className="inline-flex items-center gap-2">
                         <i
-                          className={`fa-solid ${active ? 'fa-square-check text-[#CA6E20]' : 'fa-regular fa-square text-[#A19185]'}`}
+                          className={`fa-solid ${active ? 'fa-square-check text-[#474AF0]' : 'fa-regular fa-square text-[#8F95B0]'}`}
                           aria-hidden="true"
                         />
                         {opt.name}
@@ -1633,11 +1633,11 @@ export default function ClientTablet() {
             </div>
 
             {/* Sticky footer button always visible */}
-            <div className="p-4 sm:p-5 border-t border-[#EDE6DE] bg-white shrink-0">
+            <div className="p-4 sm:p-5 border-t border-[#E2E5F0] bg-white shrink-0">
               <button
                 type="button"
                 onClick={confirmAddWithOptions}
-                className="w-full py-3.5 rounded-xl bg-[#CA6E20] hover:bg-[#A85816] text-white font-bold text-sm transition-colors cursor-pointer"
+                className="w-full py-3.5 rounded-xl bg-[#474AF0] hover:bg-[#3437D6] text-white font-bold text-sm transition-colors cursor-pointer"
               >
                 Ajouter ·{' '}
                 {formatMoney(

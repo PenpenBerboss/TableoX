@@ -101,7 +101,7 @@ export default function InstitutionOnboardingModal({
   return (
     <div
       onClick={onClose}
-      className="fixed inset-0 z-50 bg-[#231A14]/60 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+      className="fixed inset-0 z-50 bg-[#14162B]/60 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
       role="dialog"
       aria-modal="true"
       aria-label="Créer votre espace établissement"
@@ -111,16 +111,16 @@ export default function InstitutionOnboardingModal({
         initial={{ opacity: 0, scale: 0.96, y: 12 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-        className="bg-white rounded-2xl w-full max-w-2xl overflow-hidden shadow-2xl border border-[#F0D5BC] max-h-[88vh] flex flex-col my-auto"
+        className="bg-white rounded-2xl w-full max-w-2xl overflow-hidden shadow-2xl border border-[#CFD2FB] max-h-[88vh] flex flex-col my-auto"
       >
-        <div className="px-6 py-4 border-b border-[#EDE6DE] flex items-center justify-between shrink-0">
+        <div className="px-6 py-4 border-b border-[#E2E5F0] flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
-            <span className="w-9 h-9 rounded-xl bg-[#FBF1E8] text-[#CA6E20] inline-flex items-center justify-center">
+            <span className="w-9 h-9 rounded-xl bg-[#EEF0FF] text-[#474AF0] inline-flex items-center justify-center">
               <i className="fa-solid fa-building-circle-check" aria-hidden="true" />
             </span>
             <div>
-              <h3 className="text-base font-black text-[#231A14]">Créer mon espace TableoX</h3>
-              <p className="text-xs text-[#6B5B50]">
+              <h3 className="text-base font-black text-[#14162B]">Créer mon espace TableoX</h3>
+              <p className="text-xs text-[#5A607F]">
                 Étape {step} sur 3 · Base de données isolée & données simulées
               </p>
             </div>
@@ -128,7 +128,7 @@ export default function InstitutionOnboardingModal({
           <button
             type="button"
             onClick={onClose}
-            className="w-9 h-9 rounded-xl hover:bg-[#FBF1E8] text-[#6B5B50] flex items-center justify-center cursor-pointer"
+            className="w-9 h-9 rounded-xl hover:bg-[#EEF0FF] text-[#5A607F] flex items-center justify-center cursor-pointer"
             aria-label="Fermer"
           >
             <i className="fa-solid fa-xmark text-lg" aria-hidden="true" />
@@ -136,7 +136,7 @@ export default function InstitutionOnboardingModal({
         </div>
 
         {/* Stepper bar */}
-        <div className="px-6 py-3 bg-[#FBF9F6] border-b border-[#EDE6DE] grid grid-cols-3 gap-2 text-xs font-bold shrink-0">
+        <div className="px-6 py-3 bg-[#F6F7FC] border-b border-[#E2E5F0] grid grid-cols-3 gap-2 text-xs font-bold shrink-0">
           {[
             { n: 1, label: 'Établissement' },
             { n: 2, label: 'Abonnement' },
@@ -145,16 +145,16 @@ export default function InstitutionOnboardingModal({
             <div
               key={s.n}
               className={`flex items-center gap-2 ${
-                step === s.n ? 'text-[#CA6E20]' : step > s.n ? 'text-[#1E4E5F]' : 'text-[#8D7C70]'
+                step === s.n ? 'text-[#474AF0]' : step > s.n ? 'text-[#0F9B8E]' : 'text-[#787E9C]'
               }`}
             >
               <span
                 className={`w-6 h-6 rounded-full inline-flex items-center justify-center text-[11px] font-black ${
                   step === s.n
-                    ? 'bg-[#CA6E20] text-white'
+                    ? 'bg-[#474AF0] text-white'
                     : step > s.n
-                      ? 'bg-[#1E4E5F] text-white'
-                      : 'bg-[#F2E1D1] text-[#6B5B50]'
+                      ? 'bg-[#0F9B8E] text-white'
+                      : 'bg-[#D8DBFD] text-[#5A607F]'
                 }`}
               >
                 {step > s.n ? <i className="fa-solid fa-check text-[10px]" aria-hidden="true" /> : s.n}
@@ -168,7 +168,7 @@ export default function InstitutionOnboardingModal({
           {step === 1 && (
             <div className="space-y-4">
               <div>
-                <label className="block text-xs font-bold text-[#231A14] mb-2">Type d’institution</label>
+                <label className="block text-xs font-bold text-[#14162B] mb-2">Type d’institution</label>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                   {TENANT_TYPES.map((t) => {
                     const active = form.type === t.id;
@@ -179,11 +179,11 @@ export default function InstitutionOnboardingModal({
                         onClick={() => setForm({ ...form, type: t.id })}
                         className={`p-3 rounded-xl border text-left transition-colors cursor-pointer ${
                           active
-                            ? 'bg-[#FBF1E8] border-[#CA6E20] text-[#231A14]'
-                            : 'bg-white border-[#EDE6DE] text-[#6B5B50] hover:border-[#E8B98E]'
+                            ? 'bg-[#EEF0FF] border-[#474AF0] text-[#14162B]'
+                            : 'bg-white border-[#E2E5F0] text-[#5A607F] hover:border-[#B2B5F8]'
                         }`}
                       >
-                        <i className={`${t.icon} text-sm ${active ? 'text-[#CA6E20]' : 'text-[#8D7C70]'}`} aria-hidden="true" />
+                        <i className={`${t.icon} text-sm ${active ? 'text-[#474AF0]' : 'text-[#787E9C]'}`} aria-hidden="true" />
                         <p className="text-xs font-black mt-1.5">{t.label}</p>
                         <p className="text-[10px] opacity-80 mt-0.5">{t.desc}</p>
                       </button>
@@ -194,61 +194,61 @@ export default function InstitutionOnboardingModal({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-bold text-[#231A14] mb-1">Nom de l’établissement *</label>
+                  <label className="block text-xs font-bold text-[#14162B] mb-1">Nom de l’établissement *</label>
                   <input
                     type="text"
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
                     placeholder="Ex : Le Grand Salon, Hotel Palm Lounge..."
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#F0D5BC] text-sm outline-none focus:border-[#CA6E20]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#CFD2FB] text-sm outline-none focus:border-[#474AF0]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-[#231A14] mb-1">Nom du responsable *</label>
+                  <label className="block text-xs font-bold text-[#14162B] mb-1">Nom du responsable *</label>
                   <input
                     type="text"
                     value={form.ownerName}
                     onChange={(e) => setForm({ ...form, ownerName: e.target.value })}
                     placeholder="Ex : Alain Nkeng"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#F0D5BC] text-sm outline-none focus:border-[#CA6E20]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#CFD2FB] text-sm outline-none focus:border-[#474AF0]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-[#231A14] mb-1">E-mail professionnel *</label>
+                  <label className="block text-xs font-bold text-[#14162B] mb-1">E-mail professionnel *</label>
                   <input
                     type="email"
                     value={form.ownerEmail}
                     onChange={(e) => setForm({ ...form, ownerEmail: e.target.value })}
                     placeholder="direction@mon-espace.com"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#F0D5BC] text-sm outline-none focus:border-[#CA6E20]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#CFD2FB] text-sm outline-none focus:border-[#474AF0]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-[#231A14] mb-1">Téléphone (SMS / WhatsApp)</label>
+                  <label className="block text-xs font-bold text-[#14162B] mb-1">Téléphone (SMS / WhatsApp)</label>
                   <input
                     type="tel"
                     value={form.ownerPhone}
                     onChange={(e) => setForm({ ...form, ownerPhone: e.target.value })}
                     placeholder="+237 6XX XX XX XX"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#F0D5BC] text-sm outline-none focus:border-[#CA6E20]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#CFD2FB] text-sm outline-none focus:border-[#474AF0]"
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-2">
                   <div>
-                    <label className="block text-xs font-bold text-[#231A14] mb-1">Ville</label>
+                    <label className="block text-xs font-bold text-[#14162B] mb-1">Ville</label>
                     <input
                       type="text"
                       value={form.city}
                       onChange={(e) => setForm({ ...form, city: e.target.value })}
-                      className="w-full px-3 py-2.5 rounded-xl border border-[#F0D5BC] text-sm outline-none focus:border-[#CA6E20]"
+                      className="w-full px-3 py-2.5 rounded-xl border border-[#CFD2FB] text-sm outline-none focus:border-[#474AF0]"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-[#231A14] mb-1">Devise</label>
+                    <label className="block text-xs font-bold text-[#14162B] mb-1">Devise</label>
                     <select
                       value={form.currency}
                       onChange={(e) => setForm({ ...form, currency: e.target.value })}
-                      className="w-full px-2.5 py-2.5 rounded-xl border border-[#F0D5BC] text-sm bg-white outline-none focus:border-[#CA6E20]"
+                      className="w-full px-2.5 py-2.5 rounded-xl border border-[#CFD2FB] text-sm bg-white outline-none focus:border-[#474AF0]"
                     >
                       {CURRENCIES.map((c) => (
                         <option key={c.code} value={c.symbol}>
@@ -271,7 +271,7 @@ export default function InstitutionOnboardingModal({
                 <button
                   type="button"
                   onClick={goNextFromInfo}
-                  className="px-6 py-3 rounded-xl bg-[#CA6E20] hover:bg-[#A85816] text-white font-bold text-sm cursor-pointer inline-flex items-center gap-2"
+                  className="px-6 py-3 rounded-xl bg-[#474AF0] hover:bg-[#3437D6] text-white font-bold text-sm cursor-pointer inline-flex items-center gap-2"
                 >
                   Choisir un forfait
                   <i className="fa-solid fa-arrow-right text-xs" aria-hidden="true" />
@@ -292,12 +292,12 @@ export default function InstitutionOnboardingModal({
                       onClick={() => setForm({ ...form, plan: plan.id })}
                       className={`p-4 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
                         active
-                          ? 'bg-[#231A14] text-white border-[#231A14] shadow-lg'
-                          : 'bg-[#FBF9F6] text-[#231A14] border-[#EDE6DE] hover:border-[#CA6E20]'
+                          ? 'bg-[#14162B] text-white border-[#14162B] shadow-lg'
+                          : 'bg-[#F6F7FC] text-[#14162B] border-[#E2E5F0] hover:border-[#474AF0]'
                       }`}
                     >
                       <div>
-                        <span className={`text-[10px] font-black uppercase ${active ? 'text-[#7BB8CC]' : 'text-[#CA6E20]'}`}>
+                        <span className={`text-[10px] font-black uppercase ${active ? 'text-[#5EDAD0]' : 'text-[#474AF0]'}`}>
                           {plan.tagline}
                         </span>
                         <h4 className="text-lg font-black mt-1">{plan.name}</h4>
@@ -305,11 +305,11 @@ export default function InstitutionOnboardingModal({
                           {plan.price === 0 ? '0' : formatMoney(plan.price, 'FCFA')}
                           {plan.price === 0 && <span className="text-xs font-bold ml-1">FCFA</span>}
                         </p>
-                        <p className={`text-[11px] ${active ? 'text-white/65' : 'text-[#6B5B50]'}`}>par mois</p>
+                        <p className={`text-[11px] ${active ? 'text-white/65' : 'text-[#5A607F]'}`}>par mois</p>
                         <ul className="mt-4 space-y-1.5 text-xs">
                           {plan.perks.map((p) => (
                             <li key={p} className="flex items-start gap-2">
-                              <i className={`fa-solid fa-check mt-0.5 ${active ? 'text-[#7BB8CC]' : 'text-[#1E4E5F]'}`} aria-hidden="true" />
+                              <i className={`fa-solid fa-check mt-0.5 ${active ? 'text-[#5EDAD0]' : 'text-[#0F9B8E]'}`} aria-hidden="true" />
                               <span>{p}</span>
                             </li>
                           ))}
@@ -324,7 +324,7 @@ export default function InstitutionOnboardingModal({
                 <button
                   type="button"
                   onClick={() => setStep(1)}
-                  className="px-4 py-2.5 rounded-xl border border-[#EDE6DE] text-xs font-bold text-[#6B5B50] hover:text-[#231A14] cursor-pointer"
+                  className="px-4 py-2.5 rounded-xl border border-[#E2E5F0] text-xs font-bold text-[#5A607F] hover:text-[#14162B] cursor-pointer"
                 >
                   <i className="fa-solid fa-arrow-left mr-1.5" aria-hidden="true" />
                   Retour
@@ -332,7 +332,7 @@ export default function InstitutionOnboardingModal({
                 <button
                   type="button"
                   onClick={() => setStep(3)}
-                  className="px-6 py-3 rounded-xl bg-[#CA6E20] hover:bg-[#A85816] text-white font-bold text-sm cursor-pointer inline-flex items-center gap-2"
+                  className="px-6 py-3 rounded-xl bg-[#474AF0] hover:bg-[#3437D6] text-white font-bold text-sm cursor-pointer inline-flex items-center gap-2"
                 >
                   Passer au paiement
                   <i className="fa-solid fa-arrow-right text-xs" aria-hidden="true" />
@@ -343,15 +343,15 @@ export default function InstitutionOnboardingModal({
 
           {step === 3 && (
             <div className="space-y-4">
-              <div className="bg-[#231A14] text-white rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+              <div className="bg-[#14162B] text-white rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <p className="text-xs text-[#EBC19B] font-bold">Nouvelle instance dédiée</p>
+                  <p className="text-xs text-[#BFC2FC] font-bold">Nouvelle instance dédiée</p>
                   <p className="text-lg font-black">{form.name}</p>
                   <p className="text-xs text-white/70">Forfait {selectedPlan.name} · {form.city}, {form.country}</p>
                 </div>
                 <div className="text-right">
                   <p className="text-xs text-white/60">Montant mensuel</p>
-                  <p className="text-2xl font-black text-[#7BB8CC] tabular-nums">
+                  <p className="text-2xl font-black text-[#5EDAD0] tabular-nums">
                     {formatMoney(selectedPlan.price, 'FCFA')}
                   </p>
                 </div>
@@ -367,8 +367,8 @@ export default function InstitutionOnboardingModal({
                         onClick={() => setForm({ ...form, paymentMethod: pm })}
                         className={`p-3 rounded-xl border text-xs font-bold cursor-pointer transition-colors ${
                           form.paymentMethod === pm
-                            ? 'bg-[#FBF1E8] border-[#CA6E20] text-[#964D12]'
-                            : 'bg-white border-[#EDE6DE] text-[#6B5B50]'
+                            ? 'bg-[#EEF0FF] border-[#474AF0] text-[#2B2EC0]'
+                            : 'bg-white border-[#E2E5F0] text-[#5A607F]'
                         }`}
                       >
                         {pm}
@@ -376,15 +376,15 @@ export default function InstitutionOnboardingModal({
                     ))}
                   </div>
 
-                  <div className="bg-[#FBF9F6] border border-[#EDE6DE] rounded-2xl p-4 flex flex-col sm:flex-row items-center gap-4">
-                    <div className="p-2 bg-white rounded-xl border border-[#F0D5BC] shrink-0">
-                      <QrCodeImg value={paymentQr} size={96} darkColor="#231A14" alt="QR abonnement" />
+                  <div className="bg-[#F6F7FC] border border-[#E2E5F0] rounded-2xl p-4 flex flex-col sm:flex-row items-center gap-4">
+                    <div className="p-2 bg-white rounded-xl border border-[#CFD2FB] shrink-0">
+                      <QrCodeImg value={paymentQr} size={96} darkColor="#14162B" alt="QR abonnement" />
                     </div>
-                    <div className="text-xs text-[#6B5B50] space-y-1">
-                      <p className="font-bold text-[#231A14]">Paiement simulé ({form.paymentMethod})</p>
+                    <div className="text-xs text-[#5A607F] space-y-1">
+                      <p className="font-bold text-[#14162B]">Paiement simulé ({form.paymentMethod})</p>
                       <p>
                         En validant ci-dessous, une instance isolée est immédiatement créée pour{' '}
-                        <strong className="text-[#231A14]">{form.name}</strong> avec ses tables, sa carte, ses
+                        <strong className="text-[#14162B]">{form.name}</strong> avec ses tables, sa carte, ses
                         utilisateurs et son paramétrage TVA / QR code.
                       </p>
                     </div>
@@ -396,14 +396,14 @@ export default function InstitutionOnboardingModal({
                 <button
                   type="button"
                   onClick={() => setStep(2)}
-                  className="px-4 py-2.5 rounded-xl border border-[#EDE6DE] text-xs font-bold text-[#6B5B50] hover:text-[#231A14] cursor-pointer"
+                  className="px-4 py-2.5 rounded-xl border border-[#E2E5F0] text-xs font-bold text-[#5A607F] hover:text-[#14162B] cursor-pointer"
                 >
                   <i className="fa-solid fa-arrow-left mr-1.5" aria-hidden="true" />
                   Retour
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-3 rounded-xl bg-[#1E4E5F] hover:bg-[#153A47] text-white font-bold text-sm cursor-pointer inline-flex items-center gap-2"
+                  className="px-6 py-3 rounded-xl bg-[#0F9B8E] hover:bg-[#0A7A70] text-white font-bold text-sm cursor-pointer inline-flex items-center gap-2"
                 >
                   <i className="fa-solid fa-rocket" aria-hidden="true" />
                   {selectedPlan.price === 0 ? 'Créer mon espace gratuit' : 'Simuler le paiement & activer'}

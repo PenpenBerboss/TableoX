@@ -122,7 +122,7 @@ function FloatingPlate3D({
           className={`absolute ${sizeClass} rounded-full pointer-events-none translate-y-3.5 scale-95 opacity-35`}
           style={{
             background:
-              'radial-gradient(circle, rgba(35, 26, 20, 0.34) 0%, rgba(202, 110, 32, 0.1) 52%, transparent 74%)',
+              'radial-gradient(circle, rgba(20, 22, 43, 0.34) 0%, rgba(71, 74, 240, 0.1) 52%, transparent 74%)',
           }}
         />
 
@@ -149,21 +149,21 @@ function FloatingPlate3D({
           whileTap={outOfStock ? undefined : { scale: 0.96 }}
           transition={SPRING_FLUTTER}
           aria-label={`Choisir ${product.name}`}
-          className={`group relative ${sizeClass} rounded-full p-2.5 sm:p-3 bg-gradient-to-br from-[#FFFFFF] via-[#FBF9F6] to-[#E9E0D7] border border-white/90 shadow-[0_18px_32px_-12px_rgba(35,26,20,0.22),0_4px_10px_-2px_rgba(35,26,20,0.08),inset_0_2px_6px_rgba(255,255,255,0.95)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#CA6E20] ${
+          className={`group relative ${sizeClass} rounded-full p-2.5 sm:p-3 bg-gradient-to-br from-[#FFFFFF] via-[#F6F7FC] to-[#DFE3F0] border border-white/90 shadow-[0_18px_32px_-12px_rgba(20, 22, 43,0.22),0_4px_10px_-2px_rgba(20, 22, 43,0.08),inset_0_2px_6px_rgba(255,255,255,0.95)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#474AF0] ${
             outOfStock ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'
           }`}
         >
           {optionOrbs.length > 0 && (
             <span
               aria-hidden="true"
-              className="absolute -inset-3 rounded-full border border-dashed border-[#E3BA93]/85 pointer-events-none"
+              className="absolute -inset-3 rounded-full border border-dashed border-[#A8ACFA]/85 pointer-events-none"
             />
           )}
 
           {/* Inner porcelain recess rim */}
           <div
             style={prefersReducedMotion ? undefined : { transform: 'translateZ(14px)' }}
-            className="relative w-full h-full rounded-full overflow-hidden ring-1 ring-black/5 bg-[#FBF3EC] shadow-[inset_0_4px_12px_rgba(35,26,20,0.14)]"
+            className="relative w-full h-full rounded-full overflow-hidden ring-1 ring-black/5 bg-[#F1F3FF] shadow-[inset_0_4px_12px_rgba(20, 22, 43,0.14)]"
           >
             <DishImage
               src={product.image}
@@ -183,7 +183,7 @@ function FloatingPlate3D({
           {outOfStock && (
             <span
               style={prefersReducedMotion ? undefined : { transform: 'translateZ(24px)' }}
-              className="absolute inset-0 flex items-center justify-center rounded-full bg-[#231A14]/45 text-white text-xs font-black tracking-wide"
+              className="absolute inset-0 flex items-center justify-center rounded-full bg-[#14162B]/45 text-white text-xs font-black tracking-wide"
             >
               Épuisé
             </span>
@@ -209,16 +209,16 @@ function FloatingPlate3D({
                 }}
                 title={`${opt.name} (${opt.price > 0 ? `+${formatMoney(opt.price, currency)}` : 'Inclus'})`}
                 aria-label={`Option ${opt.name} pour ${product.name}`}
-                className="group/orb relative w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white border-2 border-[#F0D5BC] hover:border-[#CA6E20] active:scale-95 shadow-[0_8px_16px_-6px_rgba(35,26,20,0.2)] flex flex-col items-center justify-center cursor-pointer transition-transform duration-150 hover:scale-110"
+                className="group/orb relative w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white border-2 border-[#CFD2FB] hover:border-[#474AF0] active:scale-95 shadow-[0_8px_16px_-6px_rgba(20, 22, 43,0.2)] flex flex-col items-center justify-center cursor-pointer transition-transform duration-150 hover:scale-110"
               >
-                <i className={`${iconClass} text-[11px] sm:text-xs text-[#CA6E20]`} aria-hidden="true" />
-                <span className="text-[7px] font-black text-[#1E4E5F] leading-none mt-0.5 tabular-nums">
+                <i className={`${iconClass} text-[11px] sm:text-xs text-[#474AF0]`} aria-hidden="true" />
+                <span className="text-[7px] font-black text-[#0F9B8E] leading-none mt-0.5 tabular-nums">
                   {opt.price > 0 ? '+' : '0'}
                 </span>
                 <span
                   className={`pointer-events-none opacity-0 group-hover/orb:opacity-100 transition-opacity absolute ${
                     pos.isBottom ? '-top-7' : '-bottom-7'
-                  } left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-md bg-[#231A14] text-white text-[9px] font-bold whitespace-nowrap shadow-md z-30`}
+                  } left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-md bg-[#14162B] text-white text-[9px] font-bold whitespace-nowrap shadow-md z-30`}
                 >
                   {opt.name}
                 </span>
@@ -270,7 +270,7 @@ function FloatingDrink3D({
       <div
         aria-hidden="true"
         className="absolute -bottom-3 w-36 h-8 rounded-full opacity-30 pointer-events-none"
-        style={{ background: 'radial-gradient(circle, rgba(30, 78, 95, 0.42) 0%, transparent 72%)' }}
+        style={{ background: 'radial-gradient(circle, rgba(15, 155, 142, 0.42) 0%, transparent 72%)' }}
       />
       <motion.button
         ref={ref}
@@ -294,11 +294,11 @@ function FloatingDrink3D({
         whileTap={{ scale: 0.97 }}
         transition={SPRING_FLUTTER}
         aria-label={`Choisir ${product.name}`}
-        className="group relative w-36 sm:w-44 xl:w-48 aspect-[3/4] rounded-[26px] p-2 bg-gradient-to-br from-white via-[#FBF9F6] to-[#E2EEF2] shadow-[0_22px_40px_-16px_rgba(35,26,20,0.2),inset_0_2px_6px_rgba(255,255,255,0.95)] border border-white cursor-pointer"
+        className="group relative w-36 sm:w-44 xl:w-48 aspect-[3/4] rounded-[26px] p-2 bg-gradient-to-br from-white via-[#F6F7FC] to-[#DCF1EE] shadow-[0_22px_40px_-16px_rgba(20, 22, 43,0.2),inset_0_2px_6px_rgba(255,255,255,0.95)] border border-white cursor-pointer"
       >
         <div
           style={prefersReducedMotion ? undefined : { transform: 'translateZ(16px)' }}
-          className="relative w-full h-full rounded-[20px] overflow-hidden bg-[#E8F1F4]"
+          className="relative w-full h-full rounded-[20px] overflow-hidden bg-[#E6F6F4]"
         >
           <DishImage
             src={product.image}
@@ -308,7 +308,7 @@ function FloatingDrink3D({
           />
           <div
             aria-hidden="true"
-            className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#231A14]/60 via-[#231A14]/15 to-transparent"
+            className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#14162B]/60 via-[#14162B]/15 to-transparent"
           />
           <span className="absolute bottom-3 left-3 right-3 text-left text-white text-xs font-bold leading-tight">
             {product.name}
@@ -336,14 +336,14 @@ export default function Menu3DShowcase({
   const featuredDrink = drinkProducts[0] || null;
 
   return (
-    <div className="relative bg-white rounded-[28px] border border-[#F3E3D3] shadow-[0_20px_50px_-30px_rgba(35,26,20,0.1)] overflow-x-clip pb-12">
+    <div className="relative bg-white rounded-[28px] border border-[#DBDEFD] shadow-[0_20px_50px_-30px_rgba(20, 22, 43,0.1)] overflow-x-clip pb-12">
       {/* Subtle ambient paper lighting */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-56 rounded-t-[28px]"
         style={{
           background:
-            'radial-gradient(ellipse 60% 80% at 88% 0%, rgba(202, 110, 32,0.08), transparent 68%), radial-gradient(ellipse 45% 60% at 10% 10%, rgba(30, 78, 95,0.05), transparent 65%)',
+            'radial-gradient(ellipse 60% 80% at 88% 0%, rgba(71, 74, 240,0.08), transparent 68%), radial-gradient(ellipse 45% 60% at 10% 10%, rgba(15, 155, 142,0.05), transparent 65%)',
         }}
       />
 
@@ -355,18 +355,18 @@ export default function Menu3DShowcase({
           transition={{ duration: 0.35, ease: EASE_SILK }}
           className="max-w-md z-10"
         >
-          <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#CA6E20] mb-1.5">
+          <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#474AF0] mb-1.5">
             La Carte
           </p>
-          <h2 className="text-[clamp(1.65rem,3.2vw,2.6rem)] font-black text-[#231A14] leading-[1.06] tracking-tight">
+          <h2 className="text-[clamp(1.65rem,3.2vw,2.6rem)] font-black text-[#14162B] leading-[1.06] tracking-tight">
             {institutionName || 'Établissement'}
           </h2>
-          <p className="text-xs sm:text-sm text-[#6B5B50] mt-2 leading-relaxed max-w-sm">
+          <p className="text-xs sm:text-sm text-[#5A607F] mt-2 leading-relaxed max-w-sm">
             {tagline || 'Des assiettes préparées minute, présentées avec légèreté pour éveiller chaque envie.'}
           </p>
-          <div className="mt-3.5 flex flex-wrap items-center gap-3 text-[11px] font-bold text-[#938275]">
+          <div className="mt-3.5 flex flex-wrap items-center gap-3 text-[11px] font-bold text-[#7F85A3]">
             <span className="inline-flex items-center gap-1.5">
-              <i className="fa-solid fa-hand-pointer text-[#CA6E20]" aria-hidden="true" />
+              <i className="fa-solid fa-hand-pointer text-[#474AF0]" aria-hidden="true" />
               Glissez une assiette sur « Ma commande » ou touchez les cercles d’options
             </span>
           </div>
@@ -379,7 +379,7 @@ export default function Menu3DShowcase({
           transition={{ duration: 0.4, ease: EASE_SILK }}
           className="shrink-0 flex items-center justify-center sm:pr-1"
         >
-          <div className="relative w-28 h-28 sm:w-32 sm:h-32 lg:w-36 lg:h-36 rounded-[24px] bg-white border border-[#F0D5BC] shadow-[0_16px_36px_-14px_rgba(35,26,20,0.12)] p-2 flex items-center justify-center">
+          <div className="relative w-28 h-28 sm:w-32 sm:h-32 lg:w-36 lg:h-36 rounded-[24px] bg-white border border-[#CFD2FB] shadow-[0_16px_36px_-14px_rgba(20, 22, 43,0.12)] p-2 flex items-center justify-center">
             <InstitutionLogo
               logoUrl={logoUrl}
               name={institutionName || 'Établissement'}
@@ -393,7 +393,7 @@ export default function Menu3DShowcase({
       </div>
 
       {/* Whisper thin divider */}
-      <div className="mx-5 sm:mx-8 lg:mx-11 h-px bg-gradient-to-r from-[#F1DCC8] via-[#FBF1E8] to-transparent" />
+      <div className="mx-5 sm:mx-8 lg:mx-11 h-px bg-gradient-to-r from-[#D5D8FC] via-[#EEF0FF] to-transparent" />
 
       {/* === ALTERNATING 3D EDITORIAL DISH SPREADS (stacks nicely on portrait tablets md:, alternating spreads on lg:+) === */}
       <div className="px-5 sm:px-8 lg:px-11 pt-7 sm:pt-9 space-y-10 lg:space-y-14">
@@ -429,18 +429,18 @@ export default function Menu3DShowcase({
                 } space-y-2`}
               >
                 {product.badge && (
-                  <p className="text-[10px] font-black uppercase tracking-[0.18em] text-[#1E4E5F]">
+                  <p className="text-[10px] font-black uppercase tracking-[0.18em] text-[#0F9B8E]">
                     {product.badge}
                   </p>
                 )}
 
-                <h3 className="text-lg sm:text-xl lg:text-2xl font-black text-[#231A14] tracking-tight leading-snug">
+                <h3 className="text-lg sm:text-xl lg:text-2xl font-black text-[#14162B] tracking-tight leading-snug">
                   {product.name}
                 </h3>
 
                 {product.description && (
                   <p
-                    className={`text-xs sm:text-sm text-[#6B5B50] leading-relaxed max-w-sm mx-auto ${
+                    className={`text-xs sm:text-sm text-[#5A607F] leading-relaxed max-w-sm mx-auto ${
                       isReversed ? 'lg:ml-auto lg:mr-0' : 'lg:mx-0'
                     }`}
                   >
@@ -459,7 +459,7 @@ export default function Menu3DShowcase({
                         key={opt.name}
                         type="button"
                         onClick={() => onSelectProduct(product)}
-                        className="px-2.5 py-1 min-h-[30px] rounded-full bg-[#FBF9F6] border border-[#EDE6DE] hover:border-[#CA6E20] text-[10px] font-bold text-[#6B5B50] hover:text-[#CA6E20] cursor-pointer transition-colors"
+                        className="px-2.5 py-1 min-h-[30px] rounded-full bg-[#F6F7FC] border border-[#E2E5F0] hover:border-[#474AF0] text-[10px] font-bold text-[#5A607F] hover:text-[#474AF0] cursor-pointer transition-colors"
                       >
                         {opt.name} {opt.price > 0 ? `(+${formatMoney(opt.price, currency)})` : ''}
                       </button>
@@ -473,11 +473,11 @@ export default function Menu3DShowcase({
                   } gap-4`}
                 >
                   <div className="flex items-baseline gap-2">
-                    <span className="text-base sm:text-lg font-black text-[#231A14] tabular-nums">
+                    <span className="text-base sm:text-lg font-black text-[#14162B] tabular-nums">
                       {formatMoney(product.price, currency)}
                     </span>
                     {product.originalPrice && (
-                      <span className="text-xs text-[#A6968A] line-through tabular-nums">
+                      <span className="text-xs text-[#949AB5] line-through tabular-nums">
                         {formatMoney(product.originalPrice, currency)}
                       </span>
                     )}
@@ -490,7 +490,7 @@ export default function Menu3DShowcase({
                     whileTap={outOfStock ? undefined : { scale: 0.95 }}
                     transition={SPRING_FLUTTER}
                     onClick={() => onSelectProduct(product)}
-                    className="px-4 py-2 min-h-[40px] rounded-full bg-[#FBF1E8] hover:bg-[#CA6E20] text-[#964D12] hover:text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed whitespace-nowrap"
+                    className="px-4 py-2 min-h-[40px] rounded-full bg-[#EEF0FF] hover:bg-[#474AF0] text-[#2B2EC0] hover:text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed whitespace-nowrap"
                   >
                     <i className="fa-solid fa-plus text-[10px]" aria-hidden="true" />
                     <span>{outOfStock ? 'Épuisé' : hasOptions ? 'Personnaliser' : 'Ajouter'}</span>
@@ -509,14 +509,14 @@ export default function Menu3DShowcase({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.4, ease: EASE_SILK }}
-          className="mt-12 sm:mt-14 pt-9 mx-5 sm:mx-8 lg:mx-11 border-t border-[#F8EDE2] flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-10"
+          className="mt-12 sm:mt-14 pt-9 mx-5 sm:mx-8 lg:mx-11 border-t border-[#EAECFF] flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-10"
         >
           <div className="flex-1 w-full max-w-md space-y-4">
             <div>
-              <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#1E4E5F]">
+              <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#0F9B8E]">
                 Bar & Fraîcheurs
               </p>
-              <h3 className="text-xl sm:text-2xl font-black text-[#231A14] mt-1 tracking-tight">
+              <h3 className="text-xl sm:text-2xl font-black text-[#14162B] mt-1 tracking-tight">
                 Boissons & Signatures
               </h3>
             </div>
@@ -530,17 +530,17 @@ export default function Menu3DShowcase({
                     onClick={() => onSelectProduct(drink)}
                     className="group w-full min-h-[44px] flex items-center gap-3 text-left py-1.5 cursor-pointer disabled:opacity-45"
                   >
-                    <span className="text-sm font-bold text-[#231A14] group-hover:text-[#CA6E20] transition-colors truncate">
+                    <span className="text-sm font-bold text-[#14162B] group-hover:text-[#474AF0] transition-colors truncate">
                       {drink.name}
                     </span>
                     <span
                       aria-hidden="true"
-                      className="flex-1 border-b border-dotted border-[#E3BA93] min-w-[20px] translate-y-[-2px]"
+                      className="flex-1 border-b border-dotted border-[#A8ACFA] min-w-[20px] translate-y-[-2px]"
                     />
-                    <span className="text-sm font-black text-[#231A14] tabular-nums whitespace-nowrap">
+                    <span className="text-sm font-black text-[#14162B] tabular-nums whitespace-nowrap">
                       {formatMoney(drink.price, currency)}
                     </span>
-                    <span className="w-8 h-8 rounded-full bg-[#FBF1E8] group-hover:bg-[#1E4E5F] text-[#CA6E20] group-hover:text-white inline-flex items-center justify-center transition-colors shrink-0">
+                    <span className="w-8 h-8 rounded-full bg-[#EEF0FF] group-hover:bg-[#0F9B8E] text-[#474AF0] group-hover:text-white inline-flex items-center justify-center transition-colors shrink-0">
                       <i className="fa-solid fa-plus text-[10px]" aria-hidden="true" />
                     </span>
                   </button>

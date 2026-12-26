@@ -31,9 +31,9 @@ const TYPE_LABELS: Record<TenantType, { label: string; icon: string }> = {
 };
 
 const PLAN_STYLE: Record<SubscriptionPlan, string> = {
-  essentiel: 'bg-[#F6F1EC] text-[#5F5046]',
-  pro: 'bg-[#FBF1E8] text-[#964D12]',
-  entreprise: 'bg-[#231A14] text-[#7BB8CC]',
+  essentiel: 'bg-[#EFF1F9] text-[#4E5470]',
+  pro: 'bg-[#EEF0FF] text-[#2B2EC0]',
+  entreprise: 'bg-[#14162B] text-[#5EDAD0]',
 };
 
 export default function SuperAdminInterface() {
@@ -96,15 +96,15 @@ export default function SuperAdminInterface() {
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.25 }}
-      className="h-full overflow-y-auto bg-[#FBF9F6]"
+      className="h-full overflow-y-auto bg-[#F6F7FC]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
         {/* Header Hero */}
-        <div className="bg-[#231A14] text-white rounded-2xl p-6 relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="bg-[#14162B] text-white rounded-2xl p-6 relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="brand-accent-bar h-1 absolute top-0 inset-x-0" aria-hidden="true" />
           <div className="space-y-1">
-            <p className="text-xs font-bold uppercase tracking-widest text-[#EBC19B]">
-              <i className="fa-solid fa-crown mr-1.5 text-[#7BB8CC]" aria-hidden="true" />
+            <p className="text-xs font-bold uppercase tracking-widest text-[#BFC2FC]">
+              <i className="fa-solid fa-crown mr-1.5 text-[#5EDAD0]" aria-hidden="true" />
               Portail Créateur · Accès complet
             </p>
             <h2 className="text-2xl font-black">Super Administration Multi-Établissements</h2>
@@ -115,7 +115,7 @@ export default function SuperAdminInterface() {
           <button
             type="button"
             onClick={() => setOnboardingOpen(true)}
-            className="px-5 py-3 rounded-xl bg-[#1E4E5F] hover:bg-[#2B6D84] text-white font-bold text-sm inline-flex items-center gap-2 cursor-pointer whitespace-nowrap self-start md:self-auto"
+            className="px-5 py-3 rounded-xl bg-[#0F9B8E] hover:bg-[#17B0A2] text-white font-bold text-sm inline-flex items-center gap-2 cursor-pointer whitespace-nowrap self-start md:self-auto"
           >
             <i className="fa-solid fa-plus" aria-hidden="true" />
             Nouvelle institution
@@ -125,25 +125,25 @@ export default function SuperAdminInterface() {
         {/* Network KPIs */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           {[
-            { label: 'Institutions actives', value: `${tenants.filter((t) => t.status === 'active').length}/${tenants.length}`, icon: 'fa-solid fa-building', tone: 'bg-[#FBF1E8] text-[#CA6E20]' },
-            { label: 'Revenu mensuel (MRR)', value: formatMoney(totalMrr, defaultCurrency), icon: 'fa-solid fa-chart-line', tone: 'bg-[#E8F1F4] text-[#1E4E5F]' },
+            { label: 'Institutions actives', value: `${tenants.filter((t) => t.status === 'active').length}/${tenants.length}`, icon: 'fa-solid fa-building', tone: 'bg-[#EEF0FF] text-[#474AF0]' },
+            { label: 'Revenu mensuel (MRR)', value: formatMoney(totalMrr, defaultCurrency), icon: 'fa-solid fa-chart-line', tone: 'bg-[#E6F6F4] text-[#0F9B8E]' },
             { label: 'Commandes réseau', value: String(totalOrders), icon: 'fa-solid fa-receipt', tone: 'bg-[#FEF6E4] text-[#9A6700]' },
-            { label: 'SMS & WhatsApp', value: String(notifications.length), icon: 'fa-solid fa-paper-plane', tone: 'bg-[#F4EFE9] text-[#231A14]' },
+            { label: 'SMS & WhatsApp', value: String(notifications.length), icon: 'fa-solid fa-paper-plane', tone: 'bg-[#ECEFF7] text-[#14162B]' },
           ].map((kpi) => (
-            <div key={kpi.label} className="bg-white border border-[#EDE6DE] rounded-2xl p-4 sm:p-5 flex items-center gap-3.5">
+            <div key={kpi.label} className="bg-white border border-[#E2E5F0] rounded-2xl p-4 sm:p-5 flex items-center gap-3.5">
               <span className={`w-11 h-11 rounded-xl ${kpi.tone} flex items-center justify-center shrink-0`}>
                 <i className={`${kpi.icon} text-lg`} aria-hidden="true" />
               </span>
               <div className="min-w-0">
-                <p className="text-xs font-bold text-[#6B5B50] truncate">{kpi.label}</p>
-                <p className="text-xl sm:text-2xl font-black text-[#231A14] tabular-nums truncate">{kpi.value}</p>
+                <p className="text-xs font-bold text-[#5A607F] truncate">{kpi.label}</p>
+                <p className="text-xl sm:text-2xl font-black text-[#14162B] tabular-nums truncate">{kpi.value}</p>
               </div>
             </div>
           ))}
         </div>
 
         {/* Tabs */}
-        <div className="flex flex-wrap items-center gap-1.5 p-1 bg-[#F9EEE3] rounded-xl w-fit">
+        <div className="flex flex-wrap items-center gap-1.5 p-1 bg-[#ECEEFF] rounded-xl w-fit">
           {[
             { id: 'tenants', label: 'Établissements', icon: 'fa-solid fa-store', count: tenants.length },
             { id: 'messages', label: 'Journal SMS & WhatsApp', icon: 'fa-brands fa-whatsapp', count: notifications.length },
@@ -154,7 +154,7 @@ export default function SuperAdminInterface() {
               type="button"
               onClick={() => setTab(t.id as typeof tab)}
               className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-bold inline-flex items-center gap-2 whitespace-nowrap transition-colors cursor-pointer ${
-                tab === t.id ? 'bg-white text-[#CA6E20] shadow-xs' : 'text-[#6B5B50] hover:text-[#231A14]'
+                tab === t.id ? 'bg-white text-[#474AF0] shadow-xs' : 'text-[#5A607F] hover:text-[#14162B]'
               }`}
             >
               <i className={t.icon} aria-hidden="true" />
@@ -169,13 +169,13 @@ export default function SuperAdminInterface() {
           <div className="space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="relative max-w-md w-full">
-                <i className="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-[#8D7C70] text-xs" aria-hidden="true" />
+                <i className="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-[#787E9C] text-xs" aria-hidden="true" />
                 <input
                   type="text"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Rechercher par nom, ville, type ou gérant..."
-                  className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-white border border-[#EDE6DE] text-sm outline-none focus:border-[#CA6E20]"
+                  className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-white border border-[#E2E5F0] text-sm outline-none focus:border-[#474AF0]"
                 />
               </div>
               <div className="flex flex-wrap items-center gap-3">
@@ -183,7 +183,7 @@ export default function SuperAdminInterface() {
                   value={defaultCurrency}
                   onChange={(e) => setDefaultCurrency(e.target.value)}
                   aria-label="Devise d’affichage réseau"
-                  className="px-3 py-2 rounded-xl bg-white border border-[#F0D5BC] text-xs font-bold text-[#231A14] outline-none focus:border-[#CA6E20]"
+                  className="px-3 py-2 rounded-xl bg-white border border-[#CFD2FB] text-xs font-bold text-[#14162B] outline-none focus:border-[#474AF0]"
                 >
                   {(['Afrique centrale (CEMAC)', 'Afrique de l’Ouest (UEMOA & CEDEAO)', 'Autres marchés africains', 'International'] as const).map((region) => (
                     <optgroup key={region} label={region}>
@@ -195,8 +195,8 @@ export default function SuperAdminInterface() {
                     </optgroup>
                   ))}
                 </select>
-                <p className="text-xs font-bold text-[#6B5B50]">
-                  Volume réseau : <span className="text-[#231A14] tabular-nums">{formatMoney(totalNetworkRevenue, defaultCurrency)}</span>
+                <p className="text-xs font-bold text-[#5A607F]">
+                  Volume réseau : <span className="text-[#14162B] tabular-nums">{formatMoney(totalNetworkRevenue, defaultCurrency)}</span>
                 </p>
               </div>
             </div>
@@ -209,7 +209,7 @@ export default function SuperAdminInterface() {
                   <div
                     key={t.id}
                     className={`bg-white rounded-2xl border p-5 flex flex-col justify-between gap-4 transition-colors ${
-                      isActive ? 'border-[#CA6E20] shadow-sm' : 'border-[#EDE6DE]'
+                      isActive ? 'border-[#474AF0] shadow-sm' : 'border-[#E2E5F0]'
                     }`}
                   >
                     <div className="space-y-3">
@@ -223,8 +223,8 @@ export default function SuperAdminInterface() {
                             roundedClass="rounded-xl"
                           />
                           <div className="min-w-0">
-                            <h3 className="text-base font-black text-[#231A14] truncate">{t.name}</h3>
-                            <p className="text-xs text-[#6B5B50] truncate">
+                            <h3 className="text-base font-black text-[#14162B] truncate">{t.name}</h3>
+                            <p className="text-xs text-[#5A607F] truncate">
                               {typeMeta.label} · {t.city}, {t.country}
                             </p>
                           </div>
@@ -234,22 +234,22 @@ export default function SuperAdminInterface() {
                         </span>
                       </div>
 
-                      <div className="bg-[#FBF9F6] border border-[#EDE6DE] rounded-xl p-3 grid grid-cols-3 gap-2 text-center text-xs">
+                      <div className="bg-[#F6F7FC] border border-[#E2E5F0] rounded-xl p-3 grid grid-cols-3 gap-2 text-center text-xs">
                         <div>
-                          <p className="font-black text-[#231A14] tabular-nums">{t.tablesCount}</p>
-                          <p className="text-[10px] text-[#6B5B50]">Tables</p>
+                          <p className="font-black text-[#14162B] tabular-nums">{t.tablesCount}</p>
+                          <p className="text-[10px] text-[#5A607F]">Tables</p>
                         </div>
                         <div>
-                          <p className="font-black text-[#231A14] tabular-nums">{t.productsCount}</p>
-                          <p className="text-[10px] text-[#6B5B50]">Produits</p>
+                          <p className="font-black text-[#14162B] tabular-nums">{t.productsCount}</p>
+                          <p className="text-[10px] text-[#5A607F]">Produits</p>
                         </div>
                         <div>
-                          <p className="font-black text-[#1E4E5F] tabular-nums">{t.ordersCount}</p>
-                          <p className="text-[10px] text-[#6B5B50]">Commandes</p>
+                          <p className="font-black text-[#0F9B8E] tabular-nums">{t.ordersCount}</p>
+                          <p className="text-[10px] text-[#5A607F]">Commandes</p>
                         </div>
                       </div>
 
-                      <div className="text-xs text-[#6B5B50] space-y-1">
+                      <div className="text-xs text-[#5A607F] space-y-1">
                         <p>
                           <i className="fa-regular fa-user mr-1.5 w-3.5 text-center" aria-hidden="true" />
                           {t.ownerName} ({t.ownerEmail})
@@ -257,12 +257,12 @@ export default function SuperAdminInterface() {
                         <p className="flex items-center justify-between">
                           <span>
                             <i className="fa-solid fa-coins mr-1.5 w-3.5 text-center" aria-hidden="true" />
-                            CA : <strong className="text-[#231A14] tabular-nums">{formatMoney(t.revenue, t.currency)}</strong>
+                            CA : <strong className="text-[#14162B] tabular-nums">{formatMoney(t.revenue, t.currency)}</strong>
                           </span>
                           <span
                             className={`px-2 py-0.5 rounded font-bold text-[10px] ${
                               t.status === 'active'
-                                ? 'bg-[#E8F1F4] text-[#153A47]'
+                                ? 'bg-[#E6F6F4] text-[#0A7A70]'
                                 : 'bg-[#FCEEF1] text-[#B63249]'
                             }`}
                           >
@@ -277,7 +277,7 @@ export default function SuperAdminInterface() {
                           onChange={(e) =>
                             updateTenant(t.id, { plan: e.target.value as SubscriptionPlan })
                           }
-                          className="flex-1 min-w-[120px] px-2.5 py-1.5 rounded-lg border border-[#F0D5BC] text-xs font-bold bg-white outline-none focus:border-[#CA6E20]"
+                          className="flex-1 min-w-[120px] px-2.5 py-1.5 rounded-lg border border-[#CFD2FB] text-xs font-bold bg-white outline-none focus:border-[#474AF0]"
                         >
                           <option value="essentiel">Essentiel (0)</option>
                           <option value="pro">Pro (19 000)</option>
@@ -289,7 +289,7 @@ export default function SuperAdminInterface() {
                             updateTenant(t.id, { currency: e.target.value })
                           }
                           aria-label={`Devise de ${t.name}`}
-                          className="px-2 py-1.5 rounded-lg border border-[#F0D5BC] text-xs font-bold bg-white outline-none focus:border-[#CA6E20]"
+                          className="px-2 py-1.5 rounded-lg border border-[#CFD2FB] text-xs font-bold bg-white outline-none focus:border-[#474AF0]"
                         >
                           {CURRENCIES.map((c) => (
                             <option key={c.code} value={c.symbol}>
@@ -304,7 +304,7 @@ export default function SuperAdminInterface() {
                               status: t.status === 'active' ? 'suspended' : 'active',
                             })
                           }
-                          className="px-2.5 py-1.5 rounded-lg border border-[#EDE6DE] text-xs font-bold text-[#6B5B50] hover:text-[#231A14] cursor-pointer"
+                          className="px-2.5 py-1.5 rounded-lg border border-[#E2E5F0] text-xs font-bold text-[#5A607F] hover:text-[#14162B] cursor-pointer"
                           title={t.status === 'active' ? 'Suspendre' : 'Réactiver'}
                         >
                           <i className={`fa-solid ${t.status === 'active' ? 'fa-pause' : 'fa-play'}`} aria-hidden="true" />
@@ -322,11 +322,11 @@ export default function SuperAdminInterface() {
                       </div>
                     </div>
 
-                    <div className="pt-3 border-t border-[#EDE6DE] space-y-2">
+                    <div className="pt-3 border-t border-[#E2E5F0] space-y-2">
                       <button
                         type="button"
                         onClick={() => openWorkspace(t, 'admin')}
-                        className="w-full py-2.5 rounded-xl bg-[#CA6E20] hover:bg-[#A85816] text-white text-xs font-bold cursor-pointer inline-flex items-center justify-center gap-2"
+                        className="w-full py-2.5 rounded-xl bg-[#474AF0] hover:bg-[#3437D6] text-white text-xs font-bold cursor-pointer inline-flex items-center justify-center gap-2"
                       >
                         <i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true" />
                         Ouvrir l’espace (Admin complet)
@@ -344,7 +344,7 @@ export default function SuperAdminInterface() {
                             key={r.id}
                             type="button"
                             onClick={() => openWorkspace(t, r.id)}
-                            className="py-1.5 rounded-lg bg-[#FBF9F6] hover:bg-[#FBF1E8] text-[#6B5B50] hover:text-[#CA6E20] border border-[#EDE6DE] cursor-pointer"
+                            className="py-1.5 rounded-lg bg-[#F6F7FC] hover:bg-[#EEF0FF] text-[#5A607F] hover:text-[#474AF0] border border-[#E2E5F0] cursor-pointer"
                           >
                             {r.label}
                           </button>
@@ -362,7 +362,7 @@ export default function SuperAdminInterface() {
         {tab === 'messages' && (
           <div className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-1.5 p-1 bg-white border border-[#EDE6DE] rounded-xl">
+              <div className="flex items-center gap-1.5 p-1 bg-white border border-[#E2E5F0] rounded-xl">
                 {(
                   [
                     { id: 'all', label: 'Tous' },
@@ -375,14 +375,14 @@ export default function SuperAdminInterface() {
                     type="button"
                     onClick={() => setChannelFilter(f.id)}
                     className={`px-3.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${
-                      channelFilter === f.id ? 'bg-[#231A14] text-white' : 'text-[#6B5B50] hover:bg-[#FBF1E8]'
+                      channelFilter === f.id ? 'bg-[#14162B] text-white' : 'text-[#5A607F] hover:bg-[#EEF0FF]'
                     }`}
                   >
                     {f.label}
                   </button>
                 ))}
               </div>
-              <p className="text-xs text-[#6B5B50]">
+              <p className="text-xs text-[#5A607F]">
                 Mode simulation actif (clés Twilio / WhatsApp API configurables dans .env.example)
               </p>
             </div>
@@ -391,12 +391,12 @@ export default function SuperAdminInterface() {
               {filteredNotifs.map((n) => (
                 <div
                   key={n.id}
-                  className="bg-white border border-[#EDE6DE] rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-start justify-between gap-4"
+                  className="bg-white border border-[#E2E5F0] rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-start justify-between gap-4"
                 >
                   <div className="flex items-start gap-3.5 min-w-0 flex-1">
                     <span
                       className={`w-10 h-10 rounded-xl inline-flex items-center justify-center shrink-0 text-white ${
-                        n.channel === 'whatsapp' ? 'bg-[#25D366]' : 'bg-[#CA6E20]'
+                        n.channel === 'whatsapp' ? 'bg-[#25D366]' : 'bg-[#474AF0]'
                       }`}
                     >
                       <i
@@ -406,18 +406,18 @@ export default function SuperAdminInterface() {
                     </span>
                     <div className="min-w-0 flex-1 space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-sm font-black text-[#231A14]">{n.title}</span>
-                        <span className="px-2 py-0.5 rounded bg-[#FBF1E8] text-[#964D12] text-[10px] font-bold">
+                        <span className="text-sm font-black text-[#14162B]">{n.title}</span>
+                        <span className="px-2 py-0.5 rounded bg-[#EEF0FF] text-[#2B2EC0] text-[10px] font-bold">
                           {n.tenantName}
                         </span>
-                        <span className="px-2 py-0.5 rounded bg-[#E8F1F4] text-[#153A47] text-[10px] font-bold uppercase">
+                        <span className="px-2 py-0.5 rounded bg-[#E6F6F4] text-[#0A7A70] text-[10px] font-bold uppercase">
                           {n.status === 'sent' ? 'Renvoyé' : 'Simulé'}
                         </span>
                       </div>
-                      <p className="text-xs text-[#6B5B50] tabular-nums">
+                      <p className="text-xs text-[#5A607F] tabular-nums">
                         Pour : <strong>{n.recipientName}</strong> ({n.recipientPhone}) · {formatClock(n.createdAt)}
                       </p>
-                      <pre className="text-xs text-[#231A14] bg-[#FBF9F6] border border-[#EDE6DE] rounded-xl p-3 whitespace-pre-wrap font-sans leading-relaxed mt-2">
+                      <pre className="text-xs text-[#14162B] bg-[#F6F7FC] border border-[#E2E5F0] rounded-xl p-3 whitespace-pre-wrap font-sans leading-relaxed mt-2">
                         {n.body}
                       </pre>
                     </div>
@@ -437,7 +437,7 @@ export default function SuperAdminInterface() {
                     <button
                       type="button"
                       onClick={() => resendNotification(n.id)}
-                      className="px-3 py-2 rounded-xl border border-[#EDE6DE] hover:border-[#CA6E20] text-xs font-bold text-[#231A14] cursor-pointer whitespace-nowrap inline-flex items-center gap-1.5"
+                      className="px-3 py-2 rounded-xl border border-[#E2E5F0] hover:border-[#474AF0] text-xs font-bold text-[#14162B] cursor-pointer whitespace-nowrap inline-flex items-center gap-1.5"
                     >
                       <i className="fa-solid fa-rotate-right" aria-hidden="true" />
                       Renvoyer
@@ -446,7 +446,7 @@ export default function SuperAdminInterface() {
                 </div>
               ))}
               {filteredNotifs.length === 0 && (
-                <div className="bg-white border border-[#EDE6DE] rounded-2xl py-16 text-center text-[#6B5B50]">
+                <div className="bg-white border border-[#E2E5F0] rounded-2xl py-16 text-center text-[#5A607F]">
                   <i className="fa-solid fa-inbox text-3xl opacity-30 mb-2" aria-hidden="true" />
                   <p className="text-sm font-bold">Aucune notification pour ce filtre.</p>
                 </div>
@@ -457,19 +457,19 @@ export default function SuperAdminInterface() {
 
         {/* TAB 3: ANALYTICS */}
         {tab === 'analytics' && (
-          <div className="bg-white border border-[#EDE6DE] rounded-2xl p-6 space-y-4">
+          <div className="bg-white border border-[#E2E5F0] rounded-2xl p-6 space-y-4">
             <div>
-              <h3 className="text-base font-black text-[#231A14]">Chiffre d’affaires simulé par établissement</h3>
-              <p className="text-xs text-[#6B5B50]">Vue consolidée de toutes les instances hébergées sur TableoX.</p>
+              <h3 className="text-base font-black text-[#14162B]">Chiffre d’affaires simulé par établissement</h3>
+              <p className="text-xs text-[#5A607F]">Vue consolidée de toutes les instances hébergées sur TableoX.</p>
             </div>
             <div className="h-[320px] w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={chartData} margin={{ top: 10, right: 20, left: 0, bottom: 10 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#EDE6DE" />
-                  <XAxis dataKey="name" tick={{ fill: '#6B5B50', fontSize: 12 }} />
-                  <YAxis tick={{ fill: '#6B5B50', fontSize: 12 }} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#E2E5F0" />
+                  <XAxis dataKey="name" tick={{ fill: '#5A607F', fontSize: 12 }} />
+                  <YAxis tick={{ fill: '#5A607F', fontSize: 12 }} />
                   <Tooltip />
-                  <Bar dataKey="ca" name="CA (FCFA)" fill="#CA6E20" radius={[8, 8, 0, 0]} />
+                  <Bar dataKey="ca" name="CA (FCFA)" fill="#474AF0" radius={[8, 8, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>

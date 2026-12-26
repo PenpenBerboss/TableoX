@@ -416,11 +416,11 @@ export default function Dashboard() {
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.25 }}
-      className="h-full overflow-y-auto bg-[#FBF9F6]"
+      className="h-full overflow-y-auto bg-[#F6F7FC]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-1 p-1 bg-[#F9EEE3] rounded-xl">
+          <div className="flex flex-wrap items-center gap-1 p-1 bg-[#ECEEFF] rounded-xl">
             {[
               { id: 'stats', label: 'Statistiques', icon: 'fa-solid fa-chart-column' },
               { id: 'orders', label: 'Commandes', icon: 'fa-solid fa-receipt' },
@@ -436,8 +436,8 @@ export default function Dashboard() {
                 onClick={() => setActiveTab(t.id as typeof activeTab)}
                 className={`px-3 py-2 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer ${
                   activeTab === t.id
-                    ? 'bg-white text-[#CA6E20] shadow-xs'
-                    : 'text-[#6B5B50] hover:text-[#231A14]'
+                    ? 'bg-white text-[#474AF0] shadow-xs'
+                    : 'text-[#5A607F] hover:text-[#14162B]'
                 }`}
               >
                 <i className={t.icon} aria-hidden="true" />
@@ -450,7 +450,7 @@ export default function Dashboard() {
             <button
               type="button"
               onClick={() => openProductModal()}
-              className="px-4 py-2.5 rounded-xl bg-[#CA6E20] hover:bg-[#A85816] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer whitespace-nowrap"
+              className="px-4 py-2.5 rounded-xl bg-[#474AF0] hover:bg-[#3437D6] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer whitespace-nowrap"
             >
               <i className="fa-solid fa-plus text-xs" aria-hidden="true" />
               Nouveau produit / boisson
@@ -460,7 +460,7 @@ export default function Dashboard() {
             <button
               type="button"
               onClick={() => openCatModal()}
-              className="px-4 py-2.5 rounded-xl bg-[#CA6E20] hover:bg-[#A85816] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer whitespace-nowrap"
+              className="px-4 py-2.5 rounded-xl bg-[#474AF0] hover:bg-[#3437D6] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer whitespace-nowrap"
             >
               <i className="fa-solid fa-plus text-xs" aria-hidden="true" />
               Nouveau service
@@ -470,7 +470,7 @@ export default function Dashboard() {
             <button
               type="button"
               onClick={() => openTableModal()}
-              className="px-4 py-2.5 rounded-xl bg-[#CA6E20] hover:bg-[#A85816] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer whitespace-nowrap"
+              className="px-4 py-2.5 rounded-xl bg-[#474AF0] hover:bg-[#3437D6] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer whitespace-nowrap"
             >
               <i className="fa-solid fa-plus text-xs" aria-hidden="true" />
               Ajouter une table
@@ -480,7 +480,7 @@ export default function Dashboard() {
             <button
               type="button"
               onClick={() => openUserModal()}
-              className="px-4 py-2.5 rounded-xl bg-[#CA6E20] hover:bg-[#A85816] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer whitespace-nowrap"
+              className="px-4 py-2.5 rounded-xl bg-[#474AF0] hover:bg-[#3437D6] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer whitespace-nowrap"
             >
               <i className="fa-solid fa-user-plus text-xs" aria-hidden="true" />
               Nouvel utilisateur
@@ -493,18 +493,18 @@ export default function Dashboard() {
           <div className="space-y-6">
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
               {[
-                { label: "Chiffre d'affaires", value: formatMoney(totalRevenue, currency), icon: 'fa-solid fa-coins', tone: 'bg-[#FBF1E8] text-[#CA6E20]' },
+                { label: "Chiffre d'affaires", value: formatMoney(totalRevenue, currency), icon: 'fa-solid fa-coins', tone: 'bg-[#EEF0FF] text-[#474AF0]' },
                 { label: 'Paiements à valider', value: pendingCashierCount, icon: 'fa-solid fa-cash-register', tone: 'bg-[#FEF6E4] text-[#9A6700]' },
-                { label: 'Réservations actives', value: reservations.filter((r) => r.status === 'confirmed').length, icon: 'fa-regular fa-calendar-check', tone: 'bg-[#E8F1F4] text-[#1E4E5F]' },
+                { label: 'Réservations actives', value: reservations.filter((r) => r.status === 'confirmed').length, icon: 'fa-regular fa-calendar-check', tone: 'bg-[#E6F6F4] text-[#0F9B8E]' },
                 { label: 'Alertes stock', value: lowStockProducts.length, icon: 'fa-solid fa-triangle-exclamation', tone: 'bg-[#FCEEF1] text-[#D1435B]' },
               ].map((kpi) => (
-                <div key={kpi.label} className="bg-white border border-[#EDE6DE] rounded-2xl p-5 flex items-center gap-4">
+                <div key={kpi.label} className="bg-white border border-[#E2E5F0] rounded-2xl p-5 flex items-center gap-4">
                   <span className={`w-12 h-12 rounded-xl ${kpi.tone} flex items-center justify-center shrink-0`}>
                     <i className={`${kpi.icon} text-lg`} aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
-                    <p className="text-xs font-bold text-[#6B5B50] truncate">{kpi.label}</p>
-                    <p className="text-xl sm:text-2xl font-black text-[#231A14] tabular-nums truncate">
+                    <p className="text-xs font-bold text-[#5A607F] truncate">{kpi.label}</p>
+                    <p className="text-xl sm:text-2xl font-black text-[#14162B] tabular-nums truncate">
                       {kpi.value}
                     </p>
                   </div>
@@ -513,44 +513,44 @@ export default function Dashboard() {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-              <div className="lg:col-span-7 bg-white border border-[#EDE6DE] rounded-2xl p-5 sm:p-6">
+              <div className="lg:col-span-7 bg-white border border-[#E2E5F0] rounded-2xl p-5 sm:p-6">
                 <div className="flex items-center justify-between mb-5">
-                  <h3 className="text-base font-black text-[#231A14]">Ventes par service</h3>
-                  <span className="text-xs font-bold text-[#6B5B50] tabular-nums">{totalItemsSold} articles</span>
+                  <h3 className="text-base font-black text-[#14162B]">Ventes par service</h3>
+                  <span className="text-xs font-bold text-[#5A607F] tabular-nums">{totalItemsSold} articles</span>
                 </div>
                 <div className="h-72 w-full">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={chartData}>
-                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#FBF1E8" />
-                      <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: '#6B5B50' }} />
-                      <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: '#6B5B50' }} />
+                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#EEF0FF" />
+                      <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: '#5A607F' }} />
+                      <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: '#5A607F' }} />
                       <Tooltip
-                        cursor={{ fill: '#FBF9F6' }}
-                        contentStyle={{ borderRadius: '12px', border: '1px solid #EDE6DE', boxShadow: '0 8px 24px rgba(35, 26, 20,0.08)' }}
+                        cursor={{ fill: '#F6F7FC' }}
+                        contentStyle={{ borderRadius: '12px', border: '1px solid #E2E5F0', boxShadow: '0 8px 24px rgba(20, 22, 43,0.08)' }}
                       />
-                      <Bar dataKey="ventes" fill="#CA6E20" radius={[8, 8, 0, 0]} />
+                      <Bar dataKey="ventes" fill="#474AF0" radius={[8, 8, 0, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
               </div>
 
               <div className="lg:col-span-5 space-y-6">
-                <div className="bg-white border border-[#EDE6DE] rounded-2xl p-5">
-                  <h3 className="text-base font-black text-[#231A14] mb-4">Top 5 produits</h3>
+                <div className="bg-white border border-[#E2E5F0] rounded-2xl p-5">
+                  <h3 className="text-base font-black text-[#14162B] mb-4">Top 5 produits</h3>
                   <div className="space-y-3">
                     {topProducts.map((p, idx) => (
                       <div key={p.id} className="flex items-center gap-3">
-                        <span className="w-7 h-7 rounded-lg bg-[#FBF1E8] text-[#CA6E20] text-xs font-black flex items-center justify-center tabular-nums shrink-0">
+                        <span className="w-7 h-7 rounded-lg bg-[#EEF0FF] text-[#474AF0] text-xs font-black flex items-center justify-center tabular-nums shrink-0">
                           {idx + 1}
                         </span>
-                        <div className="w-10 h-10 rounded-lg overflow-hidden border border-[#EDE6DE] shrink-0">
+                        <div className="w-10 h-10 rounded-lg overflow-hidden border border-[#E2E5F0] shrink-0">
                           <DishImage src={p.image} alt={p.name} className="w-full h-full object-cover" />
                         </div>
                         <div className="flex-1 min-w-0">
-                          <p className="text-sm font-bold text-[#231A14] truncate">{p.name}</p>
-                          <p className="text-xs text-[#6B5B50] tabular-nums">{p.sales} vendus</p>
+                          <p className="text-sm font-bold text-[#14162B] truncate">{p.name}</p>
+                          <p className="text-xs text-[#5A607F] tabular-nums">{p.sales} vendus</p>
                         </div>
-                        <span className="text-xs font-black text-[#CA6E20] tabular-nums whitespace-nowrap">
+                        <span className="text-xs font-black text-[#474AF0] tabular-nums whitespace-nowrap">
                           {formatMoney(p.price, currency)}
                         </span>
                       </div>
@@ -558,10 +558,10 @@ export default function Dashboard() {
                   </div>
                 </div>
 
-                <div className="bg-white border border-[#EDE6DE] rounded-2xl p-5">
-                  <h3 className="text-base font-black text-[#231A14] mb-4">Alertes stock faible</h3>
+                <div className="bg-white border border-[#E2E5F0] rounded-2xl p-5">
+                  <h3 className="text-base font-black text-[#14162B] mb-4">Alertes stock faible</h3>
                   {lowStockProducts.length === 0 ? (
-                    <p className="text-sm text-[#6B5B50] text-center py-4">Tous les stocks sont bons.</p>
+                    <p className="text-sm text-[#5A607F] text-center py-4">Tous les stocks sont bons.</p>
                   ) : (
                     <div className="space-y-2.5">
                       {lowStockProducts.map((p) => (
@@ -570,13 +570,13 @@ export default function Dashboard() {
                           className="flex items-center justify-between gap-3 p-3 rounded-xl bg-[#FCEEF1] border border-[#F3CCD4]"
                         >
                           <div className="min-w-0">
-                            <p className="text-sm font-bold text-[#231A14] truncate">{p.name}</p>
+                            <p className="text-sm font-bold text-[#14162B] truncate">{p.name}</p>
                             <p className="text-xs text-[#B63249] font-bold tabular-nums">{p.stock} restants</p>
                           </div>
                           <button
                             type="button"
                             onClick={() => updateProduct({ ...p, stock: p.stock + 15 })}
-                            className="px-3 py-1.5 rounded-lg bg-[#1E4E5F] hover:bg-[#153A47] text-white text-xs font-bold whitespace-nowrap cursor-pointer"
+                            className="px-3 py-1.5 rounded-lg bg-[#0F9B8E] hover:bg-[#0A7A70] text-white text-xs font-bold whitespace-nowrap cursor-pointer"
                           >
                             +15 stock
                           </button>
@@ -592,11 +592,11 @@ export default function Dashboard() {
 
         {/* ORDERS */}
         {activeTab === 'orders' && (
-          <div className="bg-white border border-[#EDE6DE] rounded-2xl overflow-hidden">
+          <div className="bg-white border border-[#E2E5F0] rounded-2xl overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-sm">
                 <thead>
-                  <tr className="bg-[#FBF9F6] text-[#6B5B50] text-xs border-b border-[#EDE6DE]">
+                  <tr className="bg-[#F6F7FC] text-[#5A607F] text-xs border-b border-[#E2E5F0]">
                     <th className="py-3.5 px-5 font-bold">Facture</th>
                     <th className="py-3.5 px-4 font-bold">Table / Client</th>
                     <th className="py-3.5 px-4 font-bold">Paiement</th>
@@ -605,19 +605,19 @@ export default function Dashboard() {
                     <th className="py-3.5 px-5 font-bold text-right">Reçu</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#FBF1E8]">
+                <tbody className="divide-y divide-[#EEF0FF]">
                   {orders.map((ord) => {
                     const st = ORDER_STATUS_META[ord.status] || ORDER_STATUS_META.pending;
                     const pMeta = PAYMENT_STATUS_META[ord.paymentStatus] || PAYMENT_STATUS_META.unpaid;
                     return (
-                      <tr key={ord.id} className="hover:bg-[#FBF9F6]">
-                        <td className="py-3.5 px-5 font-black text-[#231A14] tabular-nums">#{ord.id}</td>
+                      <tr key={ord.id} className="hover:bg-[#F6F7FC]">
+                        <td className="py-3.5 px-5 font-black text-[#14162B] tabular-nums">#{ord.id}</td>
                         <td className="py-3.5 px-4">
-                          <span className="font-bold text-[#CA6E20]">{ord.tableId}</span>
-                          <span className="text-[#6B5B50]"> · {ord.customerName}</span>
+                          <span className="font-bold text-[#474AF0]">{ord.tableId}</span>
+                          <span className="text-[#5A607F]"> · {ord.customerName}</span>
                         </td>
                         <td className="py-3.5 px-4 text-xs">
-                          <p className="font-bold text-[#231A14]">{getPaymentLabel(ord.paymentMethod, ord.paymentProvider)}</p>
+                          <p className="font-bold text-[#14162B]">{getPaymentLabel(ord.paymentMethod, ord.paymentProvider)}</p>
                           <span className={`inline-block mt-0.5 px-2 py-0.5 rounded text-[10px] font-bold ${pMeta.className}`}>
                             {pMeta.label}
                           </span>
@@ -627,14 +627,14 @@ export default function Dashboard() {
                             {st.label}
                           </span>
                         </td>
-                        <td className="py-3.5 px-4 text-right font-black text-[#231A14] tabular-nums whitespace-nowrap">
+                        <td className="py-3.5 px-4 text-right font-black text-[#14162B] tabular-nums whitespace-nowrap">
                           {formatMoney(ord.total, currency)}
                         </td>
                         <td className="py-3.5 px-5 text-right">
                           <button
                             type="button"
                             onClick={() => setReceiptView(ord)}
-                            className="text-xs font-bold text-[#CA6E20] hover:underline cursor-pointer"
+                            className="text-xs font-bold text-[#474AF0] hover:underline cursor-pointer"
                           >
                             QR & PDF
                           </button>
@@ -650,17 +650,17 @@ export default function Dashboard() {
 
         {/* MENU & STOCKS (Produits & Boissons) */}
         {activeTab === 'menu' && (
-          <div className="bg-white border border-[#EDE6DE] rounded-2xl overflow-hidden">
-            <div className="p-4 sm:p-5 border-b border-[#EDE6DE] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <h3 className="text-base font-black text-[#231A14]">Catalogue ({filteredMenu.length} articles)</h3>
+          <div className="bg-white border border-[#E2E5F0] rounded-2xl overflow-hidden">
+            <div className="p-4 sm:p-5 border-b border-[#E2E5F0] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <h3 className="text-base font-black text-[#14162B]">Catalogue ({filteredMenu.length} articles)</h3>
               <div className="relative w-full sm:w-64">
-                <i className="fa-solid fa-magnifying-glass text-xs text-[#A19185] absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
+                <i className="fa-solid fa-magnifying-glass text-xs text-[#8F95B0] absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
                 <input
                   type="text"
                   value={menuSearch}
                   onChange={(e) => setMenuSearch(e.target.value)}
                   placeholder="Filtrer plats et boissons..."
-                  className="w-full pl-8 pr-3 py-2 rounded-xl border border-[#F0D5BC] text-sm outline-none focus:border-[#CA6E20]"
+                  className="w-full pl-8 pr-3 py-2 rounded-xl border border-[#CFD2FB] text-sm outline-none focus:border-[#474AF0]"
                 />
               </div>
             </div>
@@ -668,7 +668,7 @@ export default function Dashboard() {
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-sm">
                 <thead>
-                  <tr className="bg-[#FBF9F6] text-[#6B5B50] text-xs border-b border-[#EDE6DE]">
+                  <tr className="bg-[#F6F7FC] text-[#5A607F] text-xs border-b border-[#E2E5F0]">
                     <th className="py-3.5 px-5 font-bold">Article</th>
                     <th className="py-3.5 px-4 font-bold">Service / Station</th>
                     <th className="py-3.5 px-4 font-bold text-right">Prix</th>
@@ -676,46 +676,46 @@ export default function Dashboard() {
                     <th className="py-3.5 px-5 font-bold text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#FBF1E8]">
+                <tbody className="divide-y divide-[#EEF0FF]">
                   {filteredMenu.map((product) => (
-                    <tr key={product.id} className="hover:bg-[#FBF9F6]">
+                    <tr key={product.id} className="hover:bg-[#F6F7FC]">
                       <td className="py-3 px-5">
                         <div className="flex items-center gap-3">
-                          <div className="w-11 h-11 rounded-lg overflow-hidden border border-[#EDE6DE] shrink-0">
+                          <div className="w-11 h-11 rounded-lg overflow-hidden border border-[#E2E5F0] shrink-0">
                             <DishImage src={product.image} alt={product.name} className="w-full h-full object-cover" />
                           </div>
                           <div className="min-w-0">
                             <div className="flex items-center gap-2 flex-wrap">
-                              <p className="font-bold text-[#231A14] truncate">{product.name}</p>
+                              <p className="font-bold text-[#14162B] truncate">{product.name}</p>
                               {product.badge && (
-                                <span className="px-2 py-0.5 rounded-md bg-[#FBF1E8] text-[#964D12] border border-[#F0D5BC] text-[10px] font-bold whitespace-nowrap">
+                                <span className="px-2 py-0.5 rounded-md bg-[#EEF0FF] text-[#2B2EC0] border border-[#CFD2FB] text-[10px] font-bold whitespace-nowrap">
                                   {product.badge}
                                 </span>
                               )}
                             </div>
-                            <p className="text-[11px] text-[#6B5B50] truncate max-w-xs">{product.description}</p>
+                            <p className="text-[11px] text-[#5A607F] truncate max-w-xs">{product.description}</p>
                           </div>
                         </div>
                       </td>
                       <td className="py-3 px-4 text-xs">
-                        <span className="font-semibold text-[#231A14]">{getCategoryLabel(product.category, categories)}</span>
+                        <span className="font-semibold text-[#14162B]">{getCategoryLabel(product.category, categories)}</span>
                         <span
                           className={`ml-2 px-1.5 py-0.5 rounded text-[10px] font-bold ${
                             product.ticketType === 'BOT'
-                              ? 'bg-[#E8F1F4] text-[#153A47]'
-                              : 'bg-[#FBF1E8] text-[#A85816]'
+                              ? 'bg-[#E6F6F4] text-[#0A7A70]'
+                              : 'bg-[#EEF0FF] text-[#3437D6]'
                           }`}
                         >
                           {product.ticketType === 'BOT' ? 'Bar' : 'Cuisine'}
                         </span>
                       </td>
-                      <td className="py-3 px-4 text-right font-black text-[#231A14] tabular-nums whitespace-nowrap">
+                      <td className="py-3 px-4 text-right font-black text-[#14162B] tabular-nums whitespace-nowrap">
                         {formatMoney(product.price, currency)}
                       </td>
                       <td className="py-3 px-4 text-right">
                         <span
                           className={`px-2.5 py-1 rounded-lg text-xs font-black tabular-nums ${
-                            product.stock <= 10 ? 'bg-[#FCEEF1] text-[#B63249]' : 'bg-[#E8F1F4] text-[#153A47]'
+                            product.stock <= 10 ? 'bg-[#FCEEF1] text-[#B63249]' : 'bg-[#E6F6F4] text-[#0A7A70]'
                           }`}
                         >
                           {product.stock}
@@ -726,7 +726,7 @@ export default function Dashboard() {
                           <button
                             type="button"
                             onClick={() => openProductModal(product)}
-                            className="w-8 h-8 rounded-lg text-[#CA6E20] hover:bg-[#FBF1E8] inline-flex items-center justify-center cursor-pointer"
+                            className="w-8 h-8 rounded-lg text-[#474AF0] hover:bg-[#EEF0FF] inline-flex items-center justify-center cursor-pointer"
                             aria-label="Modifier"
                           >
                             <i className="fa-solid fa-pen-to-square" aria-hidden="true" />
@@ -755,37 +755,37 @@ export default function Dashboard() {
             {categories.map((cat) => {
               const count = products.filter((p) => p.category === cat.id).length;
               return (
-                <div key={cat.id} className="bg-white border border-[#EDE6DE] rounded-2xl p-5 flex flex-col justify-between gap-4">
+                <div key={cat.id} className="bg-white border border-[#E2E5F0] rounded-2xl p-5 flex flex-col justify-between gap-4">
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3">
-                      <span className="w-11 h-11 rounded-xl bg-[#FBF1E8] text-[#CA6E20] inline-flex items-center justify-center text-lg">
+                      <span className="w-11 h-11 rounded-xl bg-[#EEF0FF] text-[#474AF0] inline-flex items-center justify-center text-lg">
                         <i className={cat.icon} aria-hidden="true" />
                       </span>
                       <div>
-                        <h4 className="font-bold text-[#231A14]">{cat.label}</h4>
-                        <p className="text-xs text-[#6B5B50]">{count} article{count > 1 ? 's' : ''}</p>
+                        <h4 className="font-bold text-[#14162B]">{cat.label}</h4>
+                        <p className="text-xs text-[#5A607F]">{count} article{count > 1 ? 's' : ''}</p>
                       </div>
                     </div>
                     <span
                       className={`px-2 py-0.5 rounded-lg text-[10px] font-bold ${
-                        cat.ticketType === 'BOT' ? 'bg-[#E8F1F4] text-[#153A47]' : 'bg-[#FEF6E4] text-[#9A6700]'
+                        cat.ticketType === 'BOT' ? 'bg-[#E6F6F4] text-[#0A7A70]' : 'bg-[#FEF6E4] text-[#9A6700]'
                       }`}
                     >
                       {cat.ticketType === 'BOT' ? 'Bar (BOT)' : 'Cuisine (KOT)'}
                     </span>
                   </div>
-                  <div className="flex gap-2 pt-2 border-t border-[#EDE6DE]">
+                  <div className="flex gap-2 pt-2 border-t border-[#E2E5F0]">
                     <button
                       type="button"
                       onClick={() => openCatModal(cat)}
-                      className="flex-1 py-2 rounded-lg bg-[#FBF9F6] border border-[#EDE6DE] text-xs font-bold text-[#CA6E20] hover:bg-[#FBF1E8] cursor-pointer"
+                      className="flex-1 py-2 rounded-lg bg-[#F6F7FC] border border-[#E2E5F0] text-xs font-bold text-[#474AF0] hover:bg-[#EEF0FF] cursor-pointer"
                     >
                       Modifier
                     </button>
                     <button
                       type="button"
                       onClick={() => deleteCategory(cat.id)}
-                      className="px-3 py-2 rounded-lg bg-[#FBF9F6] border border-[#EDE6DE] text-xs font-bold text-[#D1435B] hover:bg-[#FCEEF1] cursor-pointer"
+                      className="px-3 py-2 rounded-lg bg-[#F6F7FC] border border-[#E2E5F0] text-xs font-bold text-[#D1435B] hover:bg-[#FCEEF1] cursor-pointer"
                       aria-label={`Supprimer ${cat.label}`}
                     >
                       <i className="fa-regular fa-trash-can" aria-hidden="true" />
@@ -801,28 +801,28 @@ export default function Dashboard() {
         {activeTab === 'tables' && (
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
             {tables.map((t) => (
-              <div key={t.id} className="bg-white border border-[#EDE6DE] rounded-2xl p-5 flex flex-col justify-between gap-3">
+              <div key={t.id} className="bg-white border border-[#E2E5F0] rounded-2xl p-5 flex flex-col justify-between gap-3">
                 <div className="flex items-start justify-between">
                   <div>
-                    <h4 className="font-black text-lg text-[#231A14]">{t.label}</h4>
-                    <p className="text-xs text-[#6B5B50]">{t.zone} · {t.seats} places</p>
+                    <h4 className="font-black text-lg text-[#14162B]">{t.label}</h4>
+                    <p className="text-xs text-[#5A607F]">{t.zone} · {t.seats} places</p>
                   </div>
-                  <span className="px-2 py-0.5 rounded bg-[#FBF1E8] text-[#CA6E20] text-xs font-mono font-bold">
+                  <span className="px-2 py-0.5 rounded bg-[#EEF0FF] text-[#474AF0] text-xs font-mono font-bold">
                     {t.id}
                   </span>
                 </div>
-                <div className="flex gap-2 pt-2 border-t border-[#EDE6DE]">
+                <div className="flex gap-2 pt-2 border-t border-[#E2E5F0]">
                   <button
                     type="button"
                     onClick={() => openTableModal(t)}
-                    className="flex-1 py-2 rounded-lg bg-[#FBF9F6] border border-[#EDE6DE] text-xs font-bold text-[#CA6E20] hover:bg-[#FBF1E8] cursor-pointer"
+                    className="flex-1 py-2 rounded-lg bg-[#F6F7FC] border border-[#E2E5F0] text-xs font-bold text-[#474AF0] hover:bg-[#EEF0FF] cursor-pointer"
                   >
                     Modifier
                   </button>
                   <button
                     type="button"
                     onClick={() => deleteTable(t.id)}
-                    className="px-3 py-2 rounded-lg bg-[#FBF9F6] border border-[#EDE6DE] text-xs font-bold text-[#D1435B] hover:bg-[#FCEEF1] cursor-pointer"
+                    className="px-3 py-2 rounded-lg bg-[#F6F7FC] border border-[#E2E5F0] text-xs font-bold text-[#D1435B] hover:bg-[#FCEEF1] cursor-pointer"
                     aria-label={`Supprimer ${t.label}`}
                   >
                     <i className="fa-regular fa-trash-can" aria-hidden="true" />
@@ -835,11 +835,11 @@ export default function Dashboard() {
 
         {/* FULL USERS / STAFF MANAGEMENT */}
         {activeTab === 'users' && (
-          <div className="bg-white border border-[#EDE6DE] rounded-2xl overflow-hidden">
+          <div className="bg-white border border-[#E2E5F0] rounded-2xl overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-sm">
                 <thead>
-                  <tr className="bg-[#FBF9F6] text-[#6B5B50] text-xs border-b border-[#EDE6DE]">
+                  <tr className="bg-[#F6F7FC] text-[#5A607F] text-xs border-b border-[#E2E5F0]">
                     <th className="py-3.5 px-5 font-bold">Utilisateur</th>
                     <th className="py-3.5 px-4 font-bold">Rôle</th>
                     <th className="py-3.5 px-4 font-bold">Contact</th>
@@ -848,19 +848,19 @@ export default function Dashboard() {
                     <th className="py-3.5 px-5 font-bold text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#FBF1E8]">
+                <tbody className="divide-y divide-[#EEF0FF]">
                   {servers.map((u) => {
                     const rMeta = USER_ROLE_META[u.roleKey || 'server'] || USER_ROLE_META.server;
                     return (
-                      <tr key={u.id} className="hover:bg-[#FBF9F6]">
+                      <tr key={u.id} className="hover:bg-[#F6F7FC]">
                         <td className="py-3.5 px-5">
                           <div className="flex items-center gap-3">
-                            <span className={`w-9 h-9 rounded-full text-xs font-black flex items-center justify-center shrink-0 ${u.available ? 'bg-[#CA6E20] text-white' : 'bg-[#DBD0C5] text-[#615247]'}`}>
+                            <span className={`w-9 h-9 rounded-full text-xs font-black flex items-center justify-center shrink-0 ${u.available ? 'bg-[#474AF0] text-white' : 'bg-[#DBD0C5] text-[#505673]'}`}>
                               {u.avatarInitials}
                             </span>
                             <div>
-                              <p className="font-bold text-[#231A14]">{u.name}</p>
-                              <p className="text-[11px] text-[#6B5B50]">{u.role}</p>
+                              <p className="font-bold text-[#14162B]">{u.name}</p>
+                              <p className="text-[11px] text-[#5A607F]">{u.role}</p>
                             </div>
                           </div>
                         </td>
@@ -870,17 +870,17 @@ export default function Dashboard() {
                             {rMeta.label}
                           </span>
                         </td>
-                        <td className="py-3.5 px-4 text-xs text-[#6B5B50]">
+                        <td className="py-3.5 px-4 text-xs text-[#5A607F]">
                           <p>{u.email || '-'}</p>
                           <p className="tabular-nums">{u.phone || '-'}</p>
                         </td>
-                        <td className="py-3.5 px-4 text-xs font-semibold text-[#231A14]">{u.zone}</td>
+                        <td className="py-3.5 px-4 text-xs font-semibold text-[#14162B]">{u.zone}</td>
                         <td className="py-3.5 px-4">
                           <button
                             type="button"
                             onClick={() => toggleServerAvailability(u.id)}
                             className={`px-2.5 py-1 rounded-lg text-[10px] font-bold cursor-pointer ${
-                              u.available ? 'bg-[#E8F1F4] text-[#153A47]' : 'bg-[#FCEEF1] text-[#B63249]'
+                              u.available ? 'bg-[#E6F6F4] text-[#0A7A70]' : 'bg-[#FCEEF1] text-[#B63249]'
                             }`}
                           >
                             {u.available ? 'Disponible' : 'Indisponible'}
@@ -890,7 +890,7 @@ export default function Dashboard() {
                           <button
                             type="button"
                             onClick={() => openUserModal(u)}
-                            className="w-8 h-8 rounded-lg text-[#CA6E20] hover:bg-[#FBF1E8] inline-flex items-center justify-center cursor-pointer"
+                            className="w-8 h-8 rounded-lg text-[#474AF0] hover:bg-[#EEF0FF] inline-flex items-center justify-center cursor-pointer"
                             aria-label="Modifier"
                           >
                             <i className="fa-solid fa-pen-to-square" aria-hidden="true" />
@@ -921,22 +921,22 @@ export default function Dashboard() {
       {isModalOpen && (
         <div
           onClick={() => setIsModalOpen(false)}
-          className="fixed inset-0 z-50 bg-[#231A14]/50 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-[#14162B]/50 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
           role="dialog"
           aria-modal="true"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-white rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl border border-[#F0D5BC] max-h-[88vh] flex flex-col my-auto"
+            className="bg-white rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl border border-[#CFD2FB] max-h-[88vh] flex flex-col my-auto"
           >
-            <div className="px-6 py-4 border-b border-[#EDE6DE] flex items-center justify-between shrink-0">
-              <h3 className="text-lg font-black text-[#231A14]">
+            <div className="px-6 py-4 border-b border-[#E2E5F0] flex items-center justify-between shrink-0">
+              <h3 className="text-lg font-black text-[#14162B]">
                 {editingProduct ? 'Modifier le produit / boisson' : 'Nouveau produit / boisson'}
               </h3>
               <button
                 type="button"
                 onClick={() => setIsModalOpen(false)}
-                className="w-8 h-8 rounded-lg hover:bg-[#FBF1E8] flex items-center justify-center cursor-pointer"
+                className="w-8 h-8 rounded-lg hover:bg-[#EEF0FF] flex items-center justify-center cursor-pointer"
                 aria-label="Fermer"
               >
                 <i className="fa-solid fa-xmark" aria-hidden="true" />
@@ -945,22 +945,22 @@ export default function Dashboard() {
             <form onSubmit={handleSaveProduct} className="p-6 space-y-4 overflow-y-auto flex-1">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-[#231A14] mb-1">Nom</label>
+                  <label className="block text-xs font-bold text-[#14162B] mb-1">Nom</label>
                   <input
                     type="text"
                     required
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     placeholder="Ex : Cocktail Hibiscus"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#F0D5BC] text-sm outline-none focus:border-[#CA6E20]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#CFD2FB] text-sm outline-none focus:border-[#474AF0]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-[#231A14] mb-1">Service / Catégorie</label>
+                  <label className="block text-xs font-bold text-[#14162B] mb-1">Service / Catégorie</label>
                   <select
                     value={formData.category}
                     onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                    className="w-full px-3 py-2.5 rounded-xl border border-[#F0D5BC] text-sm bg-white outline-none focus:border-[#CA6E20]"
+                    className="w-full px-3 py-2.5 rounded-xl border border-[#CFD2FB] text-sm bg-white outline-none focus:border-[#474AF0]"
                   >
                     {categories.map((c) => (
                       <option key={c.id} value={c.id}>
@@ -972,43 +972,43 @@ export default function Dashboard() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#231A14] mb-1">Description</label>
+                <label className="block text-xs font-bold text-[#14162B] mb-1">Description</label>
                 <input
                   type="text"
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                   placeholder="Ingrédients, saveurs, accompagnement..."
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#F0D5BC] text-sm outline-none focus:border-[#CA6E20]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#CFD2FB] text-sm outline-none focus:border-[#474AF0]"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-[#231A14] mb-1">Prix ({currency})</label>
+                  <label className="block text-xs font-bold text-[#14162B] mb-1">Prix ({currency})</label>
                   <input
                     type="number"
                     required
                     value={formData.price}
                     onChange={(e) => setFormData({ ...formData, price: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#F0D5BC] text-sm outline-none focus:border-[#CA6E20]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#CFD2FB] text-sm outline-none focus:border-[#474AF0]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-[#231A14] mb-1">Stock</label>
+                  <label className="block text-xs font-bold text-[#14162B] mb-1">Stock</label>
                   <input
                     type="number"
                     required
                     value={formData.stock}
                     onChange={(e) => setFormData({ ...formData, stock: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#F0D5BC] text-sm outline-none focus:border-[#CA6E20]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#CFD2FB] text-sm outline-none focus:border-[#474AF0]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-[#231A14] mb-1">Mention / badge</label>
+                  <label className="block text-xs font-bold text-[#14162B] mb-1">Mention / badge</label>
                   <select
                     value={formData.badge}
                     onChange={(e) => setFormData({ ...formData, badge: e.target.value })}
-                    className="w-full px-3 py-2.5 rounded-xl border border-[#F0D5BC] text-sm bg-white outline-none focus:border-[#CA6E20]"
+                    className="w-full px-3 py-2.5 rounded-xl border border-[#CFD2FB] text-sm bg-white outline-none focus:border-[#474AF0]"
                   >
                     <option value="">Aucun badge</option>
                     {configuredBadges.map((b) => (
@@ -1021,10 +1021,10 @@ export default function Dashboard() {
               </div>
 
               {/* DUAL IMAGE PICKER */}
-              <div className="bg-[#FBF9F6] border border-[#EDE6DE] rounded-2xl p-4 space-y-3">
+              <div className="bg-[#F6F7FC] border border-[#E2E5F0] rounded-2xl p-4 space-y-3">
                 <div className="flex items-center justify-between gap-2 flex-wrap">
-                  <label className="text-xs font-bold text-[#231A14]">Image du produit / boisson</label>
-                  <div className="flex gap-1 p-0.5 bg-[#EDE6DE] rounded-lg">
+                  <label className="text-xs font-bold text-[#14162B]">Image du produit / boisson</label>
+                  <div className="flex gap-1 p-0.5 bg-[#E2E5F0] rounded-lg">
                     {[
                       { id: 'upload', label: 'Importer' },
                       { id: 'url', label: 'Lien URL' },
@@ -1035,7 +1035,7 @@ export default function Dashboard() {
                         type="button"
                         onClick={() => setImageMode(m.id as typeof imageMode)}
                         className={`px-2.5 py-1 rounded-md text-[11px] font-bold cursor-pointer ${
-                          imageMode === m.id ? 'bg-white text-[#CA6E20] shadow-xs' : 'text-[#6B5B50]'
+                          imageMode === m.id ? 'bg-white text-[#474AF0] shadow-xs' : 'text-[#5A607F]'
                         }`}
                       >
                         {m.label}
@@ -1045,7 +1045,7 @@ export default function Dashboard() {
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <div className="w-20 h-16 rounded-xl overflow-hidden border border-[#F0D5BC] bg-white shrink-0">
+                  <div className="w-20 h-16 rounded-xl overflow-hidden border border-[#CFD2FB] bg-white shrink-0">
                     <DishImage src={formData.image} alt={formData.name || 'Aperçu'} className="w-full h-full object-cover" />
                   </div>
 
@@ -1066,7 +1066,7 @@ export default function Dashboard() {
                           type="button"
                           disabled={uploadingImage}
                           onClick={() => fileInputRef.current?.click()}
-                          className="w-full py-2.5 px-3 rounded-xl border border-dashed border-[#CA6E20] bg-white text-xs font-bold text-[#CA6E20] hover:bg-[#FBF1E8] inline-flex items-center justify-center gap-2 cursor-pointer"
+                          className="w-full py-2.5 px-3 rounded-xl border border-dashed border-[#474AF0] bg-white text-xs font-bold text-[#474AF0] hover:bg-[#EEF0FF] inline-flex items-center justify-center gap-2 cursor-pointer"
                         >
                           <i className={`fa-solid ${uploadingImage ? 'fa-spinner fa-spin' : 'fa-cloud-arrow-up'}`} aria-hidden="true" />
                           {uploadingImage ? 'Import en cours…' : 'Choisir une image (PNG, JPG, WebP)'}
@@ -1080,7 +1080,7 @@ export default function Dashboard() {
                         value={formData.image}
                         onChange={(e) => setFormData({ ...formData, image: e.target.value })}
                         placeholder="https://exemple.com/mon-plat.jpg"
-                        className="w-full px-3 py-2.5 rounded-xl bg-white border border-[#F0D5BC] text-xs outline-none focus:border-[#CA6E20]"
+                        className="w-full px-3 py-2.5 rounded-xl bg-white border border-[#CFD2FB] text-xs outline-none focus:border-[#474AF0]"
                       />
                     )}
 
@@ -1088,7 +1088,7 @@ export default function Dashboard() {
                       <select
                         value={formData.image}
                         onChange={(e) => setFormData({ ...formData, image: e.target.value })}
-                        className="w-full px-3 py-2.5 rounded-xl border border-[#F0D5BC] text-xs bg-white outline-none focus:border-[#CA6E20]"
+                        className="w-full px-3 py-2.5 rounded-xl border border-[#CFD2FB] text-xs bg-white outline-none focus:border-[#474AF0]"
                       >
                         {LOCAL_IMAGE_CHOICES.map((ch) => (
                           <option key={ch.path} value={ch.path}>{ch.label}</option>
@@ -1107,13 +1107,13 @@ export default function Dashboard() {
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="flex-1 py-3 rounded-xl border border-[#F0D5BC] text-[#231A14] text-sm font-bold hover:bg-[#FBF1E8] cursor-pointer"
+                  className="flex-1 py-3 rounded-xl border border-[#CFD2FB] text-[#14162B] text-sm font-bold hover:bg-[#EEF0FF] cursor-pointer"
                 >
                   Annuler
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 py-3 rounded-xl bg-[#CA6E20] hover:bg-[#A85816] text-white text-sm font-bold cursor-pointer"
+                  className="flex-1 py-3 rounded-xl bg-[#474AF0] hover:bg-[#3437D6] text-white text-sm font-bold cursor-pointer"
                 >
                   Enregistrer
                 </button>
@@ -1127,32 +1127,32 @@ export default function Dashboard() {
       {userModalOpen && (
         <div
           onClick={() => setUserModalOpen(false)}
-          className="fixed inset-0 z-50 bg-[#231A14]/50 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-[#14162B]/50 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
           role="dialog"
           aria-modal="true"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-white rounded-2xl w-full max-w-md border border-[#F0D5BC] shadow-2xl overflow-hidden max-h-[88vh] flex flex-col my-auto"
+            className="bg-white rounded-2xl w-full max-w-md border border-[#CFD2FB] shadow-2xl overflow-hidden max-h-[88vh] flex flex-col my-auto"
           >
-            <div className="px-6 py-4 border-b border-[#EDE6DE] flex items-center justify-between shrink-0">
-              <h3 className="font-black text-[#231A14]">{editingUser ? 'Modifier l’utilisateur' : 'Nouvel utilisateur'}</h3>
-              <button type="button" onClick={() => setUserModalOpen(false)} className="w-8 h-8 rounded-lg hover:bg-[#FBF1E8] flex items-center justify-center cursor-pointer">
+            <div className="px-6 py-4 border-b border-[#E2E5F0] flex items-center justify-between shrink-0">
+              <h3 className="font-black text-[#14162B]">{editingUser ? 'Modifier l’utilisateur' : 'Nouvel utilisateur'}</h3>
+              <button type="button" onClick={() => setUserModalOpen(false)} className="w-8 h-8 rounded-lg hover:bg-[#EEF0FF] flex items-center justify-center cursor-pointer">
                 <i className="fa-solid fa-xmark" aria-hidden="true" />
               </button>
             </div>
             <form onSubmit={handleSaveUser} className="p-6 space-y-3.5 overflow-y-auto flex-1 min-h-0">
               <div>
-                <label className="block text-xs font-bold text-[#231A14] mb-1">Nom complet</label>
-                <input type="text" required value={userForm.name} onChange={(e) => setUserForm({ ...userForm, name: e.target.value })} className="w-full px-3.5 py-2.5 rounded-xl border border-[#F0D5BC] text-sm outline-none focus:border-[#CA6E20]" />
+                <label className="block text-xs font-bold text-[#14162B] mb-1">Nom complet</label>
+                <input type="text" required value={userForm.name} onChange={(e) => setUserForm({ ...userForm, name: e.target.value })} className="w-full px-3.5 py-2.5 rounded-xl border border-[#CFD2FB] text-sm outline-none focus:border-[#474AF0]" />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-[#231A14] mb-1">Rôle système</label>
+                  <label className="block text-xs font-bold text-[#14162B] mb-1">Rôle système</label>
                   <select
                     value={userForm.roleKey}
                     onChange={(e) => setUserForm({ ...userForm, roleKey: e.target.value as UserRoleKey })}
-                    className="w-full px-3 py-2.5 rounded-xl border border-[#F0D5BC] text-sm bg-white outline-none focus:border-[#CA6E20]"
+                    className="w-full px-3 py-2.5 rounded-xl border border-[#CFD2FB] text-sm bg-white outline-none focus:border-[#474AF0]"
                   >
                     <option value="server">Serveur(se)</option>
                     <option value="cashier">Caissier(ère)</option>
@@ -1162,27 +1162,27 @@ export default function Dashboard() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-[#231A14] mb-1">Poste affiché</label>
-                  <input type="text" value={userForm.role} onChange={(e) => setUserForm({ ...userForm, role: e.target.value })} className="w-full px-3 py-2.5 rounded-xl border border-[#F0D5BC] text-sm outline-none focus:border-[#CA6E20]" />
+                  <label className="block text-xs font-bold text-[#14162B] mb-1">Poste affiché</label>
+                  <input type="text" value={userForm.role} onChange={(e) => setUserForm({ ...userForm, role: e.target.value })} className="w-full px-3 py-2.5 rounded-xl border border-[#CFD2FB] text-sm outline-none focus:border-[#474AF0]" />
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-[#231A14] mb-1">E-mail</label>
-                  <input type="email" value={userForm.email} onChange={(e) => setUserForm({ ...userForm, email: e.target.value })} className="w-full px-3 py-2.5 rounded-xl border border-[#F0D5BC] text-sm outline-none focus:border-[#CA6E20]" />
+                  <label className="block text-xs font-bold text-[#14162B] mb-1">E-mail</label>
+                  <input type="email" value={userForm.email} onChange={(e) => setUserForm({ ...userForm, email: e.target.value })} className="w-full px-3 py-2.5 rounded-xl border border-[#CFD2FB] text-sm outline-none focus:border-[#474AF0]" />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-[#231A14] mb-1">Téléphone</label>
-                  <input type="tel" value={userForm.phone} onChange={(e) => setUserForm({ ...userForm, phone: e.target.value })} className="w-full px-3 py-2.5 rounded-xl border border-[#F0D5BC] text-sm outline-none focus:border-[#CA6E20]" />
+                  <label className="block text-xs font-bold text-[#14162B] mb-1">Téléphone</label>
+                  <input type="tel" value={userForm.phone} onChange={(e) => setUserForm({ ...userForm, phone: e.target.value })} className="w-full px-3 py-2.5 rounded-xl border border-[#CFD2FB] text-sm outline-none focus:border-[#474AF0]" />
                 </div>
               </div>
               <div>
-                <label className="block text-xs font-bold text-[#231A14] mb-1">Zone affectée</label>
-                <input type="text" value={userForm.zone} onChange={(e) => setUserForm({ ...userForm, zone: e.target.value })} className="w-full px-3.5 py-2.5 rounded-xl border border-[#F0D5BC] text-sm outline-none focus:border-[#CA6E20]" />
+                <label className="block text-xs font-bold text-[#14162B] mb-1">Zone affectée</label>
+                <input type="text" value={userForm.zone} onChange={(e) => setUserForm({ ...userForm, zone: e.target.value })} className="w-full px-3.5 py-2.5 rounded-xl border border-[#CFD2FB] text-sm outline-none focus:border-[#474AF0]" />
               </div>
               <div className="flex gap-3 pt-2">
-                <button type="button" onClick={() => setUserModalOpen(false)} className="flex-1 py-2.5 rounded-xl border border-[#F0D5BC] text-sm font-bold cursor-pointer">Annuler</button>
-                <button type="submit" className="flex-1 py-2.5 rounded-xl bg-[#CA6E20] text-white text-sm font-bold cursor-pointer">Enregistrer</button>
+                <button type="button" onClick={() => setUserModalOpen(false)} className="flex-1 py-2.5 rounded-xl border border-[#CFD2FB] text-sm font-bold cursor-pointer">Annuler</button>
+                <button type="submit" className="flex-1 py-2.5 rounded-xl bg-[#474AF0] text-white text-sm font-bold cursor-pointer">Enregistrer</button>
               </div>
             </form>
           </div>
@@ -1193,36 +1193,36 @@ export default function Dashboard() {
       {catModalOpen && (
         <div
           onClick={() => setCatModalOpen(false)}
-          className="fixed inset-0 z-50 bg-[#231A14]/50 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-[#14162B]/50 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
           role="dialog"
           aria-modal="true"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-white rounded-2xl w-full max-w-sm border border-[#F0D5BC] shadow-2xl overflow-hidden max-h-[88vh] flex flex-col my-auto"
+            className="bg-white rounded-2xl w-full max-w-sm border border-[#CFD2FB] shadow-2xl overflow-hidden max-h-[88vh] flex flex-col my-auto"
           >
-            <div className="px-5 py-4 border-b border-[#EDE6DE] flex items-center justify-between shrink-0">
-              <h4 className="font-black text-[#231A14]">{editingCat ? 'Modifier le service' : 'Nouveau service'}</h4>
-              <button type="button" onClick={() => setCatModalOpen(false)} className="w-8 h-8 rounded-lg hover:bg-[#FBF1E8] flex items-center justify-center cursor-pointer">
+            <div className="px-5 py-4 border-b border-[#E2E5F0] flex items-center justify-between shrink-0">
+              <h4 className="font-black text-[#14162B]">{editingCat ? 'Modifier le service' : 'Nouveau service'}</h4>
+              <button type="button" onClick={() => setCatModalOpen(false)} className="w-8 h-8 rounded-lg hover:bg-[#EEF0FF] flex items-center justify-center cursor-pointer">
                 <i className="fa-solid fa-xmark" aria-hidden="true" />
               </button>
             </div>
             <form onSubmit={handleSaveCat} className="p-5 space-y-3.5 overflow-y-auto flex-1 min-h-0">
               <div>
-                <label className="block text-xs font-bold text-[#231A14] mb-1">Nom du service / catégorie</label>
-                <input type="text" required value={catForm.label} onChange={(e) => setCatForm({ ...catForm, label: e.target.value })} placeholder="Ex : Cocktails & Vins" className="w-full px-3.5 py-2.5 rounded-xl border border-[#F0D5BC] text-sm outline-none focus:border-[#CA6E20]" />
+                <label className="block text-xs font-bold text-[#14162B] mb-1">Nom du service / catégorie</label>
+                <input type="text" required value={catForm.label} onChange={(e) => setCatForm({ ...catForm, label: e.target.value })} placeholder="Ex : Cocktails & Vins" className="w-full px-3.5 py-2.5 rounded-xl border border-[#CFD2FB] text-sm outline-none focus:border-[#474AF0]" />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-[#231A14] mb-1">Station</label>
-                  <select value={catForm.ticketType} onChange={(e) => setCatForm({ ...catForm, ticketType: e.target.value as 'KOT' | 'BOT' })} className="w-full px-3 py-2.5 rounded-xl border border-[#F0D5BC] text-sm bg-white outline-none focus:border-[#CA6E20]">
+                  <label className="block text-xs font-bold text-[#14162B] mb-1">Station</label>
+                  <select value={catForm.ticketType} onChange={(e) => setCatForm({ ...catForm, ticketType: e.target.value as 'KOT' | 'BOT' })} className="w-full px-3 py-2.5 rounded-xl border border-[#CFD2FB] text-sm bg-white outline-none focus:border-[#474AF0]">
                     <option value="KOT">Cuisine (KOT)</option>
                     <option value="BOT">Bar (BOT)</option>
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-[#231A14] mb-1">Icône</label>
-                  <select value={catForm.icon} onChange={(e) => setCatForm({ ...catForm, icon: e.target.value })} className="w-full px-3 py-2.5 rounded-xl border border-[#F0D5BC] text-sm bg-white outline-none focus:border-[#CA6E20]">
+                  <label className="block text-xs font-bold text-[#14162B] mb-1">Icône</label>
+                  <select value={catForm.icon} onChange={(e) => setCatForm({ ...catForm, icon: e.target.value })} className="w-full px-3 py-2.5 rounded-xl border border-[#CFD2FB] text-sm bg-white outline-none focus:border-[#474AF0]">
                     {CATEGORY_ICON_CHOICES.map((ic) => (
                       <option key={ic.value} value={ic.value}>{ic.label}</option>
                     ))}
@@ -1230,8 +1230,8 @@ export default function Dashboard() {
                 </div>
               </div>
               <div className="flex gap-2.5 pt-2">
-                <button type="button" onClick={() => setCatModalOpen(false)} className="flex-1 py-2.5 rounded-xl border border-[#F0D5BC] text-sm font-bold cursor-pointer">Annuler</button>
-                <button type="submit" className="flex-1 py-2.5 rounded-xl bg-[#CA6E20] text-white text-sm font-bold cursor-pointer">Enregistrer</button>
+                <button type="button" onClick={() => setCatModalOpen(false)} className="flex-1 py-2.5 rounded-xl border border-[#CFD2FB] text-sm font-bold cursor-pointer">Annuler</button>
+                <button type="submit" className="flex-1 py-2.5 rounded-xl bg-[#474AF0] text-white text-sm font-bold cursor-pointer">Enregistrer</button>
               </div>
             </form>
           </div>
@@ -1242,42 +1242,42 @@ export default function Dashboard() {
       {tableModalOpen && (
         <div
           onClick={() => setTableModalOpen(false)}
-          className="fixed inset-0 z-50 bg-[#231A14]/50 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-[#14162B]/50 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
           role="dialog"
           aria-modal="true"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-white rounded-2xl w-full max-w-sm border border-[#F0D5BC] shadow-2xl overflow-hidden max-h-[88vh] flex flex-col my-auto"
+            className="bg-white rounded-2xl w-full max-w-sm border border-[#CFD2FB] shadow-2xl overflow-hidden max-h-[88vh] flex flex-col my-auto"
           >
-            <div className="px-5 py-4 border-b border-[#EDE6DE] flex items-center justify-between shrink-0">
-              <h4 className="font-black text-[#231A14]">{editingTable ? 'Modifier la table' : 'Nouvelle table'}</h4>
-              <button type="button" onClick={() => setTableModalOpen(false)} className="w-8 h-8 rounded-lg hover:bg-[#FBF1E8] flex items-center justify-center cursor-pointer">
+            <div className="px-5 py-4 border-b border-[#E2E5F0] flex items-center justify-between shrink-0">
+              <h4 className="font-black text-[#14162B]">{editingTable ? 'Modifier la table' : 'Nouvelle table'}</h4>
+              <button type="button" onClick={() => setTableModalOpen(false)} className="w-8 h-8 rounded-lg hover:bg-[#EEF0FF] flex items-center justify-center cursor-pointer">
                 <i className="fa-solid fa-xmark" aria-hidden="true" />
               </button>
             </div>
             <form onSubmit={handleSaveTable} className="p-5 space-y-3.5 overflow-y-auto flex-1 min-h-0">
               <div>
-                <label className="block text-xs font-bold text-[#231A14] mb-1">Code (ex : T13)</label>
-                <input type="text" required disabled={Boolean(editingTable)} value={tableForm.id} onChange={(e) => setTableForm({ ...tableForm, id: e.target.value })} className="w-full px-3.5 py-2.5 rounded-xl border border-[#F0D5BC] text-sm outline-none focus:border-[#CA6E20] disabled:bg-[#FBF3EC]" />
+                <label className="block text-xs font-bold text-[#14162B] mb-1">Code (ex : T13)</label>
+                <input type="text" required disabled={Boolean(editingTable)} value={tableForm.id} onChange={(e) => setTableForm({ ...tableForm, id: e.target.value })} className="w-full px-3.5 py-2.5 rounded-xl border border-[#CFD2FB] text-sm outline-none focus:border-[#474AF0] disabled:bg-[#F1F3FF]" />
               </div>
               <div>
-                <label className="block text-xs font-bold text-[#231A14] mb-1">Nom affiché</label>
-                <input type="text" required value={tableForm.label} onChange={(e) => setTableForm({ ...tableForm, label: e.target.value })} className="w-full px-3.5 py-2.5 rounded-xl border border-[#F0D5BC] text-sm outline-none focus:border-[#CA6E20]" />
+                <label className="block text-xs font-bold text-[#14162B] mb-1">Nom affiché</label>
+                <input type="text" required value={tableForm.label} onChange={(e) => setTableForm({ ...tableForm, label: e.target.value })} className="w-full px-3.5 py-2.5 rounded-xl border border-[#CFD2FB] text-sm outline-none focus:border-[#474AF0]" />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-[#231A14] mb-1">Zone</label>
-                  <input type="text" required value={tableForm.zone} onChange={(e) => setTableForm({ ...tableForm, zone: e.target.value })} className="w-full px-3 py-2.5 rounded-xl border border-[#F0D5BC] text-sm outline-none focus:border-[#CA6E20]" />
+                  <label className="block text-xs font-bold text-[#14162B] mb-1">Zone</label>
+                  <input type="text" required value={tableForm.zone} onChange={(e) => setTableForm({ ...tableForm, zone: e.target.value })} className="w-full px-3 py-2.5 rounded-xl border border-[#CFD2FB] text-sm outline-none focus:border-[#474AF0]" />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-[#231A14] mb-1">Places (1-8)</label>
-                  <input type="number" min={1} max={8} required value={tableForm.seats} onChange={(e) => setTableForm({ ...tableForm, seats: e.target.value })} className="w-full px-3 py-2.5 rounded-xl border border-[#F0D5BC] text-sm outline-none focus:border-[#CA6E20]" />
+                  <label className="block text-xs font-bold text-[#14162B] mb-1">Places (1-8)</label>
+                  <input type="number" min={1} max={8} required value={tableForm.seats} onChange={(e) => setTableForm({ ...tableForm, seats: e.target.value })} className="w-full px-3 py-2.5 rounded-xl border border-[#CFD2FB] text-sm outline-none focus:border-[#474AF0]" />
                 </div>
               </div>
               <div className="flex gap-2.5 pt-2">
-                <button type="button" onClick={() => setTableModalOpen(false)} className="flex-1 py-2.5 rounded-xl border border-[#F0D5BC] text-sm font-bold cursor-pointer">Annuler</button>
-                <button type="submit" className="flex-1 py-2.5 rounded-xl bg-[#CA6E20] text-white text-sm font-bold cursor-pointer">Enregistrer</button>
+                <button type="button" onClick={() => setTableModalOpen(false)} className="flex-1 py-2.5 rounded-xl border border-[#CFD2FB] text-sm font-bold cursor-pointer">Annuler</button>
+                <button type="submit" className="flex-1 py-2.5 rounded-xl bg-[#474AF0] text-white text-sm font-bold cursor-pointer">Enregistrer</button>
               </div>
             </form>
           </div>

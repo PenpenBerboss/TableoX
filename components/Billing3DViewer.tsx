@@ -20,9 +20,9 @@ interface Billing3DViewerProps {
 }
 
 const FINISH_PALETTES: Record<BillingFinish, { label: string; header: string; accent: string; base: string; swatch: string }> = {
-  purple: { label: 'Ambre', header: '#231A14', accent: '#CA6E20', base: '#EDE6DE', swatch: '#CA6E20' },
-  emerald: { label: 'Pétrole', header: '#102B35', accent: '#1E4E5F', base: '#E1EDF1', swatch: '#1E4E5F' },
-  obsidian: { label: 'Obsidienne', header: '#15151C', accent: '#E8B98E', base: '#302721', swatch: '#231A14' },
+  purple: { label: 'Ambre', header: '#14162B', accent: '#474AF0', base: '#E2E5F0', swatch: '#474AF0' },
+  emerald: { label: 'Pétrole', header: '#075750', accent: '#0F9B8E', base: '#DAF0ED', swatch: '#0F9B8E' },
+  obsidian: { label: 'Obsidienne', header: '#15151C', accent: '#B2B5F8', base: '#302721', swatch: '#14162B' },
 };
 
 function drawReceiptCanvas(
@@ -52,59 +52,59 @@ function drawReceiptCanvas(
   ctx.fillStyle = params.accent;
   ctx.fillRect(0, 0, 512, 14);
 
-  ctx.fillStyle = '#E8B98E';
-  ctx.font = 'bold 20px Inter, sans-serif';
+  ctx.fillStyle = '#B2B5F8';
+  ctx.font = 'bold 20px "Instrument Sans", sans-serif';
   ctx.textAlign = 'center';
   ctx.fillText('FACTURE NUMÉRIQUE', 256, 62);
 
   ctx.fillStyle = '#FFFFFF';
-  ctx.font = 'bold 34px Inter, sans-serif';
+  ctx.font = 'bold 34px "Instrument Sans", sans-serif';
   ctx.fillText((params.institutionName || 'TableoX').slice(0, 22), 256, 112);
 
-  ctx.fillStyle = '#F0D5BC';
+  ctx.fillStyle = '#CFD2FB';
   ctx.font = '600 22px monospace';
   ctx.fillText(`#${params.invoiceId}`, 256, 146);
 
   // Sample lines
   ctx.textAlign = 'left';
-  ctx.fillStyle = '#6B5B50';
-  ctx.font = '600 20px Inter, sans-serif';
+  ctx.fillStyle = '#5A607F';
+  ctx.font = '600 20px "Instrument Sans", sans-serif';
   const rows = [
     ['1x Formule Signature', formatMoney(Math.round(params.totalAmount * 0.65), params.currency)],
     ['2x Boisson Maison', formatMoney(Math.round(params.totalAmount * 0.35), params.currency)],
   ];
   rows.forEach(([label, price], idx) => {
     const y = 240 + idx * 54;
-    ctx.fillStyle = '#231A14';
+    ctx.fillStyle = '#14162B';
     ctx.fillText(label, 44, y);
     ctx.textAlign = 'right';
     ctx.fillText(price, 468, y);
     ctx.textAlign = 'left';
-    ctx.fillStyle = '#EDE6DE';
+    ctx.fillStyle = '#E2E5F0';
     ctx.fillRect(44, y + 18, 424, 2);
   });
 
   // VAT & Total
-  ctx.fillStyle = '#6B5B50';
-  ctx.font = '600 20px Inter, sans-serif';
+  ctx.fillStyle = '#5A607F';
+  ctx.font = '600 20px "Instrument Sans", sans-serif';
   ctx.fillText(params.vatLabel, 44, 386);
 
-  ctx.fillStyle = '#231A14';
-  ctx.font = 'bold 28px Inter, sans-serif';
+  ctx.fillStyle = '#14162B';
+  ctx.font = 'bold 28px "Instrument Sans", sans-serif';
   ctx.fillText('TOTAL NET', 44, 446);
   ctx.textAlign = 'right';
   ctx.fillStyle = params.accent;
-  ctx.font = 'bold 34px Inter, sans-serif';
+  ctx.font = 'bold 34px "Instrument Sans", sans-serif';
   ctx.fillText(formatMoney(params.totalAmount, params.currency), 468, 446);
 
   // Procedural stylized QR graphic
-  ctx.fillStyle = '#FBF9F6';
+  ctx.fillStyle = '#F6F7FC';
   ctx.fillRect(156, 490, 200, 200);
-  ctx.strokeStyle = '#F0D5BC';
+  ctx.strokeStyle = '#CFD2FB';
   ctx.lineWidth = 3;
   ctx.strokeRect(156, 490, 200, 200);
 
-  ctx.fillStyle = '#231A14';
+  ctx.fillStyle = '#14162B';
   const qrSeed = params.invoiceId.split('').reduce((s, ch) => s + ch.charCodeAt(0), 7);
   const cell = 14;
   for (let r = 0; r < 11; r++) {
@@ -119,8 +119,8 @@ function drawReceiptCanvas(
   }
 
   ctx.textAlign = 'center';
-  ctx.fillStyle = '#6B5B50';
-  ctx.font = '600 18px Inter, sans-serif';
+  ctx.fillStyle = '#5A607F';
+  ctx.font = '600 18px "Instrument Sans", sans-serif';
   ctx.fillText('Scannez pour régler ou archiver', 256, 728);
 
   const tex = new THREE.CanvasTexture(c);
@@ -155,8 +155,8 @@ export default function Billing3DViewer({
     const height = Math.max(container.clientHeight, 240);
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color('#FBF1E8');
-    scene.fog = new THREE.Fog('#FBF1E8', 8, 18);
+    scene.background = new THREE.Color('#EEF0FF');
+    scene.fog = new THREE.Fog('#EEF0FF', 8, 18);
 
     const camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 40);
     camera.position.set(2.4, 2.3, 5.2);
@@ -181,7 +181,7 @@ export default function Billing3DViewer({
       pmrem.dispose();
     }
 
-    const hemi = new THREE.HemisphereLight('#FFFFFF', '#DFB287', profile.enableEnvMap ? 1.0 : 1.28);
+    const hemi = new THREE.HemisphereLight('#FFFFFF', '#AAB0FA', profile.enableEnvMap ? 1.0 : 1.28);
     scene.add(hemi);
     const key = new THREE.DirectionalLight('#FFF6E5', profile.enableEnvMap ? 2.0 : 2.15);
     key.position.set(4, 7, 5);
@@ -223,13 +223,13 @@ export default function Billing3DViewer({
 
     const baseStand = new THREE.Mesh(
       new THREE.BoxGeometry(1.1, 0.12, 0.72),
-      new THREE.MeshStandardMaterial({ color: '#231A14', roughness: 0.4, metalness: 0.35 })
+      new THREE.MeshStandardMaterial({ color: '#14162B', roughness: 0.4, metalness: 0.35 })
     );
     baseStand.position.y = 0.06;
     baseStand.castShadow = true;
     standGroup.add(baseStand);
 
-    const standAccentMat = new THREE.MeshStandardMaterial({ color: '#CA6E20', roughness: 0.3, metalness: 0.25 });
+    const standAccentMat = new THREE.MeshStandardMaterial({ color: '#474AF0', roughness: 0.3, metalness: 0.25 });
     standAccentRef.current = standAccentMat;
     const standPanel = new THREE.Mesh(new THREE.BoxGeometry(0.95, 1.25, 0.08), standAccentMat);
     standPanel.position.set(0, 0.68, -0.05);
@@ -399,29 +399,29 @@ export default function Billing3DViewer({
   }, [institutionName, invoiceId, totalAmount, currency, vatLabel, finish]);
 
   return (
-    <div className={`relative w-full ${heightClass} rounded-2xl overflow-hidden border border-[#F0D5BC] bg-[#FBF1E8]`}>
+    <div className={`relative w-full ${heightClass} rounded-2xl overflow-hidden border border-[#CFD2FB] bg-[#EEF0FF]`}>
       <div ref={mountRef} className="w-full h-full" />
       {contextLost && (
-        <div className="absolute inset-0 bg-[#FBF1E8]/95 flex flex-col items-center justify-center gap-2 text-center p-6 z-30">
-          <i className="fa-solid fa-receipt text-2xl text-[#CA6E20]" aria-hidden="true" />
-          <p className="text-sm font-black text-[#231A14]">Facture 3D temporairement en pause</p>
-          <p className="text-xs text-[#6B5B50]">Les ressources graphiques vont redémarrer automatiquement.</p>
+        <div className="absolute inset-0 bg-[#EEF0FF]/95 flex flex-col items-center justify-center gap-2 text-center p-6 z-30">
+          <i className="fa-solid fa-receipt text-2xl text-[#474AF0]" aria-hidden="true" />
+          <p className="text-sm font-black text-[#14162B]">Facture 3D temporairement en pause</p>
+          <p className="text-xs text-[#5A607F]">Les ressources graphiques vont redémarrer automatiquement.</p>
         </div>
       )}
 
-      <div className="absolute top-3 left-3 bg-white/95 border border-[#F0D5BC] rounded-xl px-3 py-1.5 text-[11px] font-bold text-[#231A14] pointer-events-none">
-        <i className="fa-solid fa-cube text-[#CA6E20] mr-1.5" aria-hidden="true" />
+      <div className="absolute top-3 left-3 bg-white/95 border border-[#CFD2FB] rounded-xl px-3 py-1.5 text-[11px] font-bold text-[#14162B] pointer-events-none">
+        <i className="fa-solid fa-cube text-[#474AF0] mr-1.5" aria-hidden="true" />
         Facture & terminal QR 3D
       </div>
 
-      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 bg-white/95 border border-[#F0D5BC] rounded-xl px-3 py-1.5 flex items-center gap-2 shadow-md">
+      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 bg-white/95 border border-[#CFD2FB] rounded-xl px-3 py-1.5 flex items-center gap-2 shadow-md">
         {(Object.keys(FINISH_PALETTES) as BillingFinish[]).map((k) => (
           <button
             key={k}
             type="button"
             onClick={() => setFinish(k)}
             className={`px-2.5 py-1 rounded-lg text-[11px] font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
-              finish === k ? 'bg-[#231A14] text-white' : 'text-[#6B5B50] hover:bg-[#FBF1E8]'
+              finish === k ? 'bg-[#14162B] text-white' : 'text-[#5A607F] hover:bg-[#EEF0FF]'
             }`}
           >
             <span

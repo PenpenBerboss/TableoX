@@ -35,10 +35,10 @@ function createProceduralSurfaceTexture(finish: TableFinish, maxAnisotropy: numb
   }
 
   if (finish === 'marble') {
-    ctx.fillStyle = '#F8F4F0';
+    ctx.fillStyle = '#F2F4FA';
     ctx.fillRect(0, 0, 256, 256);
     for (let i = 0; i < 16; i++) {
-      ctx.strokeStyle = i % 3 === 0 ? 'rgba(202, 110, 32, 0.14)' : 'rgba(130, 114, 100, 0.11)';
+      ctx.strokeStyle = i % 3 === 0 ? 'rgba(71, 74, 240, 0.14)' : 'rgba(130, 114, 100, 0.11)';
       ctx.lineWidth = 1 + (i % 2);
       ctx.beginPath();
       const startY = ((i * 53) % 240) + 8;
@@ -98,7 +98,7 @@ function createContactShadowTexture(): THREE.CanvasTexture {
   const ctx = canvas.getContext('2d');
   if (ctx) {
     const grad = ctx.createRadialGradient(128, 128, 14, 128, 128, 124);
-    grad.addColorStop(0, 'rgba(35, 26, 20, 0.28)');
+    grad.addColorStop(0, 'rgba(20, 22, 43, 0.28)');
     grad.addColorStop(0.55, 'rgba(130, 72, 24, 0.1)');
     grad.addColorStop(1, 'rgba(247, 242, 236, 0)');
     ctx.fillStyle = grad;
@@ -318,43 +318,43 @@ function makeTabletScreenTexture(seatCount: number): THREE.CanvasTexture {
   ctx.scale(0.5, 0.5);
 
   // Crisp high-contrast warm alabaster UI background (coordinates scaled for 1024x712 virtual viewport)
-  ctx.fillStyle = '#F7F1EA';
+  ctx.fillStyle = '#EFF1F9';
   ctx.fillRect(0, 0, 1024, 712);
 
-  ctx.fillStyle = '#1E150F';
+  ctx.fillStyle = '#121428';
   ctx.fillRect(0, 0, 1024, 108);
-  ctx.fillStyle = '#E56B14';
+  ctx.fillStyle = '#474AF0';
   ctx.fillRect(0, 102, 1024, 6);
 
   // Brand logo wordmark
   ctx.fillStyle = '#FFFFFF';
-  ctx.font = '800 50px Inter, Arial, sans-serif';
+  ctx.font = '800 50px "Instrument Sans", sans-serif';
   ctx.textAlign = 'left';
   ctx.fillText('Tableo', 36, 70);
-  ctx.fillStyle = '#F58A34';
+  ctx.fillStyle = '#7578F7';
   ctx.fillText('X', 214, 70);
 
   // Table badge
-  ctx.fillStyle = '#E56B14';
+  ctx.fillStyle = '#474AF0';
   ctx.fillRect(284, 28, 250, 52);
   ctx.fillStyle = '#FFFFFF';
-  ctx.font = '700 28px Inter, Arial, sans-serif';
+  ctx.font = '700 28px "Instrument Sans", sans-serif';
   ctx.textAlign = 'center';
   ctx.fillText(`Table · ${seatCount} places`, 409, 64);
 
   // Carte 3D active chip
-  ctx.fillStyle = '#0E6E8A';
+  ctx.fillStyle = '#0F9B8E';
   ctx.fillRect(790, 28, 198, 52);
   ctx.fillStyle = '#FFFFFF';
-  ctx.font = '700 26px Inter, Arial, sans-serif';
+  ctx.font = '700 26px "Instrument Sans", sans-serif';
   ctx.fillText('CARTE 3D', 889, 63);
 
   // Category strip
   ctx.textAlign = 'left';
-  ctx.fillStyle = '#E56B14';
+  ctx.fillStyle = '#474AF0';
   ctx.fillRect(34, 134, 126, 46);
   ctx.fillStyle = '#FFFFFF';
-  ctx.font = '700 24px Inter, Arial, sans-serif';
+  ctx.font = '700 24px "Instrument Sans", sans-serif';
   ctx.fillText('Tous', 68, 166);
 
   ctx.fillStyle = '#FFFFFF';
@@ -362,7 +362,7 @@ function makeTabletScreenTexture(seatCount: number): THREE.CanvasTexture {
   ctx.lineWidth = 3;
   ctx.fillRect(176, 134, 164, 46);
   ctx.strokeRect(176, 134, 164, 46);
-  ctx.fillStyle = '#231A14';
+  ctx.fillStyle = '#14162B';
   ctx.fillText('Grillades', 202, 166);
 
   ctx.fillStyle = '#FFFFFF';
@@ -372,10 +372,10 @@ function makeTabletScreenTexture(seatCount: number): THREE.CanvasTexture {
 
   // Left side: 4 crisp high-contrast ordering cards
   const dishes = [
-    { x: 34, y: 204, title: 'Poulet Braisé', price: '4 500 FCFA', ring: '#E56B14', core: '#B6490B' },
+    { x: 34, y: 204, title: 'Poulet Braisé', price: '4 500 FCFA', ring: '#474AF0', core: '#2A2DB8' },
     { x: 356, y: 204, title: 'Risotto Gambas', price: '6 500 FCFA', ring: '#D98A00', core: '#9F6100' },
-    { x: 34, y: 448, title: 'Côtes Agneau', price: '5 500 FCFA', ring: '#0E6E8A', core: '#08485B' },
-    { x: 356, y: 448, title: 'Cocktail Ambré', price: '2 200 FCFA', ring: '#C94F1C', core: '#8D330C' },
+    { x: 34, y: 448, title: 'Côtes Agneau', price: '5 500 FCFA', ring: '#0F9B8E', core: '#0A6A61' },
+    { x: 356, y: 448, title: 'Cocktail Ambré', price: '2 200 FCFA', ring: '#3437D6', core: '#8D330C' },
   ];
 
   dishes.forEach((d) => {
@@ -388,7 +388,7 @@ function makeTabletScreenTexture(seatCount: number): THREE.CanvasTexture {
     // Vivid porcelain plate graphic
     ctx.beginPath();
     ctx.arc(d.x + 150, d.y + 78, 54, 0, Math.PI * 2);
-    ctx.fillStyle = '#F7EFE6';
+    ctx.fillStyle = '#ECEEFF';
     ctx.fill();
     ctx.lineWidth = 4;
     ctx.strokeStyle = '#E5D3C2';
@@ -404,19 +404,19 @@ function makeTabletScreenTexture(seatCount: number): THREE.CanvasTexture {
     ctx.fillStyle = d.core;
     ctx.fill();
 
-    ctx.fillStyle = '#1E150F';
-    ctx.font = '800 25px Inter, Arial, sans-serif';
+    ctx.fillStyle = '#121428';
+    ctx.font = '800 25px "Instrument Sans", sans-serif';
     ctx.textAlign = 'left';
     ctx.fillText(d.title, d.x + 20, d.y + 168);
 
-    ctx.fillStyle = '#CA5A0B';
-    ctx.font = '800 22px Inter, Arial, sans-serif';
+    ctx.fillStyle = '#3A3DE0';
+    ctx.font = '800 22px "Instrument Sans", sans-serif';
     ctx.fillText(d.price, d.x + 20, d.y + 202);
 
-    ctx.fillStyle = '#0E6E8A';
+    ctx.fillStyle = '#0F9B8E';
     ctx.fillRect(d.x + 230, d.y + 160, 52, 48);
     ctx.fillStyle = '#FFFFFF';
-    ctx.font = '800 34px Inter, Arial, sans-serif';
+    ctx.font = '800 34px "Instrument Sans", sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText('+', d.x + 256, d.y + 196);
   });
@@ -428,37 +428,37 @@ function makeTabletScreenTexture(seatCount: number): THREE.CanvasTexture {
   ctx.fillRect(684, 108, 5, 604);
 
   ctx.textAlign = 'left';
-  ctx.fillStyle = '#1E150F';
-  ctx.font = '800 32px Inter, Arial, sans-serif';
+  ctx.fillStyle = '#121428';
+  ctx.font = '800 32px "Instrument Sans", sans-serif';
   ctx.fillText('Ma commande', 714, 166);
 
   ctx.fillStyle = '#5D4C40';
-  ctx.font = '700 22px Inter, Arial, sans-serif';
+  ctx.font = '700 22px "Instrument Sans", sans-serif';
   ctx.fillText('2 articles · TTC', 714, 204);
 
   // Cart item 1
-  ctx.fillStyle = '#FBF2E9';
+  ctx.fillStyle = '#EFF1FF';
   ctx.fillRect(712, 230, 286, 98);
-  ctx.strokeStyle = '#E8C5A5';
+  ctx.strokeStyle = '#C2C5FB';
   ctx.lineWidth = 3;
   ctx.strokeRect(712, 230, 286, 98);
-  ctx.fillStyle = '#1E150F';
-  ctx.font = '800 24px Inter, Arial, sans-serif';
+  ctx.fillStyle = '#121428';
+  ctx.font = '800 24px "Instrument Sans", sans-serif';
   ctx.fillText('1× Poulet Braisé', 730, 272);
-  ctx.fillStyle = '#CA5A0B';
-  ctx.font = '800 23px Inter, Arial, sans-serif';
+  ctx.fillStyle = '#3A3DE0';
+  ctx.font = '800 23px "Instrument Sans", sans-serif';
   ctx.fillText('4 500 FCFA', 730, 308);
 
   // Cart item 2
-  ctx.fillStyle = '#EBF3F6';
+  ctx.fillStyle = '#E7F6F4';
   ctx.fillRect(712, 348, 286, 98);
-  ctx.strokeStyle = '#BDD7E0';
+  ctx.strokeStyle = '#A8DBD4';
   ctx.strokeRect(712, 348, 286, 98);
-  ctx.fillStyle = '#1E150F';
-  ctx.font = '800 24px Inter, Arial, sans-serif';
+  ctx.fillStyle = '#121428';
+  ctx.font = '800 24px "Instrument Sans", sans-serif';
   ctx.fillText('1× Cocktail Ambré', 730, 390);
-  ctx.fillStyle = '#0E6E8A';
-  ctx.font = '800 23px Inter, Arial, sans-serif';
+  ctx.fillStyle = '#0F9B8E';
+  ctx.font = '800 23px "Instrument Sans", sans-serif';
   ctx.fillText('2 200 FCFA', 730, 426);
 
   // Total divider
@@ -466,17 +466,17 @@ function makeTabletScreenTexture(seatCount: number): THREE.CanvasTexture {
   ctx.fillRect(712, 488, 286, 3);
 
   ctx.fillStyle = '#5D4C40';
-  ctx.font = '700 22px Inter, Arial, sans-serif';
+  ctx.font = '700 22px "Instrument Sans", sans-serif';
   ctx.fillText('TOTAL TTC', 714, 534);
-  ctx.fillStyle = '#1E150F';
-  ctx.font = '900 38px Inter, Arial, sans-serif';
+  ctx.fillStyle = '#121428';
+  ctx.font = '900 38px "Instrument Sans", sans-serif';
   ctx.fillText('6 700 FCFA', 714, 578);
 
   // Bold vivid CTA button
-  ctx.fillStyle = '#E56B14';
+  ctx.fillStyle = '#474AF0';
   ctx.fillRect(712, 608, 286, 78);
   ctx.fillStyle = '#FFFFFF';
-  ctx.font = '800 30px Inter, Arial, sans-serif';
+  ctx.font = '800 30px "Instrument Sans", sans-serif';
   ctx.textAlign = 'center';
   ctx.fillText('Commander', 855, 658);
 
@@ -565,8 +565,8 @@ export default function Table3DViewer({
     const height = container.clientHeight || 340;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color('#F7F2EC');
-    scene.fog = new THREE.Fog('#F7F2EC', 9, 20);
+    scene.background = new THREE.Color('#F0F2F9');
+    scene.fog = new THREE.Fog('#F0F2F9', 9, 20);
 
     const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 60);
     camera.position.set(...CAMERA_PRESETS.perspective.pos);
@@ -1106,22 +1106,22 @@ export default function Table3DViewer({
   };
 
   return (
-    <div className={`relative w-full ${heightClass} rounded-2xl overflow-hidden border border-[#F0D5BC] bg-[#F7F2EC]`}>
+    <div className={`relative w-full ${heightClass} rounded-2xl overflow-hidden border border-[#CFD2FB] bg-[#F0F2F9]`}>
       {/* Dedicated WebGL Mount Container */}
       <div ref={mountRef} className="w-full h-full cursor-grab active:cursor-grabbing" />
       {contextLost && (
-        <div className="absolute inset-0 bg-[#F7F2EC]/95 flex flex-col items-center justify-center gap-2 text-center p-6 z-30">
-          <i className="fa-solid fa-cube text-2xl text-[#CA6E20]" aria-hidden="true" />
-          <p className="text-sm font-black text-[#231A14]">Aperçu 3D temporairement en pause</p>
-          <p className="text-xs text-[#6B5B50]">Les ressources graphiques seront restaurées automatiquement.</p>
+        <div className="absolute inset-0 bg-[#F0F2F9]/95 flex flex-col items-center justify-center gap-2 text-center p-6 z-30">
+          <i className="fa-solid fa-cube text-2xl text-[#474AF0]" aria-hidden="true" />
+          <p className="text-sm font-black text-[#14162B]">Aperçu 3D temporairement en pause</p>
+          <p className="text-xs text-[#5A607F]">Les ressources graphiques seront restaurées automatiquement.</p>
         </div>
       )}
 
       {/* Minimal Top-Left Info Label */}
-      <div className="absolute top-3.5 left-3.5 pointer-events-none select-none flex items-center gap-2 bg-white/95 border border-[#F0D5BC] rounded-xl px-3 py-1.5 text-xs">
-        <span className="font-black text-[#231A14]">{tableLabel}</span>
-        <span className="text-[#938275]">·</span>
-        <span className="font-bold text-[#CA6E20] tabular-nums">
+      <div className="absolute top-3.5 left-3.5 pointer-events-none select-none flex items-center gap-2 bg-white/95 border border-[#CFD2FB] rounded-xl px-3 py-1.5 text-xs">
+        <span className="font-black text-[#14162B]">{tableLabel}</span>
+        <span className="text-[#7F85A3]">·</span>
+        <span className="font-bold text-[#474AF0] tabular-nums">
           {seats} {seats > 1 ? 'places' : 'place'}
         </span>
       </div>
@@ -1132,13 +1132,13 @@ export default function Table3DViewer({
           <button
             type="button"
             onClick={() => setDockOpen((v) => !v)}
-            className="mb-1 px-2.5 py-0.5 rounded-t-lg bg-white/95 border border-[#F0D5BC] border-b-0 text-[10px] font-bold text-[#6B5B50] hover:text-[#CA6E20] cursor-pointer flex items-center gap-1"
+            className="mb-1 px-2.5 py-0.5 rounded-t-lg bg-white/95 border border-[#CFD2FB] border-b-0 text-[10px] font-bold text-[#5A607F] hover:text-[#474AF0] cursor-pointer flex items-center gap-1"
           >
             <i className={`fa-solid ${dockOpen ? 'fa-chevron-down' : 'fa-chevron-up'} text-[9px]`} aria-hidden="true" />
             {dockOpen ? 'Masquer' : 'Options 3D'}
           </button>
           {dockOpen && (
-            <div className="bg-white/95 border border-[#F0D5BC] rounded-xl px-2.5 py-1.5 shadow-sm flex flex-wrap items-center justify-center gap-2">
+            <div className="bg-white/95 border border-[#CFD2FB] rounded-xl px-2.5 py-1.5 shadow-sm flex flex-wrap items-center justify-center gap-2">
               <div className="flex items-center gap-1">
                 {(
                   [
@@ -1153,8 +1153,8 @@ export default function Table3DViewer({
                     onClick={() => setFinish(f.id)}
                     className={`px-2 py-1 rounded-lg text-[11px] font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
                       finish === f.id
-                        ? 'bg-[#FBF1E8] text-[#A85816]'
-                        : 'text-[#6B5B50] hover:bg-[#FBF9F6]'
+                        ? 'bg-[#EEF0FF] text-[#3437D6]'
+                        : 'text-[#5A607F] hover:bg-[#F6F7FC]'
                     }`}
                     title={f.label}
                   >
@@ -1167,7 +1167,7 @@ export default function Table3DViewer({
                 ))}
               </div>
 
-              <span className="h-4 w-px bg-[#F0D5BC] hidden sm:block" />
+              <span className="h-4 w-px bg-[#CFD2FB] hidden sm:block" />
 
               <div className="flex items-center gap-1">
                 {(
@@ -1183,8 +1183,8 @@ export default function Table3DViewer({
                     onClick={() => handlePreset(c.id)}
                     className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors cursor-pointer ${
                       preset === c.id
-                        ? 'bg-[#CA6E20] text-white'
-                        : 'text-[#6B5B50] hover:bg-[#FBF1E8]'
+                        ? 'bg-[#474AF0] text-white'
+                        : 'text-[#5A607F] hover:bg-[#EEF0FF]'
                     }`}
                   >
                     {c.label}

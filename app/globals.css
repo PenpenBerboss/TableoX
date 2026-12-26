@@ -1,23 +1,23 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-instrument-sans), "Instrument Sans", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Palette TableoX : Ambre Cuivré (#CA6E20) · Blanc · Pétrole Ardoise (#1E4E5F) */
-  --color-brand: #CA6E20;
-  --color-brand-dark: #A85816;
-  --color-brand-soft: #FBF1E8;
-  --color-brand-border: #F0D5BC;
+  /* Palette TableoX : Indigo Électrique (#474AF0) · Blanc · Sarcelle Moderne (#0F9B8E) */
+  --color-brand: #474AF0;
+  --color-brand-dark: #3437D6;
+  --color-brand-soft: #EEF0FF;
+  --color-brand-border: #CFD2FB;
 
-  --color-mint: #1E4E5F;
-  --color-mint-dark: #153A47;
-  --color-mint-soft: #E8F1F4;
+  --color-mint: #0F9B8E;
+  --color-mint-dark: #0A7A70;
+  --color-mint-soft: #E6F6F4;
 
-  --color-ink: #231A14;
-  --color-muted: #6B5B50;
+  --color-ink: #14162B;
+  --color-muted: #5A607F;
   --color-canvas: #FFFFFF;
-  --color-line: #ECE8E3;
+  --color-line: #E4E7F2;
 
   --color-rose-alert: #D1435B;
   --color-rose-soft: #FCEEF1;
@@ -27,14 +27,14 @@
 
 @layer base {
   html {
-    font-family: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--font-instrument-sans), "Instrument Sans", sans-serif;
     scroll-behavior: smooth;
   }
 
   body {
-    font-family: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--font-instrument-sans), "Instrument Sans", sans-serif;
     background-color: #FFFFFF;
-    color: #231A14;
+    color: #14162B;
     overflow-x: hidden;
   }
 }
@@ -53,12 +53,12 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #E3BA93;
+  background: #A8ACFA;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #DCA87B;
+  background: #8D91F6;
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -78,7 +78,7 @@
 }
 
 .brand-accent-bar {
-  background: linear-gradient(90deg, #DF8B42 0%, #CA6E20 55%, #1E4E5F 100%);
+  background: linear-gradient(90deg, #6B6EF5 0%, #474AF0 55%, #0F9B8E 100%);
 }
 
 /* Uniform split-curtain hover interaction across landing buttons */
@@ -132,17 +132,17 @@
 
 .btn-split::before,
 .btn-split::after {
-  background-color: #231A14;
+  background-color: #14162B;
 }
 
 .btn-split-outline::before,
 .btn-split-outline::after {
-  background-color: #1E4E5F;
+  background-color: #0F9B8E;
 }
 
 .btn-split-petrol::before,
 .btn-split-petrol::after {
-  background-color: #CA6E20;
+  background-color: #474AF0;
 }
 
 .btn-split:hover::before,
@@ -163,7 +163,7 @@
 .btn-split-outline:hover,
 .btn-split-outline:focus-visible {
   color: #FFFFFF;
-  border-color: #1E4E5F;
+  border-color: #0F9B8E;
 }
 
 .btn-split-outline:hover i,

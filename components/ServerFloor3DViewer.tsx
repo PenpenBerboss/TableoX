@@ -15,11 +15,11 @@ interface ServerFloor3DViewerProps {
 }
 
 const TABLE_STATUS_COLORS: Record<RestaurantTable['status'], string> = {
-  vacant: '#1E4E5F',
-  occupied: '#CA6E20',
-  billing: '#FF6A00',
+  vacant: '#0F9B8E',
+  occupied: '#474AF0',
+  billing: '#474AF0',
   reserved: '#D99B00',
-  merged: '#6B5B50',
+  merged: '#5A607F',
 };
 
 function makeBadgeSprite(text: string, bg: string): THREE.Sprite {
@@ -32,7 +32,7 @@ function makeBadgeSprite(text: string, bg: string): THREE.Sprite {
   ctx.roundRect(8, 8, 240, 64, 18);
   ctx.fill();
   ctx.fillStyle = '#FFFFFF';
-  ctx.font = 'bold 34px Inter, sans-serif';
+  ctx.font = 'bold 34px "Instrument Sans", sans-serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText(text, 128, 42);
@@ -47,10 +47,10 @@ function makeBadgeSprite(text: string, bg: string): THREE.Sprite {
 
 function buildFloorTable(table: RestaurantTable): THREE.Group {
   const group = new THREE.Group();
-  const color = TABLE_STATUS_COLORS[table.status] || '#CA6E20';
+  const color = TABLE_STATUS_COLORS[table.status] || '#474AF0';
 
   const topMat = new THREE.MeshStandardMaterial({ color, roughness: 0.38, metalness: 0.14 });
-  const legMat = new THREE.MeshStandardMaterial({ color: '#2B2018', roughness: 0.52, metalness: 0.4 });
+  const legMat = new THREE.MeshStandardMaterial({ color: '#1E213B', roughness: 0.52, metalness: 0.4 });
   const chairMat = new THREE.MeshStandardMaterial({ color: '#FFFFFF', roughness: 0.65, metalness: 0.05 });
 
   const width = table.seats >= 6 ? 1.55 : table.seats <= 2 ? 0.9 : 1.2;
@@ -93,7 +93,7 @@ function buildFloorTable(table: RestaurantTable): THREE.Group {
 
 function buildServerAvatar(server: ServerStaff, carryingCount: number): THREE.Group {
   const group = new THREE.Group();
-  const bodyColor = server.available ? '#1E4E5F' : '#CA6E20';
+  const bodyColor = server.available ? '#0F9B8E' : '#474AF0';
 
   const torso = new THREE.Mesh(
     new THREE.CylinderGeometry(0.2, 0.28, 0.85, 14),
@@ -105,14 +105,14 @@ function buildServerAvatar(server: ServerStaff, carryingCount: number): THREE.Gr
 
   const apron = new THREE.Mesh(
     new THREE.BoxGeometry(0.36, 0.42, 0.18),
-    new THREE.MeshStandardMaterial({ color: '#231A14', roughness: 0.7 })
+    new THREE.MeshStandardMaterial({ color: '#14162B', roughness: 0.7 })
   );
   apron.position.set(0, 0.55, 0.14);
   group.add(apron);
 
   const head = new THREE.Mesh(
     new THREE.SphereGeometry(0.2, 16, 14),
-    new THREE.MeshStandardMaterial({ color: '#E8C3A4', roughness: 0.65 })
+    new THREE.MeshStandardMaterial({ color: '#C0C3FB', roughness: 0.65 })
   );
   head.position.y = 1.46;
   head.castShadow = true;
@@ -128,13 +128,13 @@ function buildServerAvatar(server: ServerStaff, carryingCount: number): THREE.Gr
 
     const cloche = new THREE.Mesh(
       new THREE.SphereGeometry(0.16, 14, 10, 0, Math.PI * 2, 0, Math.PI / 2),
-      new THREE.MeshStandardMaterial({ color: '#FF6A00', roughness: 0.3, metalness: 0.3 })
+      new THREE.MeshStandardMaterial({ color: '#474AF0', roughness: 0.3, metalness: 0.3 })
     );
     cloche.position.set(0.36, 1.14, 0.18);
     group.add(cloche);
   }
 
-  const badge = makeBadgeSprite(server.avatarInitials, server.available ? '#153A47' : '#964D12');
+  const badge = makeBadgeSprite(server.avatarInitials, server.available ? '#0A7A70' : '#2B2EC0');
   badge.position.set(0, 2.02, 0);
   badge.scale.set(0.95, 0.3, 1);
   group.add(badge);
@@ -182,8 +182,8 @@ export default function ServerFloor3DViewer({
     const height = Math.max(container.clientHeight, 260);
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color('#FBF1E8');
-    scene.fog = new THREE.Fog('#FBF1E8', 18, 36);
+    scene.background = new THREE.Color('#EEF0FF');
+    scene.fog = new THREE.Fog('#EEF0FF', 18, 36);
 
     const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 80);
     camera.position.set(0, 8.8, 12.2);
@@ -206,7 +206,7 @@ export default function ServerFloor3DViewer({
       pmrem.dispose();
     }
 
-    const hemi = new THREE.HemisphereLight('#FFFFFF', '#E3BA93', profile.enableEnvMap ? 1.1 : 1.35);
+    const hemi = new THREE.HemisphereLight('#FFFFFF', '#A8ACFA', profile.enableEnvMap ? 1.1 : 1.35);
     scene.add(hemi);
     const key = new THREE.DirectionalLight('#FFF7E8', profile.enableEnvMap ? 1.85 : 2.0);
     key.position.set(8, 14, 9);
@@ -229,7 +229,7 @@ export default function ServerFloor3DViewer({
     floor.receiveShadow = profile.enableShadows;
     scene.add(floor);
 
-    const grid = new THREE.GridHelper(16, 16, '#ECCFB2', '#F4E5D6');
+    const grid = new THREE.GridHelper(16, 16, '#C6C9FC', '#DEE0FD');
     grid.position.y = 0.01;
     scene.add(grid);
 
@@ -405,26 +405,26 @@ export default function ServerFloor3DViewer({
   };
 
   return (
-    <div className={`relative w-full ${heightClass} rounded-2xl overflow-hidden border border-[#F0D5BC] bg-[#FBF1E8]`}>
+    <div className={`relative w-full ${heightClass} rounded-2xl overflow-hidden border border-[#CFD2FB] bg-[#EEF0FF]`}>
       <div ref={mountRef} className="w-full h-full" />
       {contextLost && (
-        <div className="absolute inset-0 bg-[#FBF1E8]/95 flex flex-col items-center justify-center gap-2 text-center p-6 z-30">
-          <i className="fa-solid fa-cube text-2xl text-[#CA6E20]" aria-hidden="true" />
-          <p className="text-sm font-black text-[#231A14]">Plan 3D temporairement en pause</p>
-          <p className="text-xs text-[#6B5B50]">Les ressources graphiques vont se restaurer automatiquement.</p>
+        <div className="absolute inset-0 bg-[#EEF0FF]/95 flex flex-col items-center justify-center gap-2 text-center p-6 z-30">
+          <i className="fa-solid fa-cube text-2xl text-[#474AF0]" aria-hidden="true" />
+          <p className="text-sm font-black text-[#14162B]">Plan 3D temporairement en pause</p>
+          <p className="text-xs text-[#5A607F]">Les ressources graphiques vont se restaurer automatiquement.</p>
         </div>
       )}
 
       {/* Static status legend */}
-      <div className="absolute top-3 left-3 bg-white/95 border border-[#F0D5BC] rounded-xl px-3.5 py-2 text-[11px] font-bold text-[#231A14] flex flex-wrap items-center gap-3 pointer-events-none">
+      <div className="absolute top-3 left-3 bg-white/95 border border-[#CFD2FB] rounded-xl px-3.5 py-2 text-[11px] font-bold text-[#14162B] flex flex-wrap items-center gap-3 pointer-events-none">
         <span className="inline-flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-full bg-[#1E4E5F]" /> Libre
+          <span className="w-2.5 h-2.5 rounded-full bg-[#0F9B8E]" /> Libre
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-full bg-[#CA6E20]" /> Occupée
+          <span className="w-2.5 h-2.5 rounded-full bg-[#474AF0]" /> Occupée
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-full bg-[#FF6A00]" /> À encaisser
+          <span className="w-2.5 h-2.5 rounded-full bg-[#474AF0]" /> À encaisser
         </span>
         <span className="inline-flex items-center gap-1.5">
           <span className="w-2.5 h-2.5 rounded-full bg-[#D99B00]" /> Réservée
@@ -435,18 +435,18 @@ export default function ServerFloor3DViewer({
         <button
           type="button"
           onClick={() => setDockOpen((v) => !v)}
-          className="px-3 py-1 rounded-t-lg bg-white/95 border border-b-0 border-[#F0D5BC] text-[10px] font-bold text-[#6B5B50] hover:text-[#231A14] cursor-pointer"
+          className="px-3 py-1 rounded-t-lg bg-white/95 border border-b-0 border-[#CFD2FB] text-[10px] font-bold text-[#5A607F] hover:text-[#14162B] cursor-pointer"
         >
           <i className={`fa-solid ${dockOpen ? 'fa-chevron-down' : 'fa-chevron-up'} mr-1`} aria-hidden="true" />
           {dockOpen ? 'Masquer' : 'Contrôles'}
         </button>
         {dockOpen && (
-          <div className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/95 border border-[#F0D5BC] shadow-md">
+          <div className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/95 border border-[#CFD2FB] shadow-md">
             <button
               type="button"
               onClick={() => switchView('iso')}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer inline-flex items-center gap-1.5 ${
-                viewMode === 'iso' ? 'bg-[#CA6E20] text-white' : 'text-[#6B5B50] hover:bg-[#FBF1E8]'
+                viewMode === 'iso' ? 'bg-[#474AF0] text-white' : 'text-[#5A607F] hover:bg-[#EEF0FF]'
               }`}
             >
               <i className="fa-solid fa-cube" aria-hidden="true" />
@@ -456,7 +456,7 @@ export default function ServerFloor3DViewer({
               type="button"
               onClick={() => switchView('top')}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer inline-flex items-center gap-1.5 ${
-                viewMode === 'top' ? 'bg-[#CA6E20] text-white' : 'text-[#6B5B50] hover:bg-[#FBF1E8]'
+                viewMode === 'top' ? 'bg-[#474AF0] text-white' : 'text-[#5A607F] hover:bg-[#EEF0FF]'
               }`}
             >
               <i className="fa-solid fa-map" aria-hidden="true" />

@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
     <linearGradient id="tbx-icon-bg" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#DC8235" />
-      <stop offset="55%" stop-color="#CA6E20" />
-      <stop offset="100%" stop-color="#1E4E5F" />
+      <stop offset="0%" stop-color="#6164F3" />
+      <stop offset="55%" stop-color="#474AF0" />
+      <stop offset="100%" stop-color="#0F9B8E" />
     </linearGradient>
   </defs>
   <rect x="2" y="2" width="60" height="60" rx="18" fill="url(#tbx-icon-bg)" />
   <path d="M22 20C27.2 15.6 36.8 15.6 42 20" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-opacity="0.92" />
   <path d="M18 37.5C18 29.8 24.2 23.8 32 23.8C39.8 23.8 46 29.8 46 37.5H18Z" fill="#FFFFFF" fill-opacity="0.96" />
-  <circle cx="32" cy="21" r="2.4" fill="#E8F1F4" />
+  <circle cx="32" cy="21" r="2.4" fill="#E6F6F4" />
   <rect x="14" y="40.5" width="36" height="4" rx="2" fill="#FFFFFF" />
-  <path d="M26.5 44.5L24.5 51M37.5 44.5L39.5 51" stroke="#DCEBF0" stroke-width="2.8" stroke-linecap="round" />
+  <path d="M26.5 44.5L24.5 51M37.5 44.5L39.5 51" stroke="#D0ECE9" stroke-width="2.8" stroke-linecap="round" />
 </svg>

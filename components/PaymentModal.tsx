@@ -46,7 +46,7 @@ export default function PaymentModal({ order, onClose, onSuccess }: PaymentModal
   return (
     <div
       onClick={onClose}
-      className="fixed inset-0 z-50 bg-[#231A14]/60 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+      className="fixed inset-0 z-50 bg-[#14162B]/60 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
       role="dialog"
       aria-modal="true"
       aria-label="Paiement sécurisé"
@@ -56,16 +56,16 @@ export default function PaymentModal({ order, onClose, onSuccess }: PaymentModal
         initial={{ opacity: 0, scale: 0.96, y: 12 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-        className="bg-white rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl border border-[#F0D5BC] max-h-[88vh] flex flex-col my-auto"
+        className="bg-white rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl border border-[#CFD2FB] max-h-[88vh] flex flex-col my-auto"
       >
-        <div className="px-6 py-4 border-b border-[#EDE6DE] flex items-center justify-between shrink-0">
+        <div className="px-6 py-4 border-b border-[#E2E5F0] flex items-center justify-between shrink-0">
           <div className="flex items-center gap-2.5">
-            <span className="w-9 h-9 rounded-xl bg-[#E8F1F4] text-[#1E4E5F] inline-flex items-center justify-center">
+            <span className="w-9 h-9 rounded-xl bg-[#E6F6F4] text-[#0F9B8E] inline-flex items-center justify-center">
               <i className="fa-solid fa-qrcode" aria-hidden="true" />
             </span>
             <div>
-              <h3 className="text-base font-bold text-[#231A14]">Règlement · #{order.id}</h3>
-              <p className="text-[11px] text-[#6B5B50]">
+              <h3 className="text-base font-bold text-[#14162B]">Règlement · #{order.id}</h3>
+              <p className="text-[11px] text-[#5A607F]">
                 Table {order.tableId} · Synchronisé avec Serveur & Caisse
               </p>
             </div>
@@ -73,7 +73,7 @@ export default function PaymentModal({ order, onClose, onSuccess }: PaymentModal
           <button
             type="button"
             onClick={onClose}
-            className="w-9 h-9 rounded-xl hover:bg-[#FBF1E8] text-[#6B5B50] flex items-center justify-center cursor-pointer"
+            className="w-9 h-9 rounded-xl hover:bg-[#EEF0FF] text-[#5A607F] flex items-center justify-center cursor-pointer"
             aria-label="Fermer"
           >
             <i className="fa-solid fa-xmark text-lg" aria-hidden="true" />
@@ -86,7 +86,7 @@ export default function PaymentModal({ order, onClose, onSuccess }: PaymentModal
               <div
                 className={`w-16 h-16 rounded-2xl inline-flex items-center justify-center text-3xl mx-auto ${
                   order.paymentStatus === 'paid'
-                    ? 'bg-[#E8F1F4] text-[#1E4E5F]'
+                    ? 'bg-[#E6F6F4] text-[#0F9B8E]'
                     : 'bg-[#FEF6E4] text-[#9A6700]'
                 }`}
               >
@@ -99,42 +99,42 @@ export default function PaymentModal({ order, onClose, onSuccess }: PaymentModal
               </div>
 
               <div>
-                <h4 className="text-xl font-black text-[#231A14]">
+                <h4 className="text-xl font-black text-[#14162B]">
                   {order.paymentStatus === 'paid'
                     ? 'Paiement validé par la Caisse'
                     : 'Paiement transmis au Serveur & à la Caisse'}
                 </h4>
-                <p className="text-sm text-[#6B5B50] mt-2 leading-relaxed">
+                <p className="text-sm text-[#5A607F] mt-2 leading-relaxed">
                   {order.paymentStatus === 'paid'
                     ? 'Votre transaction est confirmée. Merci pour votre visite !'
                     : 'Votre dépôt a été notifié instantanément à votre serveur (pour impression immédiate du ticket) et à la caisse pour validation finale.'}
                 </p>
               </div>
 
-              <div className="bg-[#FBF9F6] border border-[#EDE6DE] rounded-xl p-4 text-left text-xs space-y-2">
+              <div className="bg-[#F6F7FC] border border-[#E2E5F0] rounded-xl p-4 text-left text-xs space-y-2">
                 <div className="flex justify-between">
-                  <span className="text-[#6B5B50]">Opérateur</span>
-                  <span className="font-bold text-[#231A14]">{currentMeta.label}</span>
+                  <span className="text-[#5A607F]">Opérateur</span>
+                  <span className="font-bold text-[#14162B]">{currentMeta.label}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#6B5B50]">Montant</span>
-                  <span className="font-black text-[#CA6E20] tabular-nums">{formatMoney(order.total, currency)}</span>
+                  <span className="text-[#5A607F]">Montant</span>
+                  <span className="font-black text-[#474AF0] tabular-nums">{formatMoney(order.total, currency)}</span>
                 </div>
                 {order.paymentReference && (
                   <div className="flex justify-between">
-                    <span className="text-[#6B5B50]">Référence</span>
-                    <span className="font-mono font-bold text-[#231A14]">{order.paymentReference}</span>
+                    <span className="text-[#5A607F]">Référence</span>
+                    <span className="font-mono font-bold text-[#14162B]">{order.paymentReference}</span>
                   </div>
                 )}
                 {order.assignedServerName && (
                   <div className="flex justify-between">
-                    <span className="text-[#6B5B50]">Serveur notifié</span>
-                    <span className="font-bold text-[#1E4E5F]">{order.assignedServerName}</span>
+                    <span className="text-[#5A607F]">Serveur notifié</span>
+                    <span className="font-bold text-[#0F9B8E]">{order.assignedServerName}</span>
                   </div>
                 )}
               </div>
 
-              <div className="bg-[#E8F1F4] border border-[#C1DAE2] rounded-xl p-3 text-xs text-[#153A47] font-bold flex flex-wrap items-center justify-between gap-2">
+              <div className="bg-[#E6F6F4] border border-[#B2E0DA] rounded-xl p-3 text-xs text-[#0A7A70] font-bold flex flex-wrap items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-2">
                   <i className="fa-solid fa-comment-sms" aria-hidden="true" />
                   SMS & WhatsApp envoyés (simulation)
@@ -155,16 +155,16 @@ export default function PaymentModal({ order, onClose, onSuccess }: PaymentModal
               <button
                 type="button"
                 onClick={onClose}
-                className="w-full py-3.5 rounded-xl bg-[#CA6E20] hover:bg-[#A85816] text-white font-bold text-sm cursor-pointer"
+                className="w-full py-3.5 rounded-xl bg-[#474AF0] hover:bg-[#3437D6] text-white font-bold text-sm cursor-pointer"
               >
                 Fermer
               </button>
             </div>
           ) : (
             <form onSubmit={handleConfirm} className="space-y-5">
-              <div className="bg-[#231A14] text-white rounded-2xl p-4 flex items-center justify-between">
+              <div className="bg-[#14162B] text-white rounded-2xl p-4 flex items-center justify-between">
                 <div>
-                  <p className="text-[11px] text-[#EBC19B] font-bold uppercase">Montant à régler</p>
+                  <p className="text-[11px] text-[#BFC2FC] font-bold uppercase">Montant à régler</p>
                   <p className="text-2xl font-black tabular-nums">{formatMoney(order.total, currency)}</p>
                 </div>
                 <span className="px-3 py-1.5 rounded-xl bg-white/10 text-xs font-bold">
@@ -173,7 +173,7 @@ export default function PaymentModal({ order, onClose, onSuccess }: PaymentModal
               </div>
 
               <div>
-                <p className="text-xs font-bold text-[#6B5B50] mb-2">Choisissez votre moyen de paiement</p>
+                <p className="text-xs font-bold text-[#5A607F] mb-2">Choisissez votre moyen de paiement</p>
                 <div className="grid grid-cols-2 gap-2.5">
                   {providers.map((id) => {
                     const meta = PAYMENT_PROVIDER_META[id];
@@ -185,8 +185,8 @@ export default function PaymentModal({ order, onClose, onSuccess }: PaymentModal
                         onClick={() => setProvider(id)}
                         className={`p-3 rounded-xl border text-left transition-all cursor-pointer flex items-center gap-2.5 ${
                           active
-                            ? 'bg-[#FBF1E8] border-[#CA6E20] text-[#231A14] shadow-xs'
-                            : 'bg-white border-[#EDE6DE] text-[#6B5B50] hover:border-[#CA6E20]'
+                            ? 'bg-[#EEF0FF] border-[#474AF0] text-[#14162B] shadow-xs'
+                            : 'bg-white border-[#E2E5F0] text-[#5A607F] hover:border-[#474AF0]'
                         }`}
                       >
                         <span
@@ -202,12 +202,12 @@ export default function PaymentModal({ order, onClose, onSuccess }: PaymentModal
                 </div>
               </div>
 
-              <div className="bg-[#FBF9F6] border border-[#EDE6DE] rounded-2xl p-4 flex flex-col sm:flex-row items-center gap-4">
-                <div className="p-2 bg-white rounded-xl border border-[#F0D5BC] shrink-0">
-                  <QrCodeImg value={qrData} size={112} darkColor="#231A14" alt={`QR paiement ${order.id}`} />
+              <div className="bg-[#F6F7FC] border border-[#E2E5F0] rounded-2xl p-4 flex flex-col sm:flex-row items-center gap-4">
+                <div className="p-2 bg-white rounded-xl border border-[#CFD2FB] shrink-0">
+                  <QrCodeImg value={qrData} size={112} darkColor="#14162B" alt={`QR paiement ${order.id}`} />
                 </div>
-                <div className="text-xs text-[#6B5B50] space-y-1.5 text-center sm:text-left">
-                  <p className="font-bold text-[#231A14] text-sm">
+                <div className="text-xs text-[#5A607F] space-y-1.5 text-center sm:text-left">
+                  <p className="font-bold text-[#14162B] text-sm">
                     Scannez avec {currentMeta.label}
                   </p>
                   <p className="leading-relaxed">
@@ -220,7 +220,7 @@ export default function PaymentModal({ order, onClose, onSuccess }: PaymentModal
               {(provider === 'orange_money' || provider === 'mtn_momo') && (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-bold text-[#231A14] mb-1">
+                    <label className="block text-xs font-bold text-[#14162B] mb-1">
                       N° {currentMeta.label}
                     </label>
                     <input
@@ -228,11 +228,11 @@ export default function PaymentModal({ order, onClose, onSuccess }: PaymentModal
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="+237 6XX XX XX XX"
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-[#F0D5BC] text-sm outline-none focus:border-[#CA6E20]"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-[#CFD2FB] text-sm outline-none focus:border-[#474AF0]"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-[#231A14] mb-1">
+                    <label className="block text-xs font-bold text-[#14162B] mb-1">
                       Réf. transaction (optionnel)
                     </label>
                     <input
@@ -240,7 +240,7 @@ export default function PaymentModal({ order, onClose, onSuccess }: PaymentModal
                       value={reference}
                       onChange={(e) => setReference(e.target.value)}
                       placeholder="Ex : OM-849201"
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-[#F0D5BC] text-sm font-mono outline-none focus:border-[#CA6E20]"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-[#CFD2FB] text-sm font-mono outline-none focus:border-[#474AF0]"
                     />
                   </div>
                 </div>
@@ -248,7 +248,7 @@ export default function PaymentModal({ order, onClose, onSuccess }: PaymentModal
 
               <button
                 type="submit"
-                className="w-full py-3.5 rounded-xl bg-[#1E4E5F] hover:bg-[#153A47] text-white font-bold text-sm inline-flex items-center justify-center gap-2 cursor-pointer transition-colors"
+                className="w-full py-3.5 rounded-xl bg-[#0F9B8E] hover:bg-[#0A7A70] text-white font-bold text-sm inline-flex items-center justify-center gap-2 cursor-pointer transition-colors"
               >
                 <i className="fa-solid fa-check-double" aria-hidden="true" />
                 Confirmer mon paiement {currentMeta.label}

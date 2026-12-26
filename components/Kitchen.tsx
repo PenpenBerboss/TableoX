@@ -9,7 +9,7 @@ import { formatTimeAgo, formatClock } from '@/lib/format';
 const Kitchen3DViewer = dynamic(() => import('@/components/Kitchen3DViewer'), {
   ssr: false,
   loading: () => (
-    <div className="h-[460px] rounded-2xl bg-[#281E17] border border-white/10 flex flex-col items-center justify-center gap-2 text-[#E8B98E]">
+    <div className="h-[460px] rounded-2xl bg-[#1B1E38] border border-white/10 flex flex-col items-center justify-center gap-2 text-[#B2B5F8]">
       <i className="fa-solid fa-cube text-2xl" aria-hidden="true" />
       <span className="text-sm font-bold text-white/75">Chargement de la cuisine 3D...</span>
     </div>
@@ -62,8 +62,8 @@ export default function Kitchen() {
         key={order.id}
         className={`rounded-2xl border p-5 flex flex-col justify-between gap-4 transition-colors ${
           isPreparing
-            ? 'bg-[#34271E] border-[#DF8B42]/70'
-            : 'bg-[#281E17] border-white/15'
+            ? 'bg-[#34271E] border-[#6B6EF5]/70'
+            : 'bg-[#1B1E38] border-white/15'
         }`}
       >
         <div className="space-y-3.5">
@@ -71,7 +71,7 @@ export default function Kitchen() {
             <div>
               <div className="flex items-center gap-2">
                 <span
-                  className={`px-3 py-1 rounded-xl bg-[#CA6E20] text-white font-black tabular-nums ${
+                  className={`px-3 py-1 rounded-xl bg-[#474AF0] text-white font-black tabular-nums ${
                     isWall ? 'text-base' : 'text-sm'
                   }`}
                 >
@@ -88,7 +88,7 @@ export default function Kitchen() {
             </div>
             <span
               className={`px-3 py-1 rounded-lg text-xs font-black whitespace-nowrap ${
-                isPreparing ? 'bg-[#E8B98E] text-[#231A14]' : 'bg-[#FEF6E4] text-[#9A6700]'
+                isPreparing ? 'bg-[#B2B5F8] text-[#14162B]' : 'bg-[#FEF6E4] text-[#9A6700]'
               }`}
             >
               {isPreparing ? 'En prépa' : 'En attente'}
@@ -106,7 +106,7 @@ export default function Kitchen() {
             {visibleItems.map((item, idx) => (
               <li key={idx} className="flex items-start gap-3">
                 <span
-                  className={`min-w-[32px] h-8 rounded-lg bg-white/15 text-[#E8B98E] font-black flex items-center justify-center tabular-nums ${
+                  className={`min-w-[32px] h-8 rounded-lg bg-white/15 text-[#B2B5F8] font-black flex items-center justify-center tabular-nums ${
                     isWall ? 'text-base' : 'text-sm'
                   }`}
                 >
@@ -129,7 +129,7 @@ export default function Kitchen() {
                     <span className="text-[11px] text-white/60">Convive {item.guestNumber}</span>
                   )}
                   {item.selectedOptions && item.selectedOptions.length > 0 && (
-                    <div className="text-xs text-[#7BB8CC] font-bold mt-0.5">
+                    <div className="text-xs text-[#5EDAD0] font-bold mt-0.5">
                       {item.selectedOptions.map((o) => `+ ${o.name}`).join(' · ')}
                     </div>
                   )}
@@ -146,7 +146,7 @@ export default function Kitchen() {
               onChange={(e) =>
                 setPreferredServers((prev) => ({ ...prev, [order.id]: e.target.value }))
               }
-              className="w-full h-11 min-h-[44px] px-3.5 rounded-xl bg-black/35 border border-white/20 text-xs sm:text-sm font-bold text-white outline-none focus:border-[#E8B98E]"
+              className="w-full h-11 min-h-[44px] px-3.5 rounded-xl bg-black/35 border border-white/20 text-xs sm:text-sm font-bold text-white outline-none focus:border-[#B2B5F8]"
             >
               <option value="" className="text-black">
                 Attribution auto (serveur libre)
@@ -163,7 +163,7 @@ export default function Kitchen() {
             <button
               type="button"
               onClick={() => updateOrderStatus(order.id, 'preparing')}
-              className="w-full min-h-[52px] py-3.5 rounded-xl bg-[#CA6E20] hover:bg-[#D97C2E] text-white font-black text-sm sm:text-base transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full min-h-[52px] py-3.5 rounded-xl bg-[#474AF0] hover:bg-[#5A5DF2] text-white font-black text-sm sm:text-base transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
             >
               <i className="fa-solid fa-play text-xs" aria-hidden="true" />
               Commencer
@@ -174,7 +174,7 @@ export default function Kitchen() {
               onClick={() =>
                 updateOrderStatus(order.id, 'finished', preferredServers[order.id] || undefined)
               }
-              className="w-full min-h-[52px] py-3.5 rounded-xl bg-[#1E4E5F] hover:bg-[#2B6D84] text-white font-black text-sm sm:text-base transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full min-h-[52px] py-3.5 rounded-xl bg-[#0F9B8E] hover:bg-[#17B0A2] text-white font-black text-sm sm:text-base transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
             >
               <i className="fa-solid fa-circle-check" aria-hidden="true" />
               Terminer & attribuer
@@ -188,13 +188,13 @@ export default function Kitchen() {
   const renderFinishedCard = (order: (typeof finishedOrders)[number]) => (
     <div
       key={order.id}
-      className="bg-black/25 border border-[#1E4E5F]/50 rounded-2xl p-4 space-y-3"
+      className="bg-black/25 border border-[#0F9B8E]/50 rounded-2xl p-4 space-y-3"
     >
       <div className="flex items-center justify-between gap-2">
         <span className="font-black text-white text-base">
           Table {order.tableId} <span className="text-white/60 font-bold text-xs">· #{order.id}</span>
         </span>
-        <span className="text-xs font-bold text-[#7BB8CC] tabular-nums">
+        <span className="text-xs font-bold text-[#5EDAD0] tabular-nums">
           {order.items.reduce((s, i) => s + i.quantity, 0)} art.
         </span>
       </div>
@@ -220,12 +220,12 @@ export default function Kitchen() {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.25 }}
-      className="h-full overflow-hidden flex flex-col bg-[#1C140F] text-white"
+      className="h-full overflow-hidden flex flex-col bg-[#0F1124] text-white"
     >
       {/* KDS Top Toolbar */}
-      <div className="px-4 sm:px-6 py-3.5 border-b border-white/10 bg-[#261C15] flex flex-col xl:flex-row xl:items-center justify-between gap-3 shrink-0">
+      <div className="px-4 sm:px-6 py-3.5 border-b border-white/10 bg-[#191C34] flex flex-col xl:flex-row xl:items-center justify-between gap-3 shrink-0">
         <div className="flex items-center gap-3">
-          <span className="w-10 h-10 rounded-xl bg-[#CA6E20] text-white inline-flex items-center justify-center shrink-0">
+          <span className="w-10 h-10 rounded-xl bg-[#474AF0] text-white inline-flex items-center justify-center shrink-0">
             <i className="fa-solid fa-fire-burner text-lg" aria-hidden="true" />
           </span>
           <div>
@@ -252,7 +252,7 @@ export default function Kitchen() {
                   onClick={() => setKdsLayout(layoutOpt.id)}
                   className={`px-3 py-2 min-h-[40px] rounded-lg text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer ${
                     kdsLayout === layoutOpt.id
-                      ? 'bg-[#CA6E20] text-white'
+                      ? 'bg-[#474AF0] text-white'
                       : 'text-white/75 hover:text-white'
                   }`}
                 >
@@ -275,7 +275,7 @@ export default function Kitchen() {
                   onClick={() => setViewMode(m.id)}
                   className={`px-3 py-2 min-h-[40px] rounded-lg text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer ${
                     viewMode === m.id
-                      ? 'bg-[#1E4E5F] text-white'
+                      ? 'bg-[#0F9B8E] text-white'
                       : 'text-white/75 hover:text-white'
                   }`}
                 >
@@ -299,7 +299,7 @@ export default function Kitchen() {
                   onClick={() => setTicketFilter(f.id)}
                   className={`px-3 py-2 min-h-[40px] rounded-lg text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer ${
                     ticketFilter === f.id
-                      ? 'bg-[#E8B98E] text-[#231A14]'
+                      ? 'bg-[#B2B5F8] text-[#14162B]'
                       : 'text-white/75 hover:text-white'
                   }`}
                 >
@@ -320,7 +320,7 @@ export default function Kitchen() {
             onClick={() => setTabletTab('active')}
             className={`flex-1 min-h-[46px] px-4 py-2 rounded-xl text-sm font-black inline-flex items-center justify-center gap-2 transition-colors cursor-pointer ${
               tabletTab === 'active'
-                ? 'bg-[#CA6E20] text-white'
+                ? 'bg-[#474AF0] text-white'
                 : 'bg-white/10 text-white/75 hover:text-white'
             }`}
           >
@@ -332,7 +332,7 @@ export default function Kitchen() {
             onClick={() => setTabletTab('ready')}
             className={`flex-1 min-h-[46px] px-4 py-2 rounded-xl text-sm font-black inline-flex items-center justify-center gap-2 transition-colors cursor-pointer ${
               tabletTab === 'ready'
-                ? 'bg-[#1E4E5F] text-white'
+                ? 'bg-[#0F9B8E] text-white'
                 : 'bg-white/10 text-white/75 hover:text-white'
             }`}
           >
@@ -356,7 +356,7 @@ export default function Kitchen() {
           ) : tabletTab === 'active' ? (
             activeOrders.length === 0 ? (
               <div className="h-full min-h-[260px] flex flex-col items-center justify-center text-white/45 text-center">
-                <i className="fa-solid fa-circle-check text-5xl mb-3 text-[#1E4E5F]" aria-hidden="true" />
+                <i className="fa-solid fa-circle-check text-5xl mb-3 text-[#0F9B8E]" aria-hidden="true" />
                 <p className="text-lg font-black text-white">Aucune commande à valider</p>
                 <p className="text-sm mt-1">Les nouveaux tickets apparaîtront ici en direct.</p>
               </div>
@@ -367,7 +367,7 @@ export default function Kitchen() {
             )
           ) : finishedOrders.length === 0 ? (
             <div className="h-full min-h-[260px] flex flex-col items-center justify-center text-white/45 text-center">
-              <i className="fa-solid fa-bell-concierge text-5xl mb-3 text-[#7BB8CC]/60" aria-hidden="true" />
+              <i className="fa-solid fa-bell-concierge text-5xl mb-3 text-[#5EDAD0]/60" aria-hidden="true" />
               <p className="text-lg font-black text-white">Aucune commande prête</p>
               <p className="text-sm mt-1">Validez un ticket en cours pour notifier le serveur.</p>
             </div>
@@ -393,7 +393,7 @@ export default function Kitchen() {
               </div>
             ) : activeOrders.length === 0 ? (
               <div className="h-full min-h-[260px] flex flex-col items-center justify-center text-white/45 text-center">
-                <i className="fa-solid fa-circle-check text-5xl mb-3 text-[#1E4E5F]" aria-hidden="true" />
+                <i className="fa-solid fa-circle-check text-5xl mb-3 text-[#0F9B8E]" aria-hidden="true" />
                 <p className="text-lg font-black text-white">Aucune commande en attente</p>
                 <p className="text-sm mt-1">Les nouveaux tickets s’afficheront automatiquement ici.</p>
               </div>
@@ -404,13 +404,13 @@ export default function Kitchen() {
             )}
           </div>
 
-          <aside className="lg:w-80 xl:w-96 bg-[#261C15] border-t lg:border-t-0 lg:border-l border-white/10 p-4 sm:p-5 flex flex-col shrink-0 max-h-[34vh] lg:max-h-none">
+          <aside className="lg:w-80 xl:w-96 bg-[#191C34] border-t lg:border-t-0 lg:border-l border-white/10 p-4 sm:p-5 flex flex-col shrink-0 max-h-[34vh] lg:max-h-none">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-sm font-black text-[#7BB8CC] inline-flex items-center gap-2">
+              <h3 className="text-sm font-black text-[#5EDAD0] inline-flex items-center gap-2">
                 <i className="fa-solid fa-bell-concierge" aria-hidden="true" />
                 Prêtes à récupérer
               </h3>
-              <span className="text-xs font-black bg-[#1E4E5F] text-white px-2.5 py-0.5 rounded-full tabular-nums">
+              <span className="text-xs font-black bg-[#0F9B8E] text-white px-2.5 py-0.5 rounded-full tabular-nums">
                 {finishedOrders.length}
               </span>
             </div>

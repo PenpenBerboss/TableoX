@@ -49,13 +49,13 @@ export default function Home() {
       ) : userRole === 'client' ? (
         <ClientTablet />
       ) : (
-        <div className="h-screen flex flex-col bg-[#FBF9F6] overflow-hidden">
+        <div className="h-screen flex flex-col bg-[#F6F7FC] overflow-hidden">
           <div className="brand-accent-bar h-1 w-full shrink-0" aria-hidden="true" />
-          <header className="bg-white border-b border-[#EDE6DE] px-3 sm:px-5 lg:px-6 h-16 flex items-center justify-between gap-2.5 lg:gap-4 shrink-0">
+          <header className="bg-white border-b border-[#E2E5F0] px-3 sm:px-5 lg:px-6 h-16 flex items-center justify-between gap-2.5 lg:gap-4 shrink-0">
             <div className="flex items-center gap-2.5 min-w-0">
               <BrandLogo size="sm" onClick={() => setUserRole('landing')} />
               {tenants.length > 0 && userRole !== 'superadmin' && (
-                <div className="hidden md:flex items-center gap-2 bg-[#FBF9F6] border border-[#F0D5BC] rounded-xl pl-1.5 pr-2 py-1 min-h-[40px]">
+                <div className="hidden md:flex items-center gap-2 bg-[#F6F7FC] border border-[#CFD2FB] rounded-xl pl-1.5 pr-2 py-1 min-h-[40px]">
                   <InstitutionLogo
                     logoUrl={billingSettings.logoUrl || activeTenant?.logoUrl}
                     name={billingSettings.institutionName}
@@ -67,7 +67,7 @@ export default function Home() {
                     value={activeTenantId}
                     onChange={(e) => switchTenant(e.target.value)}
                     aria-label="Changer d'établissement"
-                    className="bg-transparent text-xs font-bold text-[#231A14] outline-none cursor-pointer max-w-[115px] lg:max-w-[165px] truncate"
+                    className="bg-transparent text-xs font-bold text-[#14162B] outline-none cursor-pointer max-w-[115px] lg:max-w-[165px] truncate"
                   >
                     {tenants.map((t) => (
                       <option key={t.id} value={t.id}>
@@ -79,7 +79,7 @@ export default function Home() {
               )}
             </div>
 
-            <nav className="hidden md:flex items-center gap-0.5 lg:gap-1 p-1 bg-[#FBF1E8] rounded-xl border border-[#F0D5BC]">
+            <nav className="hidden md:flex items-center gap-0.5 lg:gap-1 p-1 bg-[#EEF0FF] rounded-xl border border-[#CFD2FB]">
               {ROLE_TABS.map((t) => {
                 const active = userRole === t.id;
                 return (
@@ -88,7 +88,7 @@ export default function Home() {
                     type="button"
                     onClick={() => setUserRole(t.id)}
                     className={`relative px-2.5 lg:px-3 py-2 min-h-[40px] rounded-lg text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer ${
-                      active ? 'text-[#CA6E20]' : 'text-[#6B5B50] hover:text-[#231A14]'
+                      active ? 'text-[#474AF0]' : 'text-[#5A607F] hover:text-[#14162B]'
                     }`}
                   >
                     {active && (
@@ -102,7 +102,7 @@ export default function Home() {
                     <i className={`${t.icon} relative z-10`} aria-hidden="true" />
                     <span className="relative z-10">{t.label}</span>
                     {t.id === 'cashier' && pendingCashier > 0 && (
-                      <span className="relative z-10 px-1.5 py-0.5 rounded-full bg-[#FF6A00] text-white text-[9px] font-black leading-none tabular-nums">
+                      <span className="relative z-10 px-1.5 py-0.5 rounded-full bg-[#474AF0] text-white text-[9px] font-black leading-none tabular-nums">
                         {pendingCashier}
                       </span>
                     )}
@@ -115,7 +115,7 @@ export default function Home() {
               type="button"
               onClick={() => setUserRole('landing')}
               aria-label="Accueil"
-              className="px-3 lg:px-3.5 py-2 min-h-[40px] rounded-lg border border-[#EDE6DE] text-xs sm:text-sm font-bold text-[#231A14] hover:border-[#CA6E20] hover:text-[#CA6E20] hover:bg-[#FBF1E8]/50 transition-colors inline-flex items-center gap-2 whitespace-nowrap cursor-pointer shrink-0"
+              className="px-3 lg:px-3.5 py-2 min-h-[40px] rounded-lg border border-[#E2E5F0] text-xs sm:text-sm font-bold text-[#14162B] hover:border-[#474AF0] hover:text-[#474AF0] hover:bg-[#EEF0FF]/50 transition-colors inline-flex items-center gap-2 whitespace-nowrap cursor-pointer shrink-0"
             >
               <i className="fa-solid fa-arrow-left text-xs" aria-hidden="true" />
               <span className="hidden lg:inline">Accueil</span>
@@ -141,20 +141,20 @@ export default function Home() {
             </AnimatePresence>
           </main>
 
-          <nav className="md:hidden bg-white border-t border-[#EDE6DE] grid grid-cols-6 h-14 shrink-0">
+          <nav className="md:hidden bg-white border-t border-[#E2E5F0] grid grid-cols-6 h-14 shrink-0">
             {ROLE_TABS.map((t) => (
               <button
                 key={t.id}
                 type="button"
                 onClick={() => setUserRole(t.id)}
                 className={`relative flex flex-col items-center justify-center gap-1 text-[10px] font-bold transition-colors cursor-pointer ${
-                  userRole === t.id ? 'text-[#CA6E20]' : 'text-[#6B5B50]'
+                  userRole === t.id ? 'text-[#474AF0]' : 'text-[#5A607F]'
                 }`}
               >
                 <i className={`${t.icon} text-sm`} aria-hidden="true" />
                 <span>{t.label}</span>
                 {t.id === 'cashier' && pendingCashier > 0 && (
-                  <span className="absolute top-1.5 right-3 w-4 h-4 rounded-full bg-[#FF6A00] text-white text-[9px] font-black flex items-center justify-center tabular-nums">
+                  <span className="absolute top-1.5 right-3 w-4 h-4 rounded-full bg-[#474AF0] text-white text-[9px] font-black flex items-center justify-center tabular-nums">
                     {pendingCashier}
                   </span>
                 )}
@@ -189,10 +189,10 @@ function ToastBanner({
 }) {
   const styles =
     tone === 'success'
-      ? 'bg-[#1E4E5F] text-white'
+      ? 'bg-[#0F9B8E] text-white'
       : tone === 'warning'
         ? 'bg-[#D1435B] text-white'
-        : 'bg-[#231A14] text-white';
+        : 'bg-[#14162B] text-white';
 
   const icon =
     tone === 'success'

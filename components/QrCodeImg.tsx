@@ -15,7 +15,7 @@ interface QrCodeImgProps {
 export default function QrCodeImg({
   value,
   size = 160,
-  darkColor = '#231A14',
+  darkColor = '#14162B',
   lightColor = '#FFFFFF',
   className = '',
   alt = 'QR Code',
@@ -48,7 +48,7 @@ export default function QrCodeImg({
     return (
       <div
         style={{ width: size, height: size }}
-        className={`rounded-xl bg-[#FBF1E8] flex items-center justify-center text-[#CA6E20] ${className}`}
+        className={`rounded-xl bg-[#EEF0FF] flex items-center justify-center text-[#474AF0] ${className}`}
       >
         <i className="fa-solid fa-qrcode text-2xl opacity-50" aria-hidden="true" />
       </div>

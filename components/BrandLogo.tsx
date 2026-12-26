@@ -40,9 +40,9 @@ export default function BrandLogo({
       >
         <defs>
           <linearGradient id={gradId} x1="4" y1="4" x2="40" y2="40" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor={inverted ? '#EBC19B' : '#DC8235'} />
-            <stop offset="55%" stopColor={inverted ? '#DF8B42' : '#CA6E20'} />
-            <stop offset="100%" stopColor="#1E4E5F" />
+            <stop offset="0%" stopColor={inverted ? '#BFC2FC' : '#6164F3'} />
+            <stop offset="55%" stopColor={inverted ? '#6B6EF5' : '#474AF0'} />
+            <stop offset="100%" stopColor="#0F9B8E" />
           </linearGradient>
         </defs>
         <rect
@@ -67,11 +67,11 @@ export default function BrandLogo({
           fill="#FFFFFF"
           fillOpacity="0.96"
         />
-        <circle cx="22" cy="15" r="1.7" fill={inverted ? '#7BB8CC' : '#E8F1F4'} />
+        <circle cx="22" cy="15" r="1.7" fill={inverted ? '#5EDAD0' : '#E6F6F4'} />
         <rect x="9.5" y="28.6" width="25" height="2.8" rx="1.4" fill="#FFFFFF" />
         <path
           d="M18.2 31.4L17 35.5M25.8 31.4L27 35.5"
-          stroke={inverted ? '#7BB8CC' : '#DCEBF0'}
+          stroke={inverted ? '#5EDAD0' : '#D0ECE9'}
           strokeWidth="1.9"
           strokeLinecap="round"
         />
@@ -85,10 +85,10 @@ export default function BrandLogo({
         <span className="flex flex-col leading-none">
           <span
             className={`${textSize} font-bold tracking-[-0.03em] ${
-              inverted ? 'text-white' : 'text-[#231A14]'
+              inverted ? 'text-white' : 'text-[#14162B]'
             }`}
           >
-            Tableo<span className={inverted ? 'text-[#7BB8CC]' : 'text-[#CA6E20]'}>X</span>
+            Tableo<span className={inverted ? 'text-[#5EDAD0]' : 'text-[#474AF0]'}>X</span>
           </span>
         </span>
       )}
@@ -100,7 +100,7 @@ export default function BrandLogo({
       <button
         type="button"
         onClick={onClick}
-        className="inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#CA6E20] rounded-xl whitespace-nowrap shrink-0 cursor-pointer"
+        className="inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#474AF0] rounded-xl whitespace-nowrap shrink-0 cursor-pointer"
         aria-label="TableoX - Accueil"
       >
         {content}

@@ -27,7 +27,7 @@ function makeLabelTexture(text: string, subText: string, accent: string, maxAnis
   canvas.height = 120;
   const ctx = canvas.getContext('2d')!;
   ctx.scale(0.75, 0.75);
-  ctx.fillStyle = '#1C140F';
+  ctx.fillStyle = '#0F1124';
   ctx.fillRect(0, 0, 512, 160);
 
   ctx.fillStyle = accent;
@@ -35,12 +35,12 @@ function makeLabelTexture(text: string, subText: string, accent: string, maxAnis
   ctx.fillRect(0, 160 - 6, 512, 6);
 
   ctx.fillStyle = '#FFFFFF';
-  ctx.font = 'bold 44px Inter, sans-serif';
+  ctx.font = 'bold 44px "Instrument Sans", sans-serif';
   ctx.textAlign = 'center';
   ctx.fillText(text, 256, 76);
 
-  ctx.fillStyle = '#E8B98E';
-  ctx.font = '600 26px Inter, sans-serif';
+  ctx.fillStyle = '#B2B5F8';
+  ctx.font = '600 26px "Instrument Sans", sans-serif';
   ctx.fillText(subText, 256, 122);
 
   const tex = new THREE.CanvasTexture(canvas);
@@ -57,7 +57,7 @@ function makeTicketTexture(order: Order, selected: boolean, maxAniso: number): T
   ctx.scale(0.75, 0.75);
 
   const accent =
-    order.status === 'finished' ? '#1E4E5F' : order.status === 'preparing' ? '#CA6E20' : '#D98A00';
+    order.status === 'finished' ? '#0F9B8E' : order.status === 'preparing' ? '#474AF0' : '#D98A00';
   const statusLabel =
     order.status === 'finished' ? 'PRÊTE' : order.status === 'preparing' ? 'EN PRÉPA' : 'ATTENTE';
 
@@ -66,11 +66,11 @@ function makeTicketTexture(order: Order, selected: boolean, maxAniso: number): T
   ctx.fillRect(0, 0, 360, 460);
 
   if (selected) {
-    ctx.strokeStyle = '#CA6E20';
+    ctx.strokeStyle = '#474AF0';
     ctx.lineWidth = 14;
     ctx.strokeRect(7, 7, 346, 446);
   } else {
-    ctx.strokeStyle = '#DDD3C9';
+    ctx.strokeStyle = '#D0D4E4';
     ctx.lineWidth = 4;
     ctx.strokeRect(2, 2, 356, 456);
   }
@@ -79,58 +79,58 @@ function makeTicketTexture(order: Order, selected: boolean, maxAniso: number): T
   ctx.fillRect(0, 0, 360, 108);
 
   ctx.fillStyle = '#FFFFFF';
-  ctx.font = 'bold 46px Inter, sans-serif';
+  ctx.font = 'bold 46px "Instrument Sans", sans-serif';
   ctx.textAlign = 'left';
   const tableLabel = order.tableId || 'COMPTOIR';
   ctx.fillText(tableLabel.slice(0, 8), 24, 60);
 
   ctx.textAlign = 'right';
-  ctx.font = 'bold 24px Inter, sans-serif';
+  ctx.font = 'bold 24px "Instrument Sans", sans-serif';
   ctx.fillText(statusLabel, 336, 52);
 
   ctx.textAlign = 'left';
   ctx.fillStyle = 'rgba(255,255,255,0.88)';
-  ctx.font = '600 22px Inter, sans-serif';
+  ctx.font = '600 22px "Instrument Sans", sans-serif';
   ctx.fillText(`#${order.id} · ${order.guestCount || 1} pers.`, 24, 92);
 
-  ctx.fillStyle = '#231A14';
-  ctx.font = 'bold 25px Inter, sans-serif';
+  ctx.fillStyle = '#14162B';
+  ctx.font = 'bold 25px "Instrument Sans", sans-serif';
   const items = order.items.slice(0, 5);
   let y = 152;
   items.forEach((it) => {
     const tag = it.ticketType === 'BOT' ? '[B]' : '[K]';
     const raw = `${it.quantity}x ${it.name}`;
     const line = raw.length > 19 ? raw.slice(0, 18) + '…' : raw;
-    ctx.fillStyle = it.ticketType === 'BOT' ? '#1E4E5F' : '#CA6E20';
-    ctx.font = 'bold 21px Inter, sans-serif';
+    ctx.fillStyle = it.ticketType === 'BOT' ? '#0F9B8E' : '#474AF0';
+    ctx.font = 'bold 21px "Instrument Sans", sans-serif';
     ctx.fillText(tag, 24, y);
-    ctx.fillStyle = '#231A14';
-    ctx.font = '600 24px Inter, sans-serif';
+    ctx.fillStyle = '#14162B';
+    ctx.font = '600 24px "Instrument Sans", sans-serif';
     ctx.fillText(line, 66, y);
     y += 44;
   });
 
   if (order.items.length > 5) {
-    ctx.fillStyle = '#6B5B50';
-    ctx.font = '600 21px Inter, sans-serif';
+    ctx.fillStyle = '#5A607F';
+    ctx.font = '600 21px "Instrument Sans", sans-serif';
     ctx.fillText(`+ ${order.items.length - 5} autre(s) article(s)`, 24, y);
   }
 
-  ctx.strokeStyle = '#EDE6DE';
+  ctx.strokeStyle = '#E2E5F0';
   ctx.lineWidth = 3;
   ctx.beginPath();
   ctx.moveTo(24, 392);
   ctx.lineTo(336, 392);
   ctx.stroke();
 
-  ctx.fillStyle = '#6B5B50';
-  ctx.font = 'bold 22px Inter, sans-serif';
+  ctx.fillStyle = '#5A607F';
+  ctx.font = 'bold 22px "Instrument Sans", sans-serif';
   ctx.textAlign = 'left';
   ctx.fillText(formatTimeAgo(order.createdAt), 24, 430);
 
   ctx.textAlign = 'right';
   ctx.fillStyle = accent;
-  ctx.font = 'bold 22px Inter, sans-serif';
+  ctx.font = 'bold 22px "Instrument Sans", sans-serif';
   ctx.fillText('Ouvrir >', 336, 430);
 
   const tex = new THREE.CanvasTexture(canvas);
@@ -197,8 +197,8 @@ export default function Kitchen3DViewer({
     const height = Math.max(container.clientHeight, 260);
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color('#1C140F');
-    scene.fog = new THREE.Fog('#1C140F', 15, 32);
+    scene.background = new THREE.Color('#0F1124');
+    scene.fog = new THREE.Fog('#0F1124', 15, 32);
 
     const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 60);
     camera.position.set(0, 3.6, 6.2);
@@ -233,7 +233,7 @@ export default function Kitchen3DViewer({
     }
 
     // Lighting rig: warm key, cool hemisphere, amber rim
-    const hemi = new THREE.HemisphereLight('#E8B98E', '#2C2119', profile.enableEnvMap ? 0.95 : 1.25);
+    const hemi = new THREE.HemisphereLight('#B2B5F8', '#1F223D', profile.enableEnvMap ? 0.95 : 1.25);
     scene.add(hemi);
 
     const keyLight = new THREE.DirectionalLight('#FFF3DC', profile.enableEnvMap ? 2.1 : 2.25);
@@ -252,14 +252,14 @@ export default function Kitchen3DViewer({
     }
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight('#7BB8CC', profile.enableEnvMap ? 0.75 : 0.9);
+    const rimLight = new THREE.DirectionalLight('#5EDAD0', profile.enableEnvMap ? 0.75 : 0.9);
     rimLight.position.set(-7, 6, -5);
     scene.add(rimLight);
 
     // Floor & tiled backdrop
     const floor = new THREE.Mesh(
       track(new THREE.PlaneGeometry(24, 18)),
-      track(new THREE.MeshStandardMaterial({ color: '#281E17', roughness: 0.78, metalness: 0.08 }))
+      track(new THREE.MeshStandardMaterial({ color: '#1B1E38', roughness: 0.78, metalness: 0.08 }))
     );
     floor.rotation.x = -Math.PI / 2;
     floor.receiveShadow = true;
@@ -267,7 +267,7 @@ export default function Kitchen3DViewer({
 
     const backWall = new THREE.Mesh(
       track(new THREE.BoxGeometry(20, 6.2, 0.3)),
-      track(new THREE.MeshStandardMaterial({ color: '#2B2018', roughness: 0.85, metalness: 0.05 }))
+      track(new THREE.MeshStandardMaterial({ color: '#1E213B', roughness: 0.85, metalness: 0.05 }))
     );
     backWall.position.set(0, 3.1, -4.4);
     backWall.receiveShadow = true;
@@ -275,8 +275,8 @@ export default function Kitchen3DViewer({
 
     const steelMat = track(new THREE.MeshStandardMaterial({ color: '#D4DAE6', roughness: 0.24, metalness: 0.82 }));
     const darkTrimMat = track(new THREE.MeshStandardMaterial({ color: '#16100C', roughness: 0.4, metalness: 0.45 }));
-    const amberMat = track(new THREE.MeshStandardMaterial({ color: '#CA6E20', roughness: 0.38, metalness: 0.15 }));
-    const petrolMat = track(new THREE.MeshStandardMaterial({ color: '#1E4E5F', roughness: 0.36, metalness: 0.12 }));
+    const amberMat = track(new THREE.MeshStandardMaterial({ color: '#474AF0', roughness: 0.38, metalness: 0.15 }));
+    const petrolMat = track(new THREE.MeshStandardMaterial({ color: '#0F9B8E', roughness: 0.36, metalness: 0.12 }));
 
     // === 1. GRILL / KOT STATION (Left) ===
     const grillStation = new THREE.Group();
@@ -293,8 +293,8 @@ export default function Kitchen3DViewer({
     const burnerGeo = track(new THREE.CylinderGeometry(0.28, 0.28, 0.04, 18));
     const emberMat = track(
       new THREE.MeshStandardMaterial({
-        color: '#FF6A00',
-        emissive: '#FF4500',
+        color: '#474AF0',
+        emissive: '#3D40EA',
         emissiveIntensity: kotActive > 0 ? 1.5 : 0.35,
         roughness: 0.3,
       })
@@ -313,7 +313,7 @@ export default function Kitchen3DViewer({
     hood.position.set(0, 3.0, -0.05);
     grillStation.add(hood);
 
-    const kotSignTex = track(makeLabelTexture('GRILL · KOT', `${kotActive} ticket(s) actifs`, '#CA6E20', maxAniso));
+    const kotSignTex = track(makeLabelTexture('GRILL · KOT', `${kotActive} ticket(s) actifs`, '#474AF0', maxAniso));
     const kotSign = new THREE.Mesh(
       track(new THREE.PlaneGeometry(2.5, 0.78)),
       track(new THREE.MeshBasicMaterial({ map: kotSignTex }))
@@ -334,7 +334,7 @@ export default function Kitchen3DViewer({
     barAccent.position.y = 0.86;
     barStation.add(barAccent);
 
-    const bottleColors = ['#CA6E20', '#1E4E5F', '#F59E0B', '#D1435B', '#7BB8CC'];
+    const bottleColors = ['#474AF0', '#0F9B8E', '#F59E0B', '#D1435B', '#5EDAD0'];
     const bottleGeo = track(new THREE.CylinderGeometry(0.08, 0.1, 0.42, 12));
     bottleColors.forEach((hex, idx) => {
       const b = new THREE.Mesh(
@@ -348,7 +348,7 @@ export default function Kitchen3DViewer({
     const shelf = new THREE.Mesh(track(new THREE.BoxGeometry(3.8, 0.1, 0.85)), darkTrimMat);
     shelf.position.set(0, 2.75, -0.4);
     barStation.add(shelf);
-    const botSignTex = track(makeLabelTexture('BAR · BOT', `${botActive} ticket(s) actifs`, '#1E4E5F', maxAniso));
+    const botSignTex = track(makeLabelTexture('BAR · BOT', `${botActive} ticket(s) actifs`, '#0F9B8E', maxAniso));
     const botSign = new THREE.Mesh(
       track(new THREE.PlaneGeometry(2.4, 0.75)),
       track(new THREE.MeshBasicMaterial({ map: botSignTex }))
@@ -627,7 +627,7 @@ export default function Kitchen3DViewer({
       const x = startX + i * spacing;
       const isSelected = order.id === selectedOrderId;
       const color =
-        order.status === 'finished' ? '#1E4E5F' : order.status === 'preparing' ? '#CA6E20' : '#D98A00';
+        order.status === 'finished' ? '#0F9B8E' : order.status === 'preparing' ? '#474AF0' : '#D98A00';
 
       // Plate + status cloche on the pass counter
       const plate = new THREE.Mesh(
@@ -658,7 +658,7 @@ export default function Kitchen3DViewer({
       const clip = new THREE.Mesh(
         new THREE.BoxGeometry(0.14, 0.09, 0.06),
         new THREE.MeshStandardMaterial({
-          color: isSelected ? '#CA6E20' : '#E8B98E',
+          color: isSelected ? '#474AF0' : '#B2B5F8',
           roughness: 0.3,
           metalness: 0.72,
         })
@@ -698,19 +698,19 @@ export default function Kitchen3DViewer({
   };
 
   return (
-    <div className={`relative w-full ${heightClass} rounded-2xl overflow-hidden border border-white/15 bg-[#1C140F]`}>
+    <div className={`relative w-full ${heightClass} rounded-2xl overflow-hidden border border-white/15 bg-[#0F1124]`}>
       <div ref={mountRef} className="w-full h-full" />
       {contextLost && (
-        <div className="absolute inset-0 bg-[#1C140F]/95 flex flex-col items-center justify-center gap-2 text-center p-6 z-30">
-          <i className="fa-solid fa-fire-burner text-2xl text-[#CA6E20]" aria-hidden="true" />
+        <div className="absolute inset-0 bg-[#0F1124]/95 flex flex-col items-center justify-center gap-2 text-center p-6 z-30">
+          <i className="fa-solid fa-fire-burner text-2xl text-[#474AF0]" aria-hidden="true" />
           <p className="text-sm font-black text-white">Cuisine 3D en pause</p>
           <p className="text-xs text-white/65">Les ressources graphiques vont redémarrer automatiquement.</p>
         </div>
       )}
 
       {/* Top counters badge (no backdrop-blur over WebGL) */}
-      <div className="absolute top-3 left-3 bg-[#281E17]/95 border border-white/15 rounded-xl px-3.5 py-2 text-xs text-white flex flex-wrap items-center gap-3">
-        <span className="font-bold text-[#E8B98E]">
+      <div className="absolute top-3 left-3 bg-[#1B1E38]/95 border border-white/15 rounded-xl px-3.5 py-2 text-xs text-white flex flex-wrap items-center gap-3">
+        <span className="font-bold text-[#B2B5F8]">
           <i className="fa-solid fa-cube mr-1.5" aria-hidden="true" />
           Cuisine 3D
         </span>
@@ -718,23 +718,23 @@ export default function Kitchen3DViewer({
           <strong className="text-[#FBBF24]">{pendingCount}</strong> attente
         </span>
         <span className="text-white/75 tabular-nums">
-          <strong className="text-[#E8B98E]">{preparingCount}</strong> prépa
+          <strong className="text-[#B2B5F8]">{preparingCount}</strong> prépa
         </span>
         <span className="text-white/75 tabular-nums">
-          <strong className="text-[#7BB8CC]">{readyCount}</strong> prêtes
+          <strong className="text-[#5EDAD0]">{readyCount}</strong> prêtes
         </span>
       </div>
 
       {/* Quick ticket selector strip on top-right for touch devices */}
       {activeTickets.length > 0 && (
-        <div className="hidden md:flex absolute top-3 right-3 items-center gap-1.5 bg-[#281E17]/95 border border-white/15 rounded-xl p-1.5 max-w-[46%] overflow-x-auto no-scrollbar">
+        <div className="hidden md:flex absolute top-3 right-3 items-center gap-1.5 bg-[#1B1E38]/95 border border-white/15 rounded-xl p-1.5 max-w-[46%] overflow-x-auto no-scrollbar">
           {activeTickets.map((order) => {
             const isSel = order.id === selectedOrderId;
             const dot =
               order.status === 'finished'
-                ? 'bg-[#7BB8CC]'
+                ? 'bg-[#5EDAD0]'
                 : order.status === 'preparing'
-                  ? 'bg-[#CA6E20]'
+                  ? 'bg-[#474AF0]'
                   : 'bg-[#F59E0B]';
             return (
               <button
@@ -742,7 +742,7 @@ export default function Kitchen3DViewer({
                 type="button"
                 onClick={() => setSelectedOrderId(isSel ? null : order.id)}
                 className={`px-2.5 py-1 rounded-lg text-[11px] font-bold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors ${
-                  isSel ? 'bg-[#CA6E20] text-white' : 'text-white/80 hover:bg-white/10'
+                  isSel ? 'bg-[#474AF0] text-white' : 'text-white/80 hover:bg-white/10'
                 }`}
               >
                 <span className={`w-2 h-2 rounded-full ${dot}`} aria-hidden="true" />
@@ -755,10 +755,10 @@ export default function Kitchen3DViewer({
 
       {/* Interactive Ticket Inspector Drawer when a 3D ticket is clicked */}
       {selectedOrder && (
-        <div className="absolute top-14 right-3 w-[290px] sm:w-[320px] max-w-[calc(100%-24px)] max-h-[calc(100%-120px)] overflow-y-auto bg-[#261C15]/98 border border-[#CA6E20]/60 rounded-2xl shadow-2xl p-4 text-white z-20">
+        <div className="absolute top-14 right-3 w-[290px] sm:w-[320px] max-w-[calc(100%-24px)] max-h-[calc(100%-120px)] overflow-y-auto bg-[#191C34]/98 border border-[#474AF0]/60 rounded-2xl shadow-2xl p-4 text-white z-20">
           <div className="flex items-start justify-between gap-2 pb-3 border-b border-white/10">
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-wider text-[#E8B98E]">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-[#B2B5F8]">
                 Ticket #{selectedOrder.id} · {formatTimeAgo(selectedOrder.createdAt)}
               </p>
               <h4 className="text-lg font-black leading-tight mt-0.5">
@@ -793,7 +793,7 @@ export default function Kitchen3DViewer({
                 </div>
                 <span
                   className={`text-[10px] font-bold px-1.5 py-0.5 rounded shrink-0 ${
-                    item.ticketType === 'BOT' ? 'bg-[#1E4E5F] text-white' : 'bg-[#CA6E20]/30 text-[#E8B98E]'
+                    item.ticketType === 'BOT' ? 'bg-[#0F9B8E] text-white' : 'bg-[#474AF0]/30 text-[#B2B5F8]'
                   }`}
                 >
                   {item.ticketType || 'KOT'}
@@ -810,7 +810,7 @@ export default function Kitchen3DViewer({
           )}
 
           {selectedOrder.assignedServerName && (
-            <p className="mt-2.5 text-[11px] text-[#7BB8CC]">
+            <p className="mt-2.5 text-[11px] text-[#5EDAD0]">
               <i className="fa-solid fa-bell-concierge mr-1.5" aria-hidden="true" />
               Serveur assigné : <strong>{selectedOrder.assignedServerName}</strong>
             </p>
@@ -822,7 +822,7 @@ export default function Kitchen3DViewer({
                 <button
                   type="button"
                   onClick={() => onUpdateOrderStatus(selectedOrder.id, 'preparing')}
-                  className="w-full py-2.5 rounded-xl bg-[#CA6E20] hover:bg-[#A85816] text-white text-xs font-bold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors"
+                  className="w-full py-2.5 rounded-xl bg-[#474AF0] hover:bg-[#3437D6] text-white text-xs font-bold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors"
                 >
                   <i className="fa-solid fa-play" aria-hidden="true" />
                   Démarrer la préparation
@@ -835,7 +835,7 @@ export default function Kitchen3DViewer({
                     <select
                       value={preferredServerId}
                       onChange={(e) => setPreferredServerId(e.target.value)}
-                      className="w-full bg-[#1C140F] border border-white/15 rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none focus:border-[#CA6E20]"
+                      className="w-full bg-[#0F1124] border border-white/15 rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none focus:border-[#474AF0]"
                     >
                       <option value="">Attribution serveur automatique</option>
                       {freeServers.map((s) => (
@@ -851,7 +851,7 @@ export default function Kitchen3DViewer({
                       onUpdateOrderStatus(selectedOrder.id, 'finished', preferredServerId || undefined);
                       setPreferredServerId('');
                     }}
-                    className="w-full py-2.5 rounded-xl bg-[#1E4E5F] hover:bg-[#153A47] text-white text-xs font-bold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors"
+                    className="w-full py-2.5 rounded-xl bg-[#0F9B8E] hover:bg-[#0A7A70] text-white text-xs font-bold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors"
                   >
                     <i className="fa-solid fa-bell-concierge" aria-hidden="true" />
                     Marquer prête & assigner
@@ -866,7 +866,7 @@ export default function Kitchen3DViewer({
                     onUpdateOrderStatus(selectedOrder.id, 'served');
                     setSelectedOrderId(null);
                   }}
-                  className="w-full py-2.5 rounded-xl bg-[#E8B98E] hover:bg-[#DCA87B] text-[#231A14] text-xs font-bold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors"
+                  className="w-full py-2.5 rounded-xl bg-[#B2B5F8] hover:bg-[#8D91F6] text-[#14162B] text-xs font-bold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors"
                 >
                   <i className="fa-solid fa-check" aria-hidden="true" />
                   Marquer servie
@@ -882,13 +882,13 @@ export default function Kitchen3DViewer({
         <button
           type="button"
           onClick={() => setDockOpen((v) => !v)}
-          className="px-3 py-1 rounded-t-lg bg-[#281E17]/95 border border-b-0 border-white/15 text-[10px] font-bold text-white/80 hover:text-white cursor-pointer"
+          className="px-3 py-1 rounded-t-lg bg-[#1B1E38]/95 border border-b-0 border-white/15 text-[10px] font-bold text-white/80 hover:text-white cursor-pointer"
         >
           <i className={`fa-solid ${dockOpen ? 'fa-chevron-down' : 'fa-chevron-up'} mr-1`} aria-hidden="true" />
           {dockOpen ? 'Masquer' : 'Caméras'}
         </button>
         {dockOpen && (
-          <div className="flex flex-wrap items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#281E17]/95 border border-white/15 shadow-lg">
+          <div className="flex flex-wrap items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#1B1E38]/95 border border-white/15 shadow-lg">
             {(
               [
                 { id: 'tickets', label: 'Tickets', icon: 'fa-solid fa-receipt' },
@@ -902,7 +902,7 @@ export default function Kitchen3DViewer({
                 type="button"
                 onClick={() => applyPreset(btn.id)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap ${
-                  preset === btn.id ? 'bg-[#CA6E20] text-white' : 'text-white/75 hover:bg-white/10 hover:text-white'
+                  preset === btn.id ? 'bg-[#474AF0] text-white' : 'text-white/75 hover:bg-white/10 hover:text-white'
                 }`}
               >
                 <i className={btn.icon} aria-hidden="true" />

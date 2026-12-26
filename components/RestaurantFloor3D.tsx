@@ -247,31 +247,31 @@ function createPosScreenTexture(): THREE.CanvasTexture {
   if (ctx) {
     ctx.fillStyle = '#1b1410';
     ctx.fillRect(0, 0, 256, 160);
-    ctx.fillStyle = '#ca6e20';
+    ctx.fillStyle = '#474AF0';
     ctx.fillRect(0, 0, 256, 22);
     ctx.fillStyle = '#ffffff';
     ctx.font = 'bold 11px sans-serif';
     ctx.fillText('TableoX POS', 10, 15);
     ctx.fillStyle = '#2d231d';
     ctx.fillRect(10, 30, 144, 120);
-    ctx.fillStyle = '#1e4e5f';
+    ctx.fillStyle = '#0F9B8E';
     ctx.fillRect(162, 30, 84, 120);
     for (let i = 0; i < 6; i++) {
       const col = i % 2;
       const row = Math.floor(i / 2);
-      ctx.fillStyle = i === 0 ? '#ca6e20' : '#40332b';
+      ctx.fillStyle = i === 0 ? '#474AF0' : '#40332b';
       ctx.fillRect(16 + col * 68, 38 + row * 36, 62, 28);
-      ctx.fillStyle = '#f8f5f0';
+      ctx.fillStyle = '#F3F4FA';
       ctx.font = 'bold 9px sans-serif';
       ctx.fillText(`T0${i + 1}`, 22 + col * 68, 55 + row * 36);
     }
     ctx.fillStyle = '#ffffff';
     ctx.font = 'bold 10px sans-serif';
     ctx.fillText('Total', 172, 54);
-    ctx.fillStyle = '#f2c494';
+    ctx.fillStyle = '#BCC0FB';
     ctx.font = 'bold 13px sans-serif';
     ctx.fillText('18 500 F', 172, 72);
-    ctx.fillStyle = '#ca6e20';
+    ctx.fillStyle = '#474AF0';
     ctx.fillRect(172, 120, 66, 21);
     ctx.fillStyle = '#ffffff';
     ctx.font = 'bold 9px sans-serif';
@@ -1414,29 +1414,29 @@ export default function RestaurantFloor3D({
   };
 
   return (
-    <div className={`relative w-full ${heightClass} rounded-2xl border border-[#ECE8E3] bg-white overflow-hidden select-none`}>
+    <div className={`relative w-full ${heightClass} rounded-2xl border border-[#E4E7F2] bg-white overflow-hidden select-none`}>
       {/* Dedicated WebGL canvas mount : zero backdrop-blur overlays */}
       <div ref={mountRef} className="w-full h-full" />
       {contextLost && (
         <div className="absolute inset-0 bg-white/95 flex flex-col items-center justify-center gap-2 text-center p-6 z-30">
-          <i className="fa-solid fa-layer-group text-2xl text-[#CA6E20]" aria-hidden="true" />
-          <p className="text-sm font-black text-[#231A14]">Plan 3D temporairement mis en pause</p>
-          <p className="text-xs text-[#6B5B50]">Le contexte graphique se réinitialisera automatiquement.</p>
+          <i className="fa-solid fa-layer-group text-2xl text-[#474AF0]" aria-hidden="true" />
+          <p className="text-sm font-black text-[#14162B]">Plan 3D temporairement mis en pause</p>
+          <p className="text-xs text-[#5A607F]">Le contexte graphique se réinitialisera automatiquement.</p>
         </div>
       )}
 
       {/* Crisp minimal top-left status legend (solid bg, no blur) */}
-      <div className="pointer-events-none absolute top-3 left-3 flex flex-wrap items-center gap-2 bg-white/95 border border-[#ECE8E3] rounded-xl px-3 py-1.5 text-[11px] font-bold text-[#231A14]">
+      <div className="pointer-events-none absolute top-3 left-3 flex flex-wrap items-center gap-2 bg-white/95 border border-[#E4E7F2] rounded-xl px-3 py-1.5 text-[11px] font-bold text-[#14162B]">
         <span className="inline-flex items-center gap-1.5">
-          <span className="w-2 h-2 rounded-full bg-[#1E4E5F]" aria-hidden="true" />
+          <span className="w-2 h-2 rounded-full bg-[#0F9B8E]" aria-hidden="true" />
           Libre
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="w-2 h-2 rounded-full bg-[#CA6E20]" aria-hidden="true" />
+          <span className="w-2 h-2 rounded-full bg-[#474AF0]" aria-hidden="true" />
           Réservée
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="w-2 h-2 rounded-full bg-[#6B5B50]" aria-hidden="true" />
+          <span className="w-2 h-2 rounded-full bg-[#5A607F]" aria-hidden="true" />
           Occupée
         </span>
       </div>
@@ -1444,7 +1444,7 @@ export default function RestaurantFloor3D({
       {/* Hover Tooltip */}
       {hoveredSlot && (
         <div
-          className="pointer-events-none absolute z-20 px-3 py-2 rounded-xl bg-[#231A14] text-white text-xs shadow-lg whitespace-nowrap"
+          className="pointer-events-none absolute z-20 px-3 py-2 rounded-xl bg-[#14162B] text-white text-xs shadow-lg whitespace-nowrap"
           style={{
             left: Math.min(Math.max(12, hoveredSlot.x + 14), 520),
             top: Math.max(12, hoveredSlot.y - 52),
@@ -1468,7 +1468,7 @@ export default function RestaurantFloor3D({
 
       {/* Collapsible bottom camera preset dock */}
       {showDock && (
-        <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1.5 bg-white border border-[#ECE8E3] rounded-xl p-1 shadow-sm max-w-[calc(100%-24px)] overflow-x-auto no-scrollbar">
+        <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1.5 bg-white border border-[#E4E7F2] rounded-xl p-1 shadow-sm max-w-[calc(100%-24px)] overflow-x-auto no-scrollbar">
           {dockOpen && (
             <>
               {(Object.keys(CAMERA_PRESETS) as FloorPreset[]).map((key) => {
@@ -1480,8 +1480,8 @@ export default function RestaurantFloor3D({
                     onClick={() => triggerPreset(key)}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
                       active
-                        ? 'bg-[#CA6E20] text-white'
-                        : 'text-[#6B5B50] hover:bg-[#F7F4F0] hover:text-[#231A14]'
+                        ? 'bg-[#474AF0] text-white'
+                        : 'text-[#5A607F] hover:bg-[#F1F3FA] hover:text-[#14162B]'
                     }`}
                   >
                     <i className={`${CAMERA_PRESETS[key].icon} text-[10px]`} aria-hidden="true" />
@@ -1494,7 +1494,7 @@ export default function RestaurantFloor3D({
           <button
             type="button"
             onClick={() => setDockOpen((v) => !v)}
-            className="w-7 h-7 rounded-lg text-[#6B5B50] hover:bg-[#F7F4F0] hover:text-[#231A14] flex items-center justify-center shrink-0 cursor-pointer"
+            className="w-7 h-7 rounded-lg text-[#5A607F] hover:bg-[#F1F3FA] hover:text-[#14162B] flex items-center justify-center shrink-0 cursor-pointer"
             title={dockOpen ? 'Réduire les vues' : 'Afficher les vues'}
             aria-label={dockOpen ? 'Réduire les vues' : 'Afficher les vues'}
           >

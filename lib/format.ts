@@ -170,22 +170,22 @@ export const ORDER_STATUS_META: Record<
     label: 'En préparation',
     short: 'Cuisine',
     icon: 'fa-solid fa-fire-burner',
-    className: 'bg-[#FBF1E8] text-[#A85816]',
-    dot: 'bg-[#CA6E20]',
+    className: 'bg-[#EEF0FF] text-[#3437D6]',
+    dot: 'bg-[#474AF0]',
   },
   finished: {
     label: 'Prête à servir',
     short: 'Prête',
     icon: 'fa-solid fa-bell-concierge',
-    className: 'bg-[#E8F1F4] text-[#153A47]',
-    dot: 'bg-[#1E4E5F]',
+    className: 'bg-[#E6F6F4] text-[#0A7A70]',
+    dot: 'bg-[#0F9B8E]',
   },
   served: {
     label: 'Servie',
     short: 'Servie',
     icon: 'fa-solid fa-circle-check',
-    className: 'bg-[#F4EFE9] text-[#615247]',
-    dot: 'bg-[#938275]',
+    className: 'bg-[#ECEFF7] text-[#505673]',
+    dot: 'bg-[#7F85A3]',
   },
 };
 
@@ -197,8 +197,8 @@ export const PAYMENT_PROVIDER_META: Record<
     label: 'Orange Money',
     short: 'Orange Money',
     icon: 'fa-solid fa-mobile-screen',
-    badgeClass: 'bg-[#FFF0E6] text-[#C24F00]',
-    color: '#FF6A00',
+    badgeClass: 'bg-[#E8EAFF] text-[#2F32C7]',
+    color: '#474AF0',
   },
   mtn_momo: {
     label: 'MTN MoMo',
@@ -211,15 +211,15 @@ export const PAYMENT_PROVIDER_META: Record<
     label: 'Carte bancaire',
     short: 'Carte',
     icon: 'fa-regular fa-credit-card',
-    badgeClass: 'bg-[#FBF1E8] text-[#A85816]',
-    color: '#CA6E20',
+    badgeClass: 'bg-[#EEF0FF] text-[#3437D6]',
+    color: '#474AF0',
   },
   cash: {
     label: 'Espèces',
     short: 'Espèces',
     icon: 'fa-solid fa-money-bill-wave',
-    badgeClass: 'bg-[#E8F1F4] text-[#153A47]',
-    color: '#1E4E5F',
+    badgeClass: 'bg-[#E6F6F4] text-[#0A7A70]',
+    color: '#0F9B8E',
   },
 };
 
@@ -238,7 +238,7 @@ export const PAYMENT_STATUS_META: Record<
 > = {
   unpaid: {
     label: 'À régler',
-    className: 'bg-[#F4EFE9] text-[#6B5B50]',
+    className: 'bg-[#ECEFF7] text-[#5A607F]',
     icon: 'fa-solid fa-clock',
   },
   awaiting_cashier: {
@@ -248,7 +248,7 @@ export const PAYMENT_STATUS_META: Record<
   },
   paid: {
     label: 'Validé Caisse',
-    className: 'bg-[#E8F1F4] text-[#153A47]',
+    className: 'bg-[#E6F6F4] text-[#0A7A70]',
     icon: 'fa-solid fa-circle-check',
   },
 };
@@ -257,9 +257,9 @@ export const USER_ROLE_META: Record<
   string,
   { label: string; icon: string; badgeClass: string }
 > = {
-  admin: { label: 'Administrateur', icon: 'fa-solid fa-shield-halved', badgeClass: 'bg-[#231A14] text-white' },
-  cashier: { label: 'Caissier(ère)', icon: 'fa-solid fa-cash-register', badgeClass: 'bg-[#E8F1F4] text-[#153A47]' },
+  admin: { label: 'Administrateur', icon: 'fa-solid fa-shield-halved', badgeClass: 'bg-[#14162B] text-white' },
+  cashier: { label: 'Caissier(ère)', icon: 'fa-solid fa-cash-register', badgeClass: 'bg-[#E6F6F4] text-[#0A7A70]' },
   kitchen: { label: 'Chef / Cuisine', icon: 'fa-solid fa-fire-burner', badgeClass: 'bg-[#FEF6E4] text-[#9A6700]' },
-  server: { label: 'Serveur(se)', icon: 'fa-solid fa-bell-concierge', badgeClass: 'bg-[#FBF1E8] text-[#A85816]' },
+  server: { label: 'Serveur(se)', icon: 'fa-solid fa-bell-concierge', badgeClass: 'bg-[#EEF0FF] text-[#3437D6]' },
   host: { label: 'Accueil', icon: 'fa-solid fa-door-open', badgeClass: 'bg-[#FCEEF1] text-[#B63249]' },
 };

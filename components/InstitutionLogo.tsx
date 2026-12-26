@@ -35,7 +35,7 @@ export default function InstitutionLogo({
   if (hasValidLogo && logoUrl) {
     return (
       <div
-        className={`${sizeClass} ${roundedClass} overflow-hidden bg-white border border-[#EDE6DE] shrink-0 flex items-center justify-center ${className}`}
+        className={`${sizeClass} ${roundedClass} overflow-hidden bg-white border border-[#E2E5F0] shrink-0 flex items-center justify-center ${className}`}
       >
         <img
           src={logoUrl}
@@ -50,7 +50,7 @@ export default function InstitutionLogo({
 
   return (
     <span
-      className={`${sizeClass} ${roundedClass} bg-[#FBF1E8] border border-[#F0D5BC] text-[#CA6E20] inline-flex items-center justify-center shrink-0 ${className}`}
+      className={`${sizeClass} ${roundedClass} bg-[#EEF0FF] border border-[#CFD2FB] text-[#474AF0] inline-flex items-center justify-center shrink-0 ${className}`}
       aria-label={name}
     >
       <i className={`${FALLBACK_ICON[type] || 'fa-solid fa-store'} text-base`} aria-hidden="true" />

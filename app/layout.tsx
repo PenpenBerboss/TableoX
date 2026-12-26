@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import { Instrument_Sans } from 'next/font/google';
 import '@fortawesome/fontawesome-free/css/all.min.css';
 import './globals.css';
 
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700', '800', '900'],
-  variable: '--font-inter',
+const instrumentSans = Instrument_Sans({
+  subsets: ['latin', 'latin-ext'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-instrument-sans',
   display: 'swap',
 });
 
@@ -45,9 +45,9 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className={inter.variable}>
+    <html lang="fr" className={instrumentSans.variable}>
       <body
-        className="font-sans bg-white text-[#231A14] antialiased selection:bg-[#CA6E20]/20 selection:text-[#964D12]"
+        className="font-sans bg-white text-[#14162B] antialiased selection:bg-[#474AF0]/20 selection:text-[#2B2EC0]"
         suppressHydrationWarning
       >
         {children}
