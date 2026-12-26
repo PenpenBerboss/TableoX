@@ -1500,8 +1500,8 @@ export function buildOrderNotifications(
         ? 'À emporter'
         : `Table ${order.tableId}`;
 
-  const smsBody = `${tenant.name} : Confirmation #${order.id} (${formatAmount(order.total, currency)}) via ${providerLabel}${order.paymentReference ? ` Réf ${order.paymentReference}` : ''}. ${locationLine}. ${statusLine}`;
-  const waBody = `Bonjour ${order.customerName || 'Client'},\nVoici le récapitulatif de votre facture #${order.id} chez ${tenant.name} (${locationLine}) :\n${itemsLines}\n\nTotal : ${formatAmount(order.total, currency)}\nMode : ${providerLabel}${order.paymentReference ? `\nRéf : ${order.paymentReference}` : ''}\n${statusLine}\nContact : +237 692303995\nMerci pour votre confiance !`;
+  const smsBody = `${tenant.name} : Confirmation #${order.id} (${formatMoney(order.total, currency)}) via ${providerLabel}${order.paymentReference ? ` Réf ${order.paymentReference}` : ''}. ${locationLine}. ${statusLine}`;
+  const waBody = `Bonjour ${order.customerName || 'Client'},\nVoici le récapitulatif de votre facture #${order.id} chez ${tenant.name} (${locationLine}) :\n${itemsLines}\n\nTotal : ${formatMoney(order.total, currency)}\nMode : ${providerLabel}${order.paymentReference ? `\nRéf : ${order.paymentReference}` : ''}\n${statusLine}\nContact : +237 692303995\nMerci pour votre confiance !`;
 
   const waUrl = `https://wa.me/${waDigits}?text=${encodeURIComponent(waBody)}`;
   const nowIso = new Date().toISOString();
