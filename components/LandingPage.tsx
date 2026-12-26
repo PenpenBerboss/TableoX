@@ -44,7 +44,7 @@ export default function LandingPage({ onSelectRole }: LandingPageProps) {
   const [onboardingPlan, setOnboardingPlan] = useState<SubscriptionPlan>('pro');
   const [view3DMode, setView3DMode] = useState<'floor' | 'table'>('floor');
   const [demoSeats, setDemoSeats] = useState<number>(4);
-  const [activeSegment, setActiveSegment] = useState<'single' | 'chain' | 'cloud' | 'hotel'>('single');
+  const [activeSegment, setActiveSegment] = useState<'single' | 'wine_cellar' | 'chain' | 'cloud' | 'hotel'>('single');
   const [previewTab, setPreviewTab] = useState<'client' | 'server' | 'kitchen' | 'admin'>('client');
   const [contactForm, setContactForm] = useState({ name: '', establishment: '', phone: '', email: '' });
   const [formError, setFormError] = useState('');
@@ -137,6 +137,18 @@ export default function LandingPage({ onSelectRole }: LandingPageProps) {
       metric: '+38%',
       metricLabel: 'rotation des tables',
       image: '/images/solution_restaurant_dining.jpg',
+    },
+    wine_cellar: {
+      title: 'Caves à vin & Spiritueux',
+      description: 'Présentez vos grands crus, millésimes et whiskies rares avec fiches de dégustation et service à table.',
+      highlights: [
+        'Cartes vins, champagnes & whiskies illustrées',
+        'Service au verre, à la bouteille ou carafage',
+        'Suivi en direct du stock de cave et des salons',
+      ],
+      metric: '100%',
+      metricLabel: 'maîtrise des millésimes',
+      image: '/images/solution_wine_cellar.jpg',
     },
     chain: {
       title: 'Chaînes Multi-sites',
@@ -724,6 +736,7 @@ export default function LandingPage({ onSelectRole }: LandingPageProps) {
             <div className="flex flex-wrap justify-center gap-2.5 mb-10">
               {[
                 { key: 'single', label: 'Restaurants', icon: 'fa-solid fa-utensils' },
+                { key: 'wine_cellar', label: 'Caves à vin', icon: 'fa-solid fa-wine-glass' },
                 { key: 'chain', label: 'Multi-sites', icon: 'fa-solid fa-store' },
                 { key: 'cloud', label: 'Dark Kitchens', icon: 'fa-solid fa-kitchen-set' },
                 { key: 'hotel', label: 'Hôtels', icon: 'fa-solid fa-hotel' },

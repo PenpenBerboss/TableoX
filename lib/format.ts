@@ -140,6 +140,10 @@ export const CATEGORY_META: Record<
   wrap: { label: 'Wraps & Tacos', icon: 'fa-solid fa-bread-slice', ticketType: 'KOT' },
   side: { label: 'Accompagnements', icon: 'fa-solid fa-bowl-food', ticketType: 'KOT' },
   drink: { label: 'Boissons', icon: 'fa-solid fa-martini-glass-citrus', ticketType: 'BOT' },
+  vins: { label: 'Vins & Grands Crus', icon: 'fa-solid fa-wine-glass', ticketType: 'BOT' },
+  champagnes: { label: 'Champagnes', icon: 'fa-solid fa-champagne-glasses', ticketType: 'BOT' },
+  spiritueux: { label: 'Whiskies & Spiritueux', icon: 'fa-solid fa-whiskey-glass', ticketType: 'BOT' },
+  degustation: { label: 'Accords & Mets', icon: 'fa-solid fa-cheese', ticketType: 'KOT' },
   dessert: { label: 'Desserts', icon: 'fa-solid fa-ice-cream', ticketType: 'KOT' },
 };
 

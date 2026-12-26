@@ -51,6 +51,11 @@ const LOCAL_IMAGE_CHOICES = [
   { label: 'Bao Poulet Croustillant', path: '/images/item_bao_poulet.jpg' },
   { label: 'Cocktail Ambré Romarin', path: '/images/item_cocktail_ambre.jpg' },
   { label: 'Panna Cotta Passion', path: '/images/item_panna_cotta.jpg' },
+  { label: 'Vin Rouge Grand Cru Bordeaux', path: '/images/item_wine_red_bordeaux.jpg' },
+  { label: 'Vin Blanc Chablis & Rosé', path: '/images/item_wine_white_chablis.jpg' },
+  { label: 'Champagne Brut Prestige', path: '/images/item_wine_champagne_brut.jpg' },
+  { label: 'Whisky Single Malt 18 Ans', path: '/images/item_whisky_single_malt.jpg' },
+  { label: 'Whisky Réserve Japonaise', path: '/images/item_whisky_reserve.jpg' },
 ];
 
 const CATEGORY_ICON_CHOICES = [
@@ -60,6 +65,11 @@ const CATEGORY_ICON_CHOICES = [
   { label: 'Wrap / Pain', value: 'fa-solid fa-bread-slice' },
   { label: 'Bol / Entrée', value: 'fa-solid fa-bowl-food' },
   { label: 'Boisson / Bar', value: 'fa-solid fa-martini-glass-citrus' },
+  { label: 'Vin / Verre', value: 'fa-solid fa-wine-glass' },
+  { label: 'Cave / Bouteille', value: 'fa-solid fa-wine-bottle' },
+  { label: 'Whisky / Spiritueux', value: 'fa-solid fa-whiskey-glass' },
+  { label: 'Champagne', value: 'fa-solid fa-champagne-glasses' },
+  { label: 'Fromages / Accords', value: 'fa-solid fa-cheese' },
   { label: 'Café / Chaud', value: 'fa-solid fa-mug-hot' },
   { label: 'Dessert', value: 'fa-solid fa-ice-cream' },
   { label: 'Pizza', value: 'fa-solid fa-pizza-slice' },
@@ -111,6 +121,10 @@ export default function Dashboard() {
     stock: '',
     image: LOCAL_IMAGE_CHOICES[0].path,
     ticketType: 'KOT' as 'KOT' | 'BOT',
+    vintage: '',
+    origin: '',
+    servingTemp: '',
+    format: '',
   });
 
   const configuredBadges = useMemo(() => {
@@ -231,6 +245,10 @@ export default function Dashboard() {
         stock: product.stock.toString(),
         image: product.image || LOCAL_IMAGE_CHOICES[0].path,
         ticketType: product.ticketType || (product.category === 'drink' ? 'BOT' : 'KOT'),
+        vintage: product.vintage || '',
+        origin: product.origin || '',
+        servingTemp: product.servingTemp || '',
+        format: product.format || '',
       });
     } else {
       setEditingProduct(null);
@@ -244,6 +262,10 @@ export default function Dashboard() {
         stock: '25',
         image: LOCAL_IMAGE_CHOICES[0].path,
         ticketType: categories[0]?.ticketType || 'KOT',
+        vintage: '',
+        origin: '',
+        servingTemp: '',
+        format: '',
       });
     }
     setIsModalOpen(true);
@@ -302,6 +324,10 @@ export default function Dashboard() {
       stock: Math.max(0, parseInt(formData.stock, 10) || 0),
       image: formData.image.trim() || LOCAL_IMAGE_CHOICES[0].path,
       ticketType: catObj?.ticketType || formData.ticketType,
+      vintage: formData.vintage.trim() || undefined,
+      origin: formData.origin.trim() || undefined,
+      servingTemp: formData.servingTemp.trim() || undefined,
+      format: formData.format.trim() || undefined,
     };
     if (editingProduct) updateProduct({ ...editingProduct, ...payload });
     else addProduct(payload);
@@ -694,6 +720,13 @@ export default function Dashboard() {
                               )}
                             </div>
                             <p className="text-[11px] text-[#5A607F] truncate max-w-xs">{product.description}</p>
+                            {(product.vintage || product.origin || product.servingTemp || product.format) && (
+                              <p className="text-[11px] font-semibold text-[#474AF0] truncate max-w-xs mt-0.5">
+                                {[product.vintage, product.origin, product.servingTemp, product.format]
+                                  .filter(Boolean)
+                                  .join(' · ')}
+                              </p>
+                            )}
                           </div>
                         </div>
                       </td>
@@ -706,7 +739,7 @@ export default function Dashboard() {
                               : 'bg-[#EEF0FF] text-[#3437D6]'
                           }`}
                         >
-                          {product.ticketType === 'BOT' ? 'Bar' : 'Cuisine'}
+                          {product.ticketType === 'BOT' ? 'Bar / Cave' : 'Cuisine'}
                         </span>
                       </td>
                       <td className="py-3 px-4 text-right font-black text-[#14162B] tabular-nums whitespace-nowrap">
@@ -1020,6 +1053,56 @@ export default function Dashboard() {
                 </div>
               </div>
 
+              {/* Détails Cave & Sommelier (optionnel) */}
+              <div className="bg-[#F6F7FC] border border-[#E2E5F0] rounded-2xl p-4 space-y-3">
+                <p className="text-xs font-bold text-[#14162B] flex items-center gap-2">
+                  <i className="fa-solid fa-wine-glass text-[#474AF0]" aria-hidden="true" />
+                  <span>Détails Cave & Sommelier (optionnel)</span>
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-[11px] font-semibold text-[#5A607F] mb-1">Millésime / Âge</label>
+                    <input
+                      type="text"
+                      value={formData.vintage}
+                      onChange={(e) => setFormData({ ...formData, vintage: e.target.value })}
+                      placeholder="Ex : 2018 ou 18 ans"
+                      className="w-full px-3 py-2 rounded-xl bg-white border border-[#CFD2FB] text-xs outline-none focus:border-[#474AF0]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-semibold text-[#5A607F] mb-1">Appellation / Origine</label>
+                    <input
+                      type="text"
+                      value={formData.origin}
+                      onChange={(e) => setFormData({ ...formData, origin: e.target.value })}
+                      placeholder="Ex : Bordeaux, Écosse"
+                      className="w-full px-3 py-2 rounded-xl bg-white border border-[#CFD2FB] text-xs outline-none focus:border-[#474AF0]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-semibold text-[#5A607F] mb-1">Température de service</label>
+                    <input
+                      type="text"
+                      value={formData.servingTemp}
+                      onChange={(e) => setFormData({ ...formData, servingTemp: e.target.value })}
+                      placeholder="Ex : 17 °C ou 8 °C"
+                      className="w-full px-3 py-2 rounded-xl bg-white border border-[#CFD2FB] text-xs outline-none focus:border-[#474AF0]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-semibold text-[#5A607F] mb-1">Contenance / Service</label>
+                    <input
+                      type="text"
+                      value={formData.format}
+                      onChange={(e) => setFormData({ ...formData, format: e.target.value })}
+                      placeholder="Ex : Bouteille 75 cl · Verre 15 cl"
+                      className="w-full px-3 py-2 rounded-xl bg-white border border-[#CFD2FB] text-xs outline-none focus:border-[#474AF0]"
+                    />
+                  </div>
+                </div>
+              </div>
+
               {/* DUAL IMAGE PICKER */}
               <div className="bg-[#F6F7FC] border border-[#E2E5F0] rounded-2xl p-4 space-y-3">
                 <div className="flex items-center justify-between gap-2 flex-wrap">
@@ -1217,7 +1300,7 @@ export default function Dashboard() {
                   <label className="block text-xs font-bold text-[#14162B] mb-1">Station</label>
                   <select value={catForm.ticketType} onChange={(e) => setCatForm({ ...catForm, ticketType: e.target.value as 'KOT' | 'BOT' })} className="w-full px-3 py-2.5 rounded-xl border border-[#CFD2FB] text-sm bg-white outline-none focus:border-[#474AF0]">
                     <option value="KOT">Cuisine (KOT)</option>
-                    <option value="BOT">Bar (BOT)</option>
+                    <option value="BOT">Bar / Cave (BOT)</option>
                   </select>
                 </div>
                 <div>

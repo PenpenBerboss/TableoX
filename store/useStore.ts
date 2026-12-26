@@ -38,6 +38,10 @@ export type Product = {
   image: string;
   ticketType?: 'KOT' | 'BOT';
   course?: CourseGroup;
+  vintage?: string;
+  origin?: string;
+  servingTemp?: string;
+  format?: string;
   options?: ProductOption[];
 };
 
@@ -61,7 +65,7 @@ export type PaymentProvider = 'orange_money' | 'mtn_momo' | 'card' | 'cash';
 
 export type UserRoleKey = 'admin' | 'cashier' | 'kitchen' | 'server' | 'host';
 
-export type TenantType = 'restaurant' | 'hotel_bar' | 'snack' | 'cafe' | 'lounge' | 'canteen';
+export type TenantType = 'restaurant' | 'hotel_bar' | 'snack' | 'cafe' | 'lounge' | 'canteen' | 'wine_cellar';
 
 export type SubscriptionPlan = 'essentiel' | 'pro' | 'entreprise';
 
@@ -759,7 +763,7 @@ export const useStore = create<AppState>((set, get) => ({
     const plan: SubscriptionPlan =
       payload.plan === 'entreprise' || payload.plan === 'essentiel' ? payload.plan : 'pro';
     const type: TenantType =
-      ['restaurant', 'hotel_bar', 'snack', 'cafe', 'lounge', 'canteen'].includes(payload.type)
+      ['restaurant', 'hotel_bar', 'snack', 'cafe', 'lounge', 'canteen', 'wine_cellar'].includes(payload.type)
         ? payload.type
         : 'restaurant';
 

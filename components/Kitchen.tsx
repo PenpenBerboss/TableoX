@@ -290,7 +290,7 @@ export default function Kitchen() {
                 [
                   { id: 'ALL', label: 'Tous', icon: 'fa-solid fa-layer-group' },
                   { id: 'KOT', label: 'Cuisine (KOT)', icon: 'fa-solid fa-utensils' },
-                  { id: 'BOT', label: 'Bar (BOT)', icon: 'fa-solid fa-martini-glass-citrus' },
+                  { id: 'BOT', label: 'Bar / Cave (BOT)', icon: 'fa-solid fa-wine-glass' },
                 ] as const
               ).map((f) => (
                 <button

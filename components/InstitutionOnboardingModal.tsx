@@ -19,6 +19,7 @@ const TENANT_TYPES: Array<{ id: TenantType; label: string; icon: string; desc: s
   { id: 'lounge', label: 'Lounge / Club', icon: 'fa-solid fa-martini-glass-citrus', desc: 'Salons VIP & cocktails' },
   { id: 'cafe', label: 'Café / Salon', icon: 'fa-solid fa-mug-hot', desc: 'Boissons & pâtisseries' },
   { id: 'canteen', label: 'Cantine / Collectivité', icon: 'fa-solid fa-kitchen-set', desc: 'Flux dense KOT/BOT' },
+  { id: 'wine_cellar', label: 'Cave à vin & Spiritueux', icon: 'fa-solid fa-wine-glass', desc: 'Grands crus, whiskies & dégustation' },
 ];
 
 const PLANS: Array<{ id: SubscriptionPlan; name: string; price: number; tagline: string; perks: string[] }> = [
@@ -172,20 +173,25 @@ export default function InstitutionOnboardingModal({
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                   {TENANT_TYPES.map((t) => {
                     const active = form.type === t.id;
+                    const isWide = t.id === 'wine_cellar';
                     return (
                       <button
                         key={t.id}
                         type="button"
                         onClick={() => setForm({ ...form, type: t.id })}
                         className={`p-3 rounded-xl border text-left transition-colors cursor-pointer ${
+                          isWide ? 'col-span-2 sm:col-span-3 flex items-center gap-3.5' : ''
+                        } ${
                           active
                             ? 'bg-[#EEF0FF] border-[#474AF0] text-[#14162B]'
                             : 'bg-white border-[#E2E5F0] text-[#5A607F] hover:border-[#B2B5F8]'
                         }`}
                       >
-                        <i className={`${t.icon} text-sm ${active ? 'text-[#474AF0]' : 'text-[#787E9C]'}`} aria-hidden="true" />
-                        <p className="text-xs font-black mt-1.5">{t.label}</p>
-                        <p className="text-[10px] opacity-80 mt-0.5">{t.desc}</p>
+                        <i className={`${t.icon} text-sm shrink-0 ${active ? 'text-[#474AF0]' : 'text-[#787E9C]'}`} aria-hidden="true" />
+                        <div>
+                          <p className={`text-xs font-black ${isWide ? '' : 'mt-1.5'}`}>{t.label}</p>
+                          <p className="text-[10px] opacity-80 mt-0.5">{t.desc}</p>
+                        </div>
                       </button>
                     );
                   })}

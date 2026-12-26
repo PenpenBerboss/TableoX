@@ -19,6 +19,7 @@ const FALLBACK_ICON: Record<TenantType, string> = {
   lounge: 'fa-solid fa-martini-glass-citrus',
   cafe: 'fa-solid fa-mug-hot',
   canteen: 'fa-solid fa-kitchen-set',
+  wine_cellar: 'fa-solid fa-wine-glass',
 };
 
 export default function InstitutionLogo({

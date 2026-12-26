@@ -1,17 +1,25 @@
 'use client';
 
 import { useEffect } from 'react';
+import dynamic from 'next/dynamic';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { useStore, AppView } from '@/store/useStore';
 import LandingPage from '@/components/LandingPage';
-import ServerInterface from '@/components/ServerInterface';
-import Kitchen from '@/components/Kitchen';
-import CashierInterface from '@/components/CashierInterface';
-import Dashboard from '@/components/Dashboard';
-import ClientTablet from '@/components/ClientTablet';
-import SuperAdminInterface from '@/components/SuperAdminInterface';
 import BrandLogo from '@/components/BrandLogo';
 import InstitutionLogo from '@/components/InstitutionLogo';
+
+const WorkspaceFallback = () => (
+  <div className="h-full min-h-[260px] flex items-center justify-center bg-[#F6F7FC] text-[#474AF0]">
+    <i className="fa-solid fa-spinner fa-spin text-2xl" aria-hidden="true" />
+  </div>
+);
+
+const ServerInterface = dynamic(() => import('@/components/ServerInterface'), { ssr: false, loading: WorkspaceFallback });
+const Kitchen = dynamic(() => import('@/components/Kitchen'), { ssr: false, loading: WorkspaceFallback });
+const CashierInterface = dynamic(() => import('@/components/CashierInterface'), { ssr: false, loading: WorkspaceFallback });
+const Dashboard = dynamic(() => import('@/components/Dashboard'), { ssr: false, loading: WorkspaceFallback });
+const ClientTablet = dynamic(() => import('@/components/ClientTablet'), { ssr: false, loading: WorkspaceFallback });
+const SuperAdminInterface = dynamic(() => import('@/components/SuperAdminInterface'), { ssr: false, loading: WorkspaceFallback });
 
 const ROLE_TABS: Array<{ id: AppView; label: string; icon: string }> = [
   { id: 'client', label: 'Client', icon: 'fa-solid fa-tablet-screen-button' },

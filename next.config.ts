@@ -25,18 +25,24 @@ const nextConfig: NextConfig = {
       }
     ],
   },
-  output: 'standalone',
   transpilePackages: ['motion'],
   experimental: {
     webpackMemoryOptimizations: true,
+    webpackBuildWorker: false,
+    preloadEntriesOnStart: false,
+    cpus: 1,
   },
   webpack: (config, {dev}) => {
     // HMR is disabled in AI Studio via DISABLE_HMR env var.
-    // Do not modifyâfile watching is disabled to prevent flickering during agent edits.
+    // Do not modify—file watching is disabled to prevent flickering during agent edits.
     if (dev && process.env.DISABLE_HMR === 'true') {
       config.watchOptions = {
         ignored: /.*/,
       };
+    }
+    if (!dev) {
+      config.parallelism = 1;
+      config.cache = false;
     }
     return config;
   },

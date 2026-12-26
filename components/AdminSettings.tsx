@@ -10,6 +10,7 @@ import InstitutionLogo from '@/components/InstitutionLogo';
 
 const PRESET_LOGOS = [
   { label: 'Bistro', url: '/images/logos/bistro.jpg' },
+  { label: 'Cave à vin', url: '/images/logos/cave.svg' },
   { label: 'SkyBar', url: '/images/logos/skybar.jpg' },
   { label: 'Snack', url: '/images/logos/snack.jpg' },
 ];

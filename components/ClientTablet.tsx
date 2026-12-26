@@ -67,6 +67,7 @@ export default function ClientTablet() {
     checkinReservation,
     clearCheckinError,
     closeReceipt,
+    switchTenant,
     setUserRole,
   } = useStore();
 
@@ -365,7 +366,7 @@ export default function ClientTablet() {
               <span className="hidden sm:inline">Retour</span>
             </button>
             <BrandLogo size="sm" onClick={() => setUserRole('landing')} />
-            <div className="hidden sm:flex items-center gap-2 pl-2.5 border-l border-[#E2E5F0]">
+            <div className="flex items-center gap-2 pl-2 sm:pl-2.5 sm:border-l border-[#E2E5F0] min-w-0">
               <InstitutionLogo
                 logoUrl={effectiveLogoUrl}
                 name={billingSettings.institutionName}
@@ -373,12 +374,31 @@ export default function ClientTablet() {
                 sizeClass="w-8 h-8"
                 roundedClass="rounded-lg"
               />
-              <span className="text-xs font-black text-[#14162B] truncate max-w-[160px]">
-                {billingSettings.institutionName}
-              </span>
+              {tenants.length > 1 ? (
+                <select
+                  value={activeTenantId}
+                  onChange={(e) => {
+                    switchTenant(e.target.value);
+                    setSelectedCategory('all');
+                    setSelectedZone('Toutes');
+                  }}
+                  aria-label="Changer d'établissement"
+                  className="text-xs font-black text-[#14162B] bg-[#F6F7FC] border border-[#CFD2FB] rounded-lg px-2.5 py-1.5 outline-none focus:border-[#474AF0] max-w-[190px] sm:max-w-[230px] truncate cursor-pointer"
+                >
+                  {tenants.map((t) => (
+                    <option key={t.id} value={t.id}>
+                      {t.name}
+                    </option>
+                  ))}
+                </select>
+              ) : (
+                <span className="text-xs font-black text-[#14162B] truncate max-w-[160px]">
+                  {billingSettings.institutionName}
+                </span>
+              )}
             </div>
           </div>
-          <span className="text-xs sm:text-sm font-bold text-[#5A607F] whitespace-nowrap">
+          <span className="text-xs sm:text-sm font-bold text-[#5A607F] whitespace-nowrap hidden sm:inline">
             Étape 1 / 3 · Emplacement
           </span>
         </header>
@@ -1364,6 +1384,13 @@ export default function ClientTablet() {
                       <h3 className="text-sm font-black text-[#14162B] leading-snug line-clamp-1">
                         {product.name}
                       </h3>
+                      {(product.vintage || product.origin || product.servingTemp || product.format) && (
+                        <p className="text-[11px] font-semibold text-[#474AF0] mt-0.5 truncate">
+                          {[product.vintage, product.origin, product.servingTemp, product.format]
+                            .filter(Boolean)
+                            .join(' · ')}
+                        </p>
+                      )}
                       <p className="text-xs text-[#5A607F] mt-1 line-clamp-2 flex-1">
                         {product.description}
                       </p>
@@ -1596,6 +1623,13 @@ export default function ClientTablet() {
             <div className="p-5 space-y-4 overflow-y-auto flex-1 min-h-0">
               <div>
                 <h3 className="text-xl font-black text-[#14162B]">{optionProduct.name}</h3>
+                {(optionProduct.vintage || optionProduct.origin || optionProduct.servingTemp || optionProduct.format) && (
+                  <p className="text-xs font-semibold text-[#474AF0] mt-1">
+                    {[optionProduct.vintage, optionProduct.origin, optionProduct.servingTemp, optionProduct.format]
+                      .filter(Boolean)
+                      .join(' · ')}
+                  </p>
+                )}
                 <p className="text-xs text-[#5A607F] mt-1">{optionProduct.description}</p>
                 <p className="text-base font-black text-[#474AF0] mt-2 tabular-nums">
                   {formatMoney(optionProduct.price, currency)} · Personne {currentPerson}

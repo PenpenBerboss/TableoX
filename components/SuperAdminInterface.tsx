@@ -28,6 +28,7 @@ const TYPE_LABELS: Record<TenantType, { label: string; icon: string }> = {
   lounge: { label: 'Lounge', icon: 'fa-solid fa-martini-glass-citrus' },
   cafe: { label: 'Café', icon: 'fa-solid fa-mug-hot' },
   canteen: { label: 'Cantine', icon: 'fa-solid fa-kitchen-set' },
+  wine_cellar: { label: 'Cave à vin', icon: 'fa-solid fa-wine-glass' },
 };
 
 const PLAN_STYLE: Record<SubscriptionPlan, string> = {
@@ -109,7 +110,7 @@ export default function SuperAdminInterface() {
             </p>
             <h2 className="text-2xl font-black">Super Administration Multi-Établissements</h2>
             <p className="text-sm text-white/70">
-              Gérez toutes les instances clientes (restaurants, bars d’hôtel, snacks), leurs abonnements et le journal SMS & WhatsApp.
+              Gérez toutes les instances clientes (restaurants, caves à vin, bars d’hôtel, snacks), leurs abonnements et le journal SMS & WhatsApp.
             </p>
           </div>
           <button

@@ -91,6 +91,7 @@ export function digitsOnly(phone: string): string {
 }
 
 export function defaultLogoForType(type: TenantType): string {
+  if (type === 'wine_cellar') return '/images/logos/cave.svg';
   if (type === 'hotel_bar' || type === 'lounge') return '/images/logos/skybar.jpg';
   if (type === 'snack') return '/images/logos/snack.jpg';
   return '/images/logos/bistro.jpg';
@@ -355,6 +356,232 @@ export function buildStarterProducts(type: TenantType, skuPrefix: string): Produ
         course: 'Dessert',
         options: [{ name: 'Chantilly légère', price: 0 }],
       },
+      {
+        id: 'sk9',
+        sku: `${skuPrefix}-V01`,
+        name: 'Saint-Émilion Grand Cru',
+        description: 'Robe grenat profonde, notes de mûre, cacao torréfié et tanins veloutés.',
+        category: 'vins',
+        price: 48000,
+        badge: 'Grand Cru',
+        stock: 14,
+        image: '/images/item_wine_red_bordeaux.jpg',
+        ticketType: 'BOT',
+        course: 'Boisson',
+        vintage: '2018',
+        origin: 'Bordeaux, France',
+        servingTemp: '17 °C',
+        format: 'Bouteille 75 cl',
+        options: [
+          { name: 'Carafage à table (30 min)', price: 0 },
+          { name: 'Deux verres cristal supplémentaires', price: 0 },
+        ],
+      },
+      {
+        id: 'sk10',
+        sku: `${skuPrefix}-V02`,
+        name: 'Champagne Brut Millésimé',
+        description: 'Bulles fines, arômes de brioche toastée, agrumes confits et finale minérale.',
+        category: 'vins',
+        price: 75000,
+        badge: 'Prestige',
+        stock: 10,
+        image: '/images/item_wine_champagne_brut.jpg',
+        ticketType: 'BOT',
+        course: 'Boisson',
+        vintage: '2015',
+        origin: 'Reims, Champagne',
+        servingTemp: '8 °C',
+        format: 'Bouteille 75 cl',
+        options: [
+          { name: 'Seau à glace cristal', price: 0 },
+          { name: 'Magnum 1,5 L', price: 70000 },
+        ],
+      },
+      {
+        id: 'sk11',
+        sku: `${skuPrefix}-W01`,
+        name: 'Single Malt 18 Ans Speyside',
+        description: 'Vieilli en fûts de chêne et de xérès, notes de miel, tourbe douce et vanille.',
+        category: 'vins',
+        price: 16000,
+        badge: '18 ans d’âge',
+        stock: 22,
+        image: '/images/item_whisky_single_malt.jpg',
+        ticketType: 'BOT',
+        course: 'Boisson',
+        vintage: '18 ans',
+        origin: 'Écosse · Speyside',
+        servingTemp: '18 °C',
+        format: 'Verre 5 cl · Flacon 70 cl',
+        options: [
+          { name: 'Sphère de glace claire', price: 0 },
+          { name: 'Bouteille complète 70 cl', price: 104000 },
+        ],
+      },
+    ];
+  }
+
+  if (type === 'wine_cellar') {
+    return [
+      {
+        id: 'cv1',
+        sku: `${skuPrefix}-V01`,
+        name: 'Château Saint-Émilion Grand Cru',
+        description: 'Robe rubis intense, arômes de fruits noirs confiturés, cèdre et longue finale soyeuse.',
+        category: 'vins',
+        price: 48000,
+        badge: 'Grand Cru',
+        stock: 16,
+        image: '/images/item_wine_red_bordeaux.jpg',
+        ticketType: 'BOT',
+        course: 'Boisson',
+        vintage: '2018',
+        origin: 'Bordeaux, France',
+        servingTemp: '17 °C',
+        format: 'Bouteille 75 cl',
+        options: [
+          { name: 'Carafage en cristal à table', price: 0 },
+          { name: 'Coffret bois cadeau cave', price: 3500 },
+        ],
+      },
+      {
+        id: 'cv2',
+        sku: `${skuPrefix}-V02`,
+        name: 'Dégustation Médoc Réserve (Au verre)',
+        description: 'Service précis au verre sous atmosphère contrôlée, tanins fins et notes épicées.',
+        category: 'vins',
+        price: 9500,
+        badge: 'Au verre',
+        stock: 32,
+        image: '/images/item_wine_red_bordeaux.jpg',
+        ticketType: 'BOT',
+        course: 'Boisson',
+        vintage: '2020',
+        origin: 'Médoc, Bordeaux',
+        servingTemp: '16 °C',
+        format: 'Verre 15 cl',
+        options: [
+          { name: 'Passage en bouteille 75 cl', price: 34500 },
+          { name: 'Double verre dégustation', price: 8500 },
+        ],
+      },
+      {
+        id: 'cv3',
+        sku: `${skuPrefix}-V03`,
+        name: 'Chablis Premier Cru Blanc',
+        description: 'Finesse minérale, fleurs blanches, agrumes vifs et grande fraîcheur en bouche.',
+        category: 'vins',
+        price: 36000,
+        badge: 'Sélection',
+        stock: 18,
+        image: '/images/item_wine_white_chablis.jpg',
+        ticketType: 'BOT',
+        course: 'Boisson',
+        vintage: '2021',
+        origin: 'Bourgogne, France',
+        servingTemp: '10 °C',
+        format: 'Bouteille 75 cl',
+        options: [
+          { name: 'Seau glacé à table', price: 0 },
+          { name: 'Verre de dégustation supplémentaire', price: 0 },
+        ],
+      },
+      {
+        id: 'cv4',
+        sku: `${skuPrefix}-CH1`,
+        name: 'Champagne Brut Millésimé',
+        description: 'Cuvée de prestige aux bulles fines, notes de poire fraîche, brioche dorée et noisette.',
+        category: 'champagnes',
+        price: 75000,
+        originalPrice: 82000,
+        badge: 'Prestige',
+        stock: 12,
+        image: '/images/item_wine_champagne_brut.jpg',
+        ticketType: 'BOT',
+        course: 'Boisson',
+        vintage: '2015',
+        origin: 'Reims, Champagne',
+        servingTemp: '8 °C',
+        format: 'Bouteille 75 cl',
+        options: [
+          { name: 'Service en seau argenté', price: 0 },
+          { name: 'Magnum 1,5 L', price: 70000 },
+        ],
+      },
+      {
+        id: 'cv5',
+        sku: `${skuPrefix}-W01`,
+        name: 'Highland Single Malt 18 Ans',
+        description: 'Élevage en fûts de xérès Oloroso, notes de figue sèche, cacao et fumée délicate.',
+        category: 'spiritueux',
+        price: 16000,
+        badge: 'Single Malt',
+        stock: 20,
+        image: '/images/item_whisky_single_malt.jpg',
+        ticketType: 'BOT',
+        course: 'Boisson',
+        vintage: '18 ans',
+        origin: 'Écosse · Speyside',
+        servingTemp: '18 °C',
+        format: 'Verre 5 cl · Flacon 70 cl',
+        options: [
+          { name: 'Sphère de glace claire', price: 0 },
+          { name: 'Pierres à whisky granit', price: 0 },
+          { name: 'Flacon complet 70 cl', price: 104000 },
+        ],
+      },
+      {
+        id: 'cv6',
+        sku: `${skuPrefix}-W02`,
+        name: 'Pure Malt Réserve Japonaise',
+        description: 'Assemblage rare vieilli en fûts de Mizunara, arômes de bois de santal, miel et poire.',
+        category: 'spiritueux',
+        price: 19500,
+        badge: 'Rareté',
+        stock: 9,
+        image: '/images/item_whisky_reserve.jpg',
+        ticketType: 'BOT',
+        course: 'Boisson',
+        vintage: '12 ans',
+        origin: 'Kyoto, Japon',
+        servingTemp: '18 °C',
+        format: 'Verre 5 cl · Flacon 70 cl',
+        options: [
+          { name: 'Carafe d’eau de source pure', price: 0 },
+          { name: 'Bouteille scellée 70 cl', price: 125000 },
+        ],
+      },
+      {
+        id: 'cv7',
+        sku: `${skuPrefix}-M01`,
+        name: 'Côtes d’Agneau aux Herbes',
+        description: 'Accord recommandé avec nos Bordeaux : grillées minute au romarin et thym citron.',
+        category: 'degustation',
+        price: 9500,
+        badge: 'Accord Vin Rouge',
+        stock: 14,
+        image: '/images/item_cotes_agneau.jpg',
+        ticketType: 'KOT',
+        course: 'Entrée',
+        format: 'Assiette dégustation',
+        options: [{ name: 'Cuisson rosée', price: 0 }, { name: 'Cuisson à point', price: 0 }],
+      },
+      {
+        id: 'cv8',
+        sku: `${skuPrefix}-M02`,
+        name: 'Saumon Frais & Avocat Sésame',
+        description: 'Accord idéal Chablis & Champagne : dés de saumon frais marinés aux agrumes.',
+        category: 'degustation',
+        price: 8500,
+        badge: 'Accord Blanc',
+        stock: 16,
+        image: '/images/item_poke_saumon.jpg',
+        ticketType: 'KOT',
+        course: 'Entrée',
+        format: 'Assiette dégustation',
+        options: [{ name: 'Zeste de yuzu', price: 500 }],
+      },
     ];
   }
 
@@ -467,36 +694,47 @@ export function createTenantInstance(params: {
   const slug = slugify(params.name);
 
   const categories: ServiceCategory[] =
-    params.type === 'hotel_bar' || params.type === 'lounge'
+    params.type === 'wine_cellar'
       ? [
-          { id: 'cocktails', label: 'Cocktails & Bar', icon: 'fa-solid fa-martini-glass-citrus', ticketType: 'BOT' },
-          { id: 'tapas', label: 'Tapas & Grill', icon: 'fa-solid fa-fire-flame-curved', ticketType: 'KOT' },
-          { id: 'planches', label: 'Planches & Plats', icon: 'fa-solid fa-utensils', ticketType: 'KOT' },
-          { id: 'desserts', label: 'Desserts', icon: 'fa-solid fa-ice-cream', ticketType: 'KOT' },
+          { id: 'vins', label: 'Vins & Grands Crus', icon: 'fa-solid fa-wine-glass', ticketType: 'BOT' },
+          { id: 'champagnes', label: 'Champagnes', icon: 'fa-solid fa-champagne-glasses', ticketType: 'BOT' },
+          { id: 'spiritueux', label: 'Whiskies & Spiritueux', icon: 'fa-solid fa-whiskey-glass', ticketType: 'BOT' },
+          { id: 'degustation', label: 'Accords & Mets', icon: 'fa-solid fa-cheese', ticketType: 'KOT' },
         ]
-      : params.type === 'snack'
+      : params.type === 'hotel_bar' || params.type === 'lounge'
         ? [
-            { id: 'burger', label: 'Burgers', icon: 'fa-solid fa-burger', ticketType: 'KOT' },
-            { id: 'wrap', label: 'Wraps & Tacos', icon: 'fa-solid fa-bread-slice', ticketType: 'KOT' },
-            { id: 'side', label: 'Accompagnements', icon: 'fa-solid fa-bowl-food', ticketType: 'KOT' },
-            { id: 'drink', label: 'Boissons', icon: 'fa-solid fa-mug-hot', ticketType: 'BOT' },
+            { id: 'cocktails', label: 'Cocktails & Bar', icon: 'fa-solid fa-martini-glass-citrus', ticketType: 'BOT' },
+            { id: 'vins', label: 'Vins & Spiritueux', icon: 'fa-solid fa-wine-glass', ticketType: 'BOT' },
+            { id: 'tapas', label: 'Tapas & Grill', icon: 'fa-solid fa-fire-flame-curved', ticketType: 'KOT' },
+            { id: 'planches', label: 'Planches & Plats', icon: 'fa-solid fa-utensils', ticketType: 'KOT' },
+            { id: 'desserts', label: 'Desserts', icon: 'fa-solid fa-ice-cream', ticketType: 'KOT' },
           ]
-        : [
-            { id: 'grillades', label: 'Grillades', icon: 'fa-solid fa-fire-flame-curved', ticketType: 'KOT' },
-            { id: 'burger', label: 'Burgers', icon: 'fa-solid fa-burger', ticketType: 'KOT' },
-            { id: 'wrap', label: 'Wraps & Tacos', icon: 'fa-solid fa-bread-slice', ticketType: 'KOT' },
-            { id: 'side', label: 'Accompagnements', icon: 'fa-solid fa-bowl-food', ticketType: 'KOT' },
-            { id: 'drink', label: 'Boissons', icon: 'fa-solid fa-martini-glass-citrus', ticketType: 'BOT' },
-            { id: 'dessert', label: 'Desserts', icon: 'fa-solid fa-ice-cream', ticketType: 'KOT' },
-          ];
+        : params.type === 'snack'
+          ? [
+              { id: 'burger', label: 'Burgers', icon: 'fa-solid fa-burger', ticketType: 'KOT' },
+              { id: 'wrap', label: 'Wraps & Tacos', icon: 'fa-solid fa-bread-slice', ticketType: 'KOT' },
+              { id: 'side', label: 'Accompagnements', icon: 'fa-solid fa-bowl-food', ticketType: 'KOT' },
+              { id: 'drink', label: 'Boissons', icon: 'fa-solid fa-mug-hot', ticketType: 'BOT' },
+            ]
+          : [
+              { id: 'grillades', label: 'Grillades', icon: 'fa-solid fa-fire-flame-curved', ticketType: 'KOT' },
+              { id: 'burger', label: 'Burgers', icon: 'fa-solid fa-burger', ticketType: 'KOT' },
+              { id: 'wrap', label: 'Wraps & Tacos', icon: 'fa-solid fa-bread-slice', ticketType: 'KOT' },
+              { id: 'side', label: 'Accompagnements', icon: 'fa-solid fa-bowl-food', ticketType: 'KOT' },
+              { id: 'drink', label: 'Boissons', icon: 'fa-solid fa-martini-glass-citrus', ticketType: 'BOT' },
+              { id: 'vins', label: 'Vins & Spiritueux', icon: 'fa-solid fa-wine-glass', ticketType: 'BOT' },
+              { id: 'dessert', label: 'Desserts', icon: 'fa-solid fa-ice-cream', ticketType: 'KOT' },
+            ];
 
   const desiredTables = params.tableCount || (params.type === 'snack' ? 6 : 8);
   const zones =
-    params.type === 'hotel_bar'
-      ? ['Rooftop', 'Lounge VIP', 'Bar Comptoir']
-      : params.type === 'snack'
-        ? ['Comptoir', 'Terrasse']
-        : ['Salle principale', 'Terrasse', 'Salon VIP'];
+    params.type === 'wine_cellar'
+      ? ['Cave Privée', 'Salon Dégustation', 'Bar Comptoir']
+      : params.type === 'hotel_bar' || params.type === 'lounge'
+        ? ['Rooftop', 'Lounge VIP', 'Bar Comptoir']
+        : params.type === 'snack'
+          ? ['Comptoir', 'Terrasse']
+          : ['Salle principale', 'Terrasse', 'Salon VIP'];
 
   const tables: RestaurantTable[] = Array.from({ length: desiredTables }, (_, idx) => ({
     id: `T${idx + 1}`,
@@ -673,6 +911,7 @@ export function buildSeedLocalState(): LocalDbState {
       { id: 'wrap', label: 'Wraps & Tacos', icon: 'fa-solid fa-bread-slice', ticketType: 'KOT' },
       { id: 'side', label: 'Accompagnements', icon: 'fa-solid fa-bowl-food', ticketType: 'KOT' },
       { id: 'drink', label: 'Boissons', icon: 'fa-solid fa-martini-glass-citrus', ticketType: 'BOT' },
+      { id: 'vins', label: 'Vins & Spiritueux', icon: 'fa-solid fa-wine-glass', ticketType: 'BOT' },
       { id: 'dessert', label: 'Desserts', icon: 'fa-solid fa-ice-cream', ticketType: 'KOT' },
     ],
     servers: [
@@ -1006,6 +1245,84 @@ export function buildSeedLocalState(): LocalDbState {
         ticketType: 'KOT',
         course: 'Dessert',
         options: [{ name: 'À partager (2 cuillères)', price: 0 }],
+      },
+      {
+        id: 'p19',
+        sku: 'TB-V01',
+        name: 'Saint-Émilion Grand Cru (75 cl)',
+        description: 'Vin rouge charnu et soyeux aux notes de cassis, mûre et chêne toasté.',
+        category: 'vins',
+        price: 38000,
+        badge: 'Cave',
+        stock: 14,
+        image: '/images/item_wine_red_bordeaux.jpg',
+        ticketType: 'BOT',
+        course: 'Boisson',
+        vintage: '2018',
+        origin: 'Bordeaux, France',
+        servingTemp: '17 °C',
+        format: 'Bouteille 75 cl',
+        options: [
+          { name: 'Carafage à table (30 min)', price: 0 },
+          { name: 'Second verre cristal', price: 0 },
+        ],
+      },
+      {
+        id: 'p20',
+        sku: 'TB-V02',
+        name: 'Chablis Premier Cru Blanc',
+        description: 'Vin blanc vif et minéral aux arômes de citron confit et fleurs blanches.',
+        category: 'vins',
+        price: 29000,
+        badge: 'Sélection',
+        stock: 11,
+        image: '/images/item_wine_white_chablis.jpg',
+        ticketType: 'BOT',
+        course: 'Boisson',
+        vintage: '2021',
+        origin: 'Bourgogne, France',
+        servingTemp: '10 °C',
+        format: 'Bouteille 75 cl',
+        options: [{ name: 'Seau à glace à table', price: 0 }],
+      },
+      {
+        id: 'p21',
+        sku: 'TB-V03',
+        name: 'Champagne Brut Prestige',
+        description: 'Effervescence fine, notes de poire fraîche et brioche dorée pour vos célébrations.',
+        category: 'vins',
+        price: 65000,
+        badge: 'Célébration',
+        stock: 9,
+        image: '/images/item_wine_champagne_brut.jpg',
+        ticketType: 'BOT',
+        course: 'Boisson',
+        vintage: '2016',
+        origin: 'Reims, Champagne',
+        servingTemp: '8 °C',
+        format: 'Bouteille 75 cl',
+        options: [{ name: 'Seau glacé à table', price: 0 }],
+      },
+      {
+        id: 'p22',
+        sku: 'TB-V04',
+        name: 'Single Malt 18 Ans (Au verre)',
+        description: 'Whisky écossais ambré vieilli en fûts de chêne, notes de miel et fumée douce.',
+        category: 'vins',
+        price: 12500,
+        badge: '18 ans',
+        stock: 18,
+        image: '/images/item_whisky_single_malt.jpg',
+        ticketType: 'BOT',
+        course: 'Boisson',
+        vintage: '18 ans',
+        origin: 'Écosse · Speyside',
+        servingTemp: '18 °C',
+        format: 'Verre 5 cl · Bouteille 70 cl',
+        options: [
+          { name: 'Sphère de glace claire', price: 0 },
+          { name: 'Bouteille entière 70 cl', price: 82500 },
+        ],
       },
     ],
     orders: [
@@ -1365,14 +1682,220 @@ export function buildSeedLocalState(): LocalDbState {
     },
   ];
 
+  const cave = createTenantInstance({
+    id: 'tenant-cave',
+    name: 'La Réserve des Grands Crus',
+    type: 'wine_cellar',
+    city: 'Douala',
+    country: 'Cameroun',
+    ownerName: 'Henri-Paul Mbarga',
+    ownerEmail: 'sommelier@reserve-grandscrus.cm',
+    ownerPhone: '+237 698 40 55 10',
+    plan: 'entreprise',
+    prefix: 'RC',
+    currency: 'FCFA',
+    paymentMethodLast: 'Carte bancaire',
+    tableCount: 8,
+    logoUrl: '/images/logos/cave.svg',
+  });
+  cave.createdAt = new Date(Date.now() - 1000 * 60 * 60 * 24 * 12).toISOString();
+  cave.billingSettings.tagline = 'Cave à vin, grands crus & whiskies rares en dégustation privée';
+  cave.billingSettings.address = 'Rue Joss, Bonanjo, Douala, Cameroun';
+  cave.billingSettings.nextInvoiceNumber = 3015;
+  cave.servers = [
+    {
+      id: `${cave.id}-s1`,
+      name: 'Henri-Paul Mbarga',
+      email: 'sommelier@reserve-grandscrus.cm',
+      phone: '+237 698 40 55 10',
+      role: 'Chef Sommelier',
+      roleKey: 'admin',
+      zone: 'Cave Privée',
+      available: true,
+      active: true,
+      avatarInitials: 'HM',
+    },
+    {
+      id: `${cave.id}-s2`,
+      name: 'Claire Atangana',
+      email: 'degustation@reserve-grandscrus.cm',
+      phone: '+237 698 40 55 11',
+      role: 'Sommelière de salle',
+      roleKey: 'server',
+      zone: 'Salon Dégustation',
+      available: true,
+      active: true,
+      avatarInitials: 'CA',
+    },
+    {
+      id: `${cave.id}-s3`,
+      name: 'Marc-Antoine K.',
+      email: 'caviste@reserve-grandscrus.cm',
+      phone: '+237 698 40 55 12',
+      role: 'Caviste & Service Bar',
+      roleKey: 'kitchen',
+      zone: 'Bar Comptoir',
+      available: true,
+      active: true,
+      avatarInitials: 'MK',
+    },
+    {
+      id: `${cave.id}-s4`,
+      name: 'Nadine Caisse',
+      email: 'caisse@reserve-grandscrus.cm',
+      phone: '+237 698 40 55 13',
+      role: 'Caissière',
+      roleKey: 'cashier',
+      zone: 'Caisse',
+      available: true,
+      active: true,
+      avatarInitials: 'NC',
+    },
+  ];
+  cave.tables[0].status = 'occupied';
+  cave.tables[2].status = 'reserved';
+  cave.reservations = [
+    {
+      id: 'res-cave-1',
+      code: 'RC-5504',
+      customerName: 'M. & Mme. Biya-Ngo',
+      customerPhone: '+237 691 77 88 22',
+      customerEmail: 'degustation.vip@email.cm',
+      date: today,
+      time: '19:30',
+      guestCount: 4,
+      tableId: 'T3',
+      zone: 'Cave Privée',
+      notes: 'Dégustation Saint-Émilion 2018 & Single Malt 18 ans.',
+      status: 'confirmed',
+      createdAt: new Date(Date.now() - 1000 * 60 * 90).toISOString(),
+    },
+  ];
+  cave.orders = [
+    {
+      id: 'RC-3011',
+      tableId: 'T1',
+      zone: 'Cave Privée',
+      guestCount: 3,
+      customerName: 'Cercle Bonanjo',
+      customerPhone: '+237 699 22 44 88',
+      remarks: 'Carafage à table souhaité pour le Saint-Émilion.',
+      assignedServerId: `${cave.id}-s2`,
+      assignedServerName: 'Claire Atangana',
+      items: [
+        { productId: 'cv1', name: 'Château Saint-Émilion Grand Cru', price: 48000, quantity: 1, image: '/images/item_wine_red_bordeaux.jpg', ticketType: 'BOT', course: 'Boisson', selectedOptions: [{ name: 'Carafage en cristal à table', price: 0 }] },
+        { productId: 'cv7', name: 'Côtes d’Agneau aux Herbes', price: 9500, quantity: 2, image: '/images/item_cotes_agneau.jpg', ticketType: 'KOT', course: 'Entrée' },
+      ],
+      subtotal: 67000,
+      discount: 0,
+      serviceCharge: 0,
+      tax: Math.round(67000 - 67000 / 1.1925),
+      total: 67000,
+      status: 'preparing',
+      paymentMethod: 'card',
+      paymentProvider: 'card',
+      paymentStatus: 'unpaid',
+      orderType: 'dine_in',
+      createdAt: new Date(Date.now() - 1000 * 60 * 11).toISOString(),
+    },
+    {
+      id: 'RC-3012',
+      tableId: 'T4',
+      zone: 'Salon Dégustation',
+      guestCount: 2,
+      customerName: 'M. Kouamé',
+      customerPhone: '+237 677 10 90 30',
+      assignedServerId: `${cave.id}-s2`,
+      assignedServerName: 'Claire Atangana',
+      items: [
+        { productId: 'cv6', name: 'Pure Malt Réserve Japonaise', price: 19500, quantity: 2, image: '/images/item_whisky_reserve.jpg', ticketType: 'BOT', course: 'Boisson' },
+      ],
+      subtotal: 39000,
+      discount: 0,
+      serviceCharge: 0,
+      tax: Math.round(39000 - 39000 / 1.1925),
+      total: 39000,
+      status: 'served',
+      paymentMethod: 'mobile',
+      paymentProvider: 'orange_money',
+      paymentReference: 'OM-618204',
+      paymentStatus: 'paid',
+      cashierValidatedAt: new Date(Date.now() - 1000 * 60 * 24).toISOString(),
+      cashierName: 'Nadine Caisse',
+      orderType: 'dine_in',
+      createdAt: new Date(Date.now() - 1000 * 60 * 52).toISOString(),
+      finishedAt: new Date(Date.now() - 1000 * 60 * 44).toISOString(),
+      servedAt: new Date(Date.now() - 1000 * 60 * 30).toISOString(),
+    },
+  ];
+
   return {
     tenants: {
       [bistro.id]: bistro,
+      [cave.id]: cave,
       [skybar.id]: skybar,
       [snack.id]: snack,
     },
     notifications,
   };
+}
+
+function migrateLocalWineCellarData(parsed: LocalDbState): LocalDbState {
+  const seed = buildSeedLocalState();
+  const tenants = { ...parsed.tenants };
+  let notifications = Array.isArray(parsed.notifications) ? [...parsed.notifications] : [];
+  let changed = false;
+
+  if (!tenants['tenant-cave'] && seed.tenants['tenant-cave']) {
+    tenants['tenant-cave'] = seed.tenants['tenant-cave'];
+    changed = true;
+  }
+
+  const bistro = tenants['tenant-bistro'];
+  const seedBistro = seed.tenants['tenant-bistro'];
+  if (bistro && seedBistro) {
+    if (!bistro.categories.some((c) => c.id === 'vins')) {
+      bistro.categories = [
+        ...bistro.categories.slice(0, -1),
+        { id: 'vins', label: 'Vins & Spiritueux', icon: 'fa-solid fa-wine-glass', ticketType: 'BOT' },
+        ...bistro.categories.slice(-1),
+      ];
+      changed = true;
+    }
+    const existingIds = new Set(bistro.products.map((p) => p.id));
+    const missingWines = seedBistro.products.filter(
+      (p) => p.category === 'vins' && !existingIds.has(p.id)
+    );
+    if (missingWines.length > 0) {
+      bistro.products = [...bistro.products, ...missingWines];
+      changed = true;
+    }
+  }
+
+  const skybar = tenants['tenant-skybar'];
+  const seedSkybar = seed.tenants['tenant-skybar'];
+  if (skybar && seedSkybar) {
+    if (!skybar.categories.some((c) => c.id === 'vins')) {
+      skybar.categories = [
+        ...skybar.categories.slice(0, 1),
+        { id: 'vins', label: 'Vins & Spiritueux', icon: 'fa-solid fa-wine-glass', ticketType: 'BOT' },
+        ...skybar.categories.slice(1),
+      ];
+      changed = true;
+    }
+    const existingSkIds = new Set(skybar.products.map((p) => p.id));
+    const missingSkWines = seedSkybar.products.filter(
+      (p) => p.category === 'vins' && !existingSkIds.has(p.id)
+    );
+    if (missingSkWines.length > 0) {
+      skybar.products = [...skybar.products, ...missingSkWines];
+      changed = true;
+    }
+  }
+
+  const nextState = { tenants, notifications };
+  if (changed) saveLocalState(nextState);
+  return nextState;
 }
 
 export function loadLocalState(): LocalDbState {
@@ -1384,10 +1907,7 @@ export function loadLocalState(): LocalDbState {
     if (raw) {
       const parsed = JSON.parse(raw) as LocalDbState;
       if (parsed && parsed.tenants && Object.keys(parsed.tenants).length > 0) {
-        return {
-          tenants: parsed.tenants,
-          notifications: Array.isArray(parsed.notifications) ? parsed.notifications : [],
-        };
+        return migrateLocalWineCellarData(parsed);
       }
     }
   } catch {
