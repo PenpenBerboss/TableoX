@@ -2961,6 +2961,12 @@ app.prepare().then(() => {
       tenant: {
         id: activeTenant.id,
         name: activeTenant.name,
+        legalName: activeTenant.billingSettings.legalName || activeTenant.name,
+        tagline: activeTenant.billingSettings.tagline || '',
+        address: activeTenant.billingSettings.address || `${activeTenant.city}, ${activeTenant.country}`,
+        email: activeTenant.billingSettings.email || activeTenant.ownerEmail,
+        taxId: activeTenant.billingSettings.taxId || '',
+        receiptFooter: activeTenant.billingSettings.receiptFooter || '',
         city: activeTenant.city,
         country: activeTenant.country,
         phone: activeTenant.billingSettings.phone || activeTenant.ownerPhone,
@@ -2972,6 +2978,8 @@ app.prepare().then(() => {
       },
       categories: activeTenant.categories,
       tables: activeTenant.tables,
+      servers: activeTenant.servers,
+      reservations: activeTenant.reservations.slice(0, 30),
       products: activeTenant.products,
       orders: activeTenant.orders.slice(0, 40),
     });
@@ -3011,6 +3019,8 @@ app.prepare().then(() => {
       name: string;
       price: number;
       quantity: number;
+      image: string;
+      course: string;
       ticketType: 'KOT' | 'BOT';
     }> = [];
 
@@ -3026,6 +3036,8 @@ app.prepare().then(() => {
         name: product.name,
         price: Number(product.price) || 0,
         quantity: qty,
+        image: product.image || '',
+        course: product.course || 'Plat principal',
         ticketType: product.ticketType === 'BOT' ? 'BOT' : 'KOT',
       });
     }
@@ -3044,19 +3056,34 @@ app.prepare().then(() => {
       : 0;
     const total = vatIncluded ? Math.round(rawSubtotal) : Math.round(rawSubtotal + vatAmount);
     const notes = typeof body.notes === 'string' ? body.notes.slice(0, 240).trim() : '';
+    const customerName = typeof body.customerName === 'string' ? body.customerName.slice(0, 80).trim() : '';
+    const allowedMethods = ['mobile', 'cash', 'card'];
+    const rawMethod = typeof body.paymentMethod === 'string' ? body.paymentMethod : 'cash';
+    const paymentMethod = allowedMethods.includes(rawMethod) ? rawMethod : 'cash';
+    const allowedProviders = ['orange_money', 'mtn_momo', 'cash', 'card'];
+    const rawProvider = typeof body.paymentProvider === 'string' ? body.paymentProvider : paymentMethod;
+    const paymentProvider = allowedProviders.includes(rawProvider) ? rawProvider : (paymentMethod === 'mobile' ? 'orange_money' : paymentMethod);
 
     const id = `${tenant.billingSettings.invoicePrefix}-${tenant.billingSettings.nextInvoiceNumber++}`;
     const newOrder = {
       id,
       orderType,
       tableId: orderType === 'dine_in' && table ? table.id : 'COMPTOIR',
+      zone: orderType === 'dine_in' && table ? table.zone : 'Comptoir',
       guestCount,
+      customerName: customerName || undefined,
+      remarks: notes,
       notes,
       items: validatedItems,
       subtotal: Math.round(rawSubtotal),
+      discount: 0,
+      serviceCharge: 0,
+      tax: vatAmount,
       vatAmount,
       total,
       status: 'pending',
+      paymentMethod,
+      paymentProvider,
       paymentStatus: 'unpaid',
       assignedServerId: null,
       assignedServerName: null,
@@ -3160,6 +3187,125 @@ app.prepare().then(() => {
     io.to(tenant.id).emit('order_updated', order);
     saveAll();
     res.json({ order });
+  });
+
+  server.post('/api/legacy/orders/:orderId/payment', (req, res) => {
+    const body = (req.body || {}) as Record<string, unknown>;
+    const tenantId = typeof body.tenantId === 'string' ? body.tenantId : '';
+    const tenantList: TenantInstance[] = Object.values(tenants);
+    const tenant: TenantInstance | undefined =
+      (tenantId && tenants[tenantId]) ||
+      tenants['tenant-bistro'] ||
+      tenantList[0];
+
+    if (!tenant) {
+      res.status(404).json({ error: 'Établissement introuvable.' });
+      return;
+    }
+
+    const order = tenant.orders.find((o) => o.id === req.params.orderId);
+    if (!order) {
+      res.status(404).json({ error: 'Commande introuvable.' });
+      return;
+    }
+
+    const allowedProviders = ['orange_money', 'mtn_momo', 'cash', 'card'];
+    const rawProvider = typeof body.provider === 'string' ? body.provider : (order.paymentProvider || 'cash');
+    const provider = allowedProviders.includes(rawProvider) ? rawProvider : 'cash';
+    order.paymentProvider = provider;
+    order.paymentMethod = provider === 'orange_money' || provider === 'mtn_momo' ? 'mobile' : provider;
+    order.paymentStatus = 'paid';
+    order.cashierValidatedAt = new Date().toISOString();
+    order.cashierName = typeof body.cashierName === 'string' && body.cashierName.trim()
+      ? body.cashierName.trim().slice(0, 60)
+      : 'Caisse Lite';
+    order.paymentReference = order.paymentReference || `${provider.toUpperCase().slice(0, 4)}-${Math.floor(100000 + Math.random() * 899999)}`;
+
+    if (order.status === 'served' && order.tableId) {
+      const stillActive = tenant.orders.some(
+        (o) => o.tableId === order.tableId && o.status !== 'served'
+      );
+      if (!stillActive) {
+        const table = tenant.tables.find((t: RestaurantTable) => t.id === order.tableId);
+        if (table && (table.status === 'occupied' || table.status === 'billing')) {
+          table.status = 'vacant';
+          io.to(tenant.id).emit('tables_updated', tenant.tables);
+        }
+      }
+    }
+
+    io.to(tenant.id).emit('order_updated', order);
+    broadcastTenants();
+    pushEvent(tenant, {
+      type: 'payment_validated',
+      title: `Paiement validé · #${order.id}`,
+      message: `${order.total} ${tenant.billingSettings.currency} encaissé (${provider}) sur ${order.tableId}.`,
+      targetRoles: ['cashier', 'server', 'admin', 'client'],
+      orderId: order.id,
+      tableId: order.tableId,
+    });
+
+    res.json({ order });
+  });
+
+  server.post('/api/legacy/reservations', (req, res) => {
+    const body = (req.body || {}) as Record<string, unknown>;
+    const tenantId = typeof body.tenantId === 'string' ? body.tenantId : '';
+    const tenantList: TenantInstance[] = Object.values(tenants);
+    const tenant: TenantInstance | undefined =
+      (tenantId && tenants[tenantId]) ||
+      tenants['tenant-bistro'] ||
+      tenantList[0];
+
+    if (!tenant) {
+      res.status(404).json({ error: 'Établissement introuvable.' });
+      return;
+    }
+
+    const customerName = typeof body.customerName === 'string' ? body.customerName.trim().slice(0, 80) : '';
+    const customerPhone = typeof body.customerPhone === 'string' ? body.customerPhone.trim().slice(0, 30) : '';
+    if (!customerName || !customerPhone) {
+      res.status(400).json({ error: 'Nom et téléphone requis.' });
+      return;
+    }
+
+    const rawTableId = typeof body.tableId === 'string' ? body.tableId.trim() : '';
+    const table = tenant.tables.find((t: RestaurantTable) => t.id === rawTableId) || tenant.tables.find((t: RestaurantTable) => t.status === 'vacant') || tenant.tables[0];
+    const guestCount = Math.min(20, Math.max(1, Math.floor(Number(body.guestCount) || 2)));
+    const date = typeof body.date === 'string' && body.date.trim() ? body.date.trim().slice(0, 20) : new Date().toISOString().slice(0, 10);
+    const time = typeof body.time === 'string' && body.time.trim() ? body.time.trim().slice(0, 10) : '20:00';
+    const reservation: Reservation = {
+      id: `res-${Date.now()}`,
+      code: generateReservationCode(tenant.billingSettings.invoicePrefix),
+      customerName,
+      customerPhone,
+      customerEmail: typeof body.customerEmail === 'string' ? body.customerEmail.trim().slice(0, 80) : '',
+      date,
+      time,
+      guestCount,
+      tableId: table ? table.id : 'T1',
+      zone: table ? table.zone : 'Salle principale',
+      notes: typeof body.notes === 'string' ? body.notes.trim().slice(0, 180) : '',
+      status: 'confirmed',
+      createdAt: new Date().toISOString(),
+    };
+
+    if (table && table.status === 'vacant') {
+      table.status = 'reserved';
+      io.to(tenant.id).emit('tables_updated', tenant.tables);
+    }
+
+    tenant.reservations.unshift(reservation);
+    io.to(tenant.id).emit('reservations_updated', tenant.reservations);
+    pushEvent(tenant, {
+      type: 'reservation',
+      title: `Réservation ${reservation.code}`,
+      message: `${reservation.customerName} (${reservation.guestCount} pers.) · ${reservation.tableId} à ${reservation.time}.`,
+      targetRoles: ['cashier', 'server', 'admin'],
+      reservationCode: reservation.code,
+      tableId: reservation.tableId,
+    });
+    res.status(201).json({ reservation });
   });
 
   server.all(/.*/, (req, res) => {
