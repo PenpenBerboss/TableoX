@@ -1,0 +1,215 @@
+/*
+ * TableoX - Feuille de style de secours compatible Android 4.1.2 (WebKit 534.30)
+ * Chargee dynamiquement uniquement si le navigateur ne supporte pas CSS Grid,
+ * les variables CSS ou tourne sous Android < 5.0.
+ * Zero @layer, zero var(), zero grid, zero gap, zero svh, zero backdrop-filter.
+ */
+
+html,
+body {
+  font-family: "Instrument Sans", Arial, Helvetica, sans-serif;
+  background-color: #FFFFFF;
+  color: #14162B;
+  margin: 0;
+  padding: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+
+* {
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border: 0;
+}
+
+a {
+  color: #474AF0;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: "Instrument Sans", Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  -webkit-appearance: none;
+}
+
+button {
+  min-height: 44px;
+  cursor: pointer;
+}
+
+/* Barre d'accent en haut */
+.legacy-android .brand-accent-bar {
+  height: 4px;
+  width: 100%;
+  background: #474AF0;
+  background-image: -webkit-linear-gradient(left, #6B6EF5, #474AF0 55%, #0F9B8E);
+  background-image: linear-gradient(90deg, #6B6EF5 0%, #474AF0 55%, #0F9B8E 100%);
+}
+
+/* Header fixe propre sans sticky/blur non supportes */
+.legacy-android header {
+  position: relative;
+  top: auto;
+  background-color: #FFFFFF;
+  border-bottom: 1px solid #E4E7F2;
+  padding: 8px 12px;
+  min-height: 56px;
+}
+
+.legacy-android header > div {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+}
+
+.legacy-android header nav a {
+  display: inline-block;
+  margin-right: 12px;
+  padding: 8px 10px;
+  color: #5A607F;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+/* Hero compatible sans 100svh ni video autoplay */
+.legacy-android .hero-viewport {
+  position: relative;
+  height: auto !important;
+  min-height: 420px !important;
+  background-color: #101326;
+  padding: 48px 18px;
+  color: #FFFFFF;
+  overflow: hidden;
+}
+
+.legacy-android .hero-viewport video {
+  display: none !important;
+}
+
+.legacy-android .hero-viewport .legacy-hero-poster {
+  display: block !important;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.42;
+}
+
+.legacy-android .hero-viewport h1 {
+  color: #FFFFFF;
+  font-size: 28px;
+  line-height: 1.2;
+  margin: 0 0 12px 0;
+}
+
+.legacy-android .hero-viewport p {
+  color: #E4E7F5;
+  font-size: 15px;
+  line-height: 1.5;
+  margin: 0 0 16px 0;
+}
+
+/* Boutons rideau desactives pour fluidite Android 4.1.2 */
+.legacy-android .btn-split,
+.legacy-android .btn-split-outline,
+.legacy-android .btn-split-petrol {
+  display: inline-block;
+  padding: 12px 20px;
+  margin: 6px 8px 6px 0;
+  border-radius: 10px;
+  font-weight: bold;
+  text-align: center;
+  min-height: 44px;
+}
+
+.legacy-android .btn-split::before,
+.legacy-android .btn-split::after,
+.legacy-android .btn-split-outline::before,
+.legacy-android .btn-split-outline::after,
+.legacy-android .btn-split-petrol::before,
+.legacy-android .btn-split-petrol::after {
+  display: none !important;
+}
+
+.legacy-android .btn-split {
+  background-color: #474AF0;
+  color: #FFFFFF;
+  border: 1px solid #474AF0;
+}
+
+.legacy-android .btn-split-outline {
+  background-color: #FFFFFF;
+  color: #14162B;
+  border: 1px solid #D8DCEB;
+}
+
+.legacy-android .btn-split-petrol {
+  background-color: #0F9B8E;
+  color: #FFFFFF;
+  border: 1px solid #0F9B8E;
+}
+
+/* Neutralise les animations et degradations SVG/WebGL lourdes */
+.legacy-android section {
+  padding: 36px 16px;
+  border-bottom: 1px solid #E4E7F2;
+  background-color: #FFFFFF;
+}
+
+.legacy-android canvas {
+  max-width: 100%;
+  background-color: #F6F7FC;
+}
+
+.legacy-android .legacy-card {
+  display: block;
+  background-color: #FFFFFF;
+  border: 1px solid #E2E5F0;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+
+/* Compatibilite de mise en page flexible WebKit 534.30 */
+.legacy-android .flex {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+}
+
+.legacy-android .grid {
+  display: block;
+}
+
+.legacy-android .grid > * {
+  margin-bottom: 14px;
+}
+
+@media (min-width: 640px) {
+  .legacy-android .grid > * {
+    display: inline-block;
+    vertical-align: top;
+    width: 48%;
+    margin-right: 1.5%;
+  }
+}
+
+.legacy-android footer {
+  background-color: #F5F6FC;
+  border-top: 1px solid #E4E7F2;
+  padding: 24px 16px;
+  color: #5A607F;
+  font-size: 13px;
+}

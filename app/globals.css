@@ -27,16 +27,26 @@
 
 @layer base {
   html {
-    font-family: var(--font-instrument-sans), "Instrument Sans", sans-serif;
+    font-family: "Instrument Sans", Arial, Helvetica, sans-serif;
+    font-family: var(--font-instrument-sans), "Instrument Sans", Arial, Helvetica, sans-serif;
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
-    font-family: var(--font-instrument-sans), "Instrument Sans", sans-serif;
+    font-family: "Instrument Sans", Arial, Helvetica, sans-serif;
+    font-family: var(--font-instrument-sans), "Instrument Sans", Arial, Helvetica, sans-serif;
     background-color: #FFFFFF;
     color: #14162B;
     overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
   }
+}
+
+.hero-viewport {
+  min-height: 520px;
+  height: 82vh;
+  height: calc(100svh - 68px);
 }
 
 .tabular-nums {

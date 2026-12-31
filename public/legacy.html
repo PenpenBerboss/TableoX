@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="theme-color" content="#474AF0" />
+  <title>TableoX Lite - Compatible Android 4.1.2</title>
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <style type="text/css">
+    /* CSS2/CSS3 pur compatible Android 4.1.2 (WebKit 534.30) */
+    * { -webkit-box-sizing: border-box; box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #F6F7FC;
+      color: #14162B;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 15px;
+      line-height: 1.45;
+      -webkit-text-size-adjust: 100%;
+      -webkit-overflow-scrolling: touch;
+    }
+    img { max-width: 100%; border: 0; display: block; }
+    a { color: #474AF0; text-decoration: none; }
+    button, input, select, textarea {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 15px;
+    }
+    button { cursor: pointer; }
+    .accent-bar {
+      height: 4px;
+      width: 100%;
+      background: #474AF0;
+      background-image: -webkit-linear-gradient(left, #6B6EF5, #474AF0 55%, #0F9B8E);
+      background-image: linear-gradient(90deg, #6B6EF5 0%, #474AF0 55%, #0F9B8E 100%);
+    }
+    .topbar {
+      background-color: #FFFFFF;
+      border-bottom: 1px solid #E2E5F0;
+      padding: 10px 14px;
+    }
+    .topbar-inner {
+      max-width: 1024px;
+      margin: 0 auto;
+      display: table;
+      width: 100%;
+    }
+    .topbar-left, .topbar-right {
+      display: table-cell;
+      vertical-align: middle;
+    }
+    .topbar-right {
+      text-align: right;
+    }
+    .brand {
+      display: inline-block;
+      vertical-align: middle;
+      font-size: 20px;
+      font-weight: bold;
+      color: #14162B;
+    }
+    .brand span { color: #474AF0; }
+    .brand-sub {
+      display: inline-block;
+      margin-left: 8px;
+      padding: 2px 7px;
+      background-color: #E6F6F4;
+      color: #0A7A70;
+      font-size: 11px;
+      font-weight: bold;
+      border-radius: 4px;
+      vertical-align: middle;
+    }
+    .tenant-select {
+      padding: 8px 10px;
+      border: 1px solid #CFD2FB;
+      border-radius: 8px;
+      background-color: #F6F7FC;
+      color: #14162B;
+      max-width: 190px;
+      min-height: 40px;
+    }
+    .nav {
+      background-color: #FFFFFF;
+      border-bottom: 1px solid #E2E5F0;
+      padding: 6px 10px;
+      text-align: center;
+    }
+    .nav-btn {
+      display: inline-block;
+      margin: 3px 3px;
+      padding: 9px 14px;
+      min-height: 42px;
+      border: 1px solid #E2E5F0;
+      border-radius: 8px;
+      background-color: #FFFFFF;
+      color: #5A607F;
+      font-weight: bold;
+      font-size: 13px;
+    }
+    .nav-btn-active {
+      background-color: #474AF0;
+      border-color: #474AF0;
+      color: #FFFFFF;
+    }
+    .wrap {
+      max-width: 1024px;
+      margin: 0 auto;
+      padding: 16px 14px 40px 14px;
+    }
+    .hero {
+      position: relative;
+      background-color: #14162B;
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 18px;
+      color: #FFFFFF;
+    }
+    .hero-img {
+      width: 100%;
+      height: 220px;
+      background-color: #101326;
+      overflow: hidden;
+    }
+    .hero-img img {
+      width: 100%;
+      height: 100%;
+      opacity: 0.72;
+    }
+    .hero-body {
+      padding: 20px 18px;
+    }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #A3A6FF;
+      margin: 0 0 8px 0;
+    }
+    .hero h1 {
+      margin: 0 0 10px 0;
+      font-size: 24px;
+      line-height: 1.25;
+      color: #FFFFFF;
+    }
+    .hero p {
+      margin: 0 0 16px 0;
+      font-size: 14px;
+      color: #E4E7F5;
+    }
+    .btn {
+      display: inline-block;
+      min-height: 44px;
+      padding: 11px 18px;
+      border-radius: 9px;
+      font-weight: bold;
+      font-size: 14px;
+      border: 1px solid #474AF0;
+      background-color: #474AF0;
+      color: #FFFFFF;
+      margin: 4px 6px 4px 0;
+    }
+    .btn-teal {
+      background-color: #0F9B8E;
+      border-color: #0F9B8E;
+      color: #FFFFFF;
+    }
+    .btn-light {
+      background-color: #FFFFFF;
+      border-color: #D8DCEB;
+      color: #14162B;
+    }
+    .btn-sm {
+      min-height: 38px;
+      padding: 7px 12px;
+      font-size: 12px;
+      margin: 2px 4px 2px 0;
+    }
+    .card {
+      background-color: #FFFFFF;
+      border: 1px solid #E2E5F0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .card-title {
+      margin: 0 0 6px 0;
+      font-size: 17px;
+      font-weight: bold;
+      color: #14162B;
+    }
+    .muted { color: #5A607F; font-size: 13px; }
+    .price { color: #474AF0; font-weight: bold; font-size: 15px; }
+    .grid-2, .grid-3 {
+      margin-left: -6px;
+      margin-right: -6px;
+      font-size: 0;
+    }
+    .col-2, .col-3 {
+      display: inline-block;
+      vertical-align: top;
+      width: 100%;
+      padding: 0 6px 12px 6px;
+      font-size: 14px;
+    }
+    @media (min-width: 600px) {
+      .col-2 { width: 50%; }
+      .col-3 { width: 33.3333%; }
+      .hero-img { height: 270px; }
+      .hero h1 { font-size: 30px; }
+    }
+    .cat-bar {
+      margin: 0 0 12px 0;
+    }
+    .cat-btn {
+      display: inline-block;
+      padding: 8px 12px;
+      min-height: 40px;
+      margin: 3px 4px 3px 0;
+      border: 1px solid #E2E5F0;
+      border-radius: 8px;
+      background-color: #FFFFFF;
+      color: #14162B;
+      font-size: 13px;
+      font-weight: bold;
+    }
+    .cat-btn-active {
+      background-color: #0F9B8E;
+      border-color: #0F9B8E;
+      color: #FFFFFF;
+    }
+    .prod-card {
+      background-color: #FFFFFF;
+      border: 1px solid #E2E5F0;
+      border-radius: 10px;
+      overflow: hidden;
+      height: 100%;
+    }
+    .prod-img {
+      width: 100%;
+      height: 130px;
+      background-color: #EEF0FF;
+      overflow: hidden;
+    }
+    .prod-img img {
+      width: 100%;
+      height: 100%;
+    }
+    .prod-body {
+      padding: 10px 12px;
+    }
+    .prod-name {
+      font-size: 14px;
+      font-weight: bold;
+      margin: 0 0 4px 0;
+      color: #14162B;
+    }
+    .prod-desc {
+      font-size: 12px;
+      color: #5A607F;
+      margin: 0 0 8px 0;
+      height: 34px;
+      overflow: hidden;
+    }
+    .field {
+      width: 100%;
+      padding: 10px 12px;
+      min-height: 42px;
+      border: 1px solid #CFD2FB;
+      border-radius: 8px;
+      background-color: #FFFFFF;
+      color: #14162B;
+      margin-bottom: 10px;
+    }
+    .table-tile {
+      display: inline-block;
+      width: 46%;
+      margin: 0 2% 10px 2%;
+      padding: 12px 10px;
+      border-radius: 10px;
+      border: 2px solid #E2E5F0;
+      background-color: #FFFFFF;
+      text-align: center;
+      vertical-align: top;
+    }
+    @media (min-width: 640px) {
+      .table-tile {
+        width: 22%;
+        margin: 0 1.5% 12px 1.5%;
+      }
+    }
+    .tbl-vacant { border-color: #0F9B8E; background-color: #E6F6F4; color: #0A7A70; }
+    .tbl-occupied { border-color: #474AF0; background-color: #EEF0FF; color: #2B2EC0; }
+    .tbl-reserved { border-color: #D99B26; background-color: #FEF6E4; color: #9A6700; }
+    .tbl-billing { border-color: #D1435B; background-color: #FCEEF1; color: #B63249; }
+    .tbl-merged { border-color: #7F85A3; background-color: #F2F4FA; color: #4E5470; }
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: bold;
+    }
+    .st-pending { background-color: #FEF6E4; color: #9A6700; }
+    .st-preparing { background-color: #EEF0FF; color: #474AF0; }
+    .st-finished { background-color: #E6F6F4; color: #0A7A70; }
+    .st-served { background-color: #ECEFF7; color: #4E5470; }
+    .notice {
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+    .notice-ok { background-color: #E6F6F4; color: #0A7A70; border: 1px solid #B2E0DA; }
+    .notice-err { background-color: #FCEEF1; color: #B63249; border: 1px solid #F3CCD4; }
+    .cart-row {
+      display: table;
+      width: 100%;
+      padding: 8px 0;
+      border-bottom: 1px solid #E2E5F0;
+    }
+    .cart-cell-name, .cart-cell-qty, .cart-cell-price {
+      display: table-cell;
+      vertical-align: middle;
+    }
+    .cart-cell-qty { text-align: center; width: 112px; }
+    .cart-cell-price { text-align: right; width: 105px; font-weight: bold; color: #14162B; }
+    .footer {
+      border-top: 1px solid #E2E5F0;
+      background-color: #FFFFFF;
+      padding: 16px 14px;
+      text-align: center;
+      font-size: 12px;
+      color: #5A607F;
+    }
+    .hide { display: none; }
+  </style>
+</head>
+<body>
+  <div class="accent-bar"></div>
+
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a href="#home" class="brand" id="logoLink">
+          Tableo<span>X</span>
+        </a>
+        <span class="brand-sub">Lite</span>
+      </div>
+      <div class="topbar-right">
+        <select id="tenantSelect" class="tenant-select" aria-label="Établissement"></select>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav">
+    <button type="button" class="nav-btn nav-btn-active" id="tabHome">Accueil</button>
+    <button type="button" class="nav-btn" id="tabOrder">Commander</button>
+    <button type="button" class="nav-btn" id="tabTables">Tables</button>
+    <button type="button" class="nav-btn" id="tabOrders">Cuisine &amp; Suivi</button>
+  </div>
+
+  <div class="wrap">
+    <div id="flashBox" class="hide"></div>
+
+    <!-- VUE ACCUEIL -->
+    <div id="viewHome">
+      <div class="hero">
+        <div class="hero-img">
+          <img src="/images/hero_mboaeats_dining_1798203858387.jpg" alt="Salle de restaurant TableoX" />
+        </div>
+        <div class="hero-body">
+          <p class="eyebrow">Mode tablette légère · Compatible Android 4.1.2</p>
+          <h1>Commandez, préparez et suivez vos tables simplement.</h1>
+          <p>Interface optimisée sans 3D ni vidéo lourde pour les tablettes anciennes. Toutes vos commandes sont synchronisées en direct avec la cuisine, les serveurs et la caisse.</p>
+          <button type="button" class="btn" id="goOrderBtn">Prendre une commande</button>
+          <button type="button" class="btn btn-teal" id="goKitchenBtn">Suivi cuisine</button>
+          <a href="/?full=1" class="btn btn-light">Version complète</a>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="col-3">
+          <div class="card">
+            <h2 class="card-title">01. Commande rapide</h2>
+            <p class="muted">Choisissez une table, parcourez la carte par catégorie et envoyez le ticket directement en cuisine.</p>
+          </div>
+        </div>
+        <div class="col-3">
+          <div class="card">
+            <h2 class="card-title">02. Cuisine en direct</h2>
+            <p class="muted">Actualisation automatique toutes les 8 secondes avec validation des statuts en un seul geste.</p>
+          </div>
+        </div>
+        <div class="col-3">
+          <div class="card">
+            <h2 class="card-title">03. Tactile fluide</h2>
+            <p class="muted">Grands boutons lisibles, faibles consommations mémoire et affichage stable sur Android 4.1.2.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VUE COMMANDER -->
+    <div id="viewOrder" class="hide">
+      <div class="card">
+        <h2 class="card-title">Paramètres de la commande</h2>
+        <div class="grid-3">
+          <div class="col-3">
+            <label class="muted" for="orderTypeSelect">Type de service</label>
+            <select id="orderTypeSelect" class="field">
+              <option value="dine_in">Sur place (Table)</option>
+              <option value="takeaway">À emporter (Comptoir)</option>
+            </select>
+          </div>
+          <div class="col-3">
+            <label class="muted" for="tableSelect">Table</label>
+            <select id="tableSelect" class="field"></select>
+          </div>
+          <div class="col-3">
+            <label class="muted" for="guestSelect">Convives</label>
+            <select id="guestSelect" class="field">
+              <option value="1">1 personne</option>
+              <option value="2" selected="selected">2 personnes</option>
+              <option value="4">4 personnes</option>
+              <option value="6">6 personnes</option>
+              <option value="8">8 personnes</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="catBar" class="cat-bar"></div>
+      <div id="productGrid" class="grid-3"></div>
+
+      <div class="card" id="cartCard">
+        <h2 class="card-title">Panier de commande</h2>
+        <div id="cartContent"><p class="muted">Aucun article sélectionné.</p></div>
+        <div style="margin-top:12px;">
+          <input type="text" id="orderNotes" class="field" placeholder="Note pour la cuisine (ex. sans piment, cuisson...)" />
+          <div style="text-align:right;margin-bottom:10px;">
+            <span class="muted">Total estimé : </span>
+            <strong id="cartTotal" style="font-size:18px;color:#474AF0;">0 FCFA</strong>
+          </div>
+          <button type="button" class="btn" id="submitOrderBtn" style="width:100%;margin:0;">Envoyer en cuisine</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- VUE TABLES -->
+    <div id="viewTables" class="hide">
+      <div class="card">
+        <h2 class="card-title">Plan de salle simplifié</h2>
+        <p class="muted" style="margin-top:0;">Touchez une table pour démarrer une commande sur celle-ci.</p>
+        <div id="tablesGrid" style="font-size:0;margin:10px -2% 0 -2%;"></div>
+        <div style="margin-top:10px;font-size:12px;color:#5A607F;">
+          <span class="badge tbl-vacant">Libre</span>
+          <span class="badge tbl-occupied">Occupée</span>
+          <span class="badge tbl-reserved">Réservée</span>
+          <span class="badge tbl-billing">Addition</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- VUE CUISINE & SUIVI -->
+    <div id="viewOrders" class="hide">
+      <div class="card" style="overflow:hidden;">
+        <div style="float:left;">
+          <h2 class="card-title" style="margin-bottom:2px;">Commandes en direct</h2>
+          <p class="muted" style="margin:0;">Mise à jour automatique toutes les 8 secondes.</p>
+        </div>
+        <div style="float:right;">
+          <button type="button" class="btn btn-light btn-sm" id="refreshOrdersBtn">Actualiser</button>
+        </div>
+        <div style="clear:both;"></div>
+      </div>
+      <div id="ordersList"></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <strong>TableoX Lite</strong> · Mode compatible Android 4.1.2 · +237 692303995 · contact@icigsarl.com
+  </div>
+
+  <script type="text/javascript">
+    (function () {
+      var state = {
+        tenantId: 'tenant-bistro',
+        tenants: [],
+        tenant: null,
+        categories: [],
+        tables: [],
+        products: [],
+        orders: [],
+        selectedCategory: 'all',
+        cart: [],
+        activeTab: 'home',
+        pollTimer: null
+      };
+
+      function byId(id) {
+        return document.getElementById(id);
+      }
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function fmtMoney(amount) {
+        var cur = (state.tenant && state.tenant.currency) ? state.tenant.currency : 'FCFA';
+        var n = Math.round(Number(amount) || 0);
+        var s = String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+        return s + ' ' + cur;
+      }
+
+      function showFlash(msg, isError) {
+        var box = byId('flashBox');
+        box.className = 'notice ' + (isError ? 'notice-err' : 'notice-ok');
+        box.innerHTML = esc(msg);
+        window.setTimeout(function () {
+          if (box.innerHTML === esc(msg)) {
+            box.className = 'hide';
+          }
+        }, 4500);
+      }
+
+      function xhrJson(method, url, payload, cb) {
+        var xhr = new XMLHttpRequest();
+        xhr.open(method, url, true);
+        xhr.setRequestHeader('Accept', 'application/json');
+        if (payload != null) {
+          xhr.setRequestHeader('Content-Type', 'application/json');
+        }
+        xhr.onreadystatechange = function () {
+          if (xhr.readyState !== 4) return;
+          var data = null;
+          try {
+            data = xhr.responseText ? JSON.parse(xhr.responseText) : null;
+          } catch (e) {
+            data = null;
+          }
+          if (xhr.status >= 200 && xhr.status < 300) {
+            cb(null, data);
+          } else {
+            var errMsg = (data && data.error) ? data.error : 'Erreur réseau (' + xhr.status + ')';
+            cb(errMsg, null);
+          }
+        };
+        xhr.send(payload != null ? JSON.stringify(payload) : null);
+      }
+
+      function statusLabel(st) {
+        if (st === 'preparing') return 'En préparation';
+        if (st === 'finished') return 'Prête';
+        if (st === 'served') return 'Servie';
+        return 'En attente';
+      }
+
+      function statusClass(st) {
+        if (st === 'preparing') return 'st-preparing';
+        if (st === 'finished') return 'st-finished';
+        if (st === 'served') return 'st-served';
+        return 'st-pending';
+      }
+
+      function tableStatusLabel(st) {
+        if (st === 'occupied') return 'Occupée';
+        if (st === 'reserved') return 'Réservée';
+        if (st === 'billing') return 'Addition';
+        if (st === 'merged') return 'Fusionnée';
+        return 'Libre';
+      }
+
+      function setTab(tab) {
+        state.activeTab = tab;
+        var views = {
+          home: 'viewHome',
+          order: 'viewOrder',
+          tables: 'viewTables',
+          orders: 'viewOrders'
+        };
+        var btns = {
+          home: 'tabHome',
+          order: 'tabOrder',
+          tables: 'tabTables',
+          orders: 'tabOrders'
+        };
+        for (var k in views) {
+          if (views.hasOwnProperty(k)) {
+            byId(views[k]).className = (k === tab) ? '' : 'hide';
+            byId(btns[k]).className = (k === tab) ? 'nav-btn nav-btn-active' : 'nav-btn';
+          }
+        }
+        if (tab === 'orders' || tab === 'tables') {
+          loadState(false);
+        }
+      }
+
+      function renderTenants() {
+        var sel = byId('tenantSelect');
+        var html = '';
+        for (var i = 0; i < state.tenants.length; i++) {
+          var t = state.tenants[i];
+          html += '<option value="' + esc(t.id) + '"' + (t.id === state.tenantId ? ' selected="selected"' : '') + '>' + esc(t.name) + '</option>';
+        }
+        sel.innerHTML = html;
+      }
+
+      function renderTableOptions() {
+        var sel = byId('tableSelect');
+        var prev = sel.value;
+        var html = '';
+        for (var i = 0; i < state.tables.length; i++) {
+          var tb = state.tables[i];
+          html += '<option value="' + esc(tb.id) + '">' + esc(tb.label) + ' (' + esc(tb.zone) + ' · ' + esc(tableStatusLabel(tb.status)) + ')</option>';
+        }
+        sel.innerHTML = html;
+        if (prev) {
+          sel.value = prev;
+        }
+      }
+
+      function renderCategories() {
+        var html = '<button type="button" class="cat-btn' + (state.selectedCategory === 'all' ? ' cat-btn-active' : '') + '" data-cat="all">Tous</button>';
+        for (var i = 0; i < state.categories.length; i++) {
+          var c = state.categories[i];
+          html += '<button type="button" class="cat-btn' + (state.selectedCategory === c.id ? ' cat-btn-active' : '') + '" data-cat="' + esc(c.id) + '">' + esc(c.label) + '</button>';
+        }
+        var bar = byId('catBar');
+        bar.innerHTML = html;
+        var buttons = bar.getElementsByTagName('button');
+        for (var j = 0; j < buttons.length; j++) {
+          buttons[j].onclick = function () {
+            state.selectedCategory = this.getAttribute('data-cat') || 'all';
+            renderCategories();
+            renderProducts();
+          };
+        }
+      }
+
+      function addToCart(productId) {
+        for (var i = 0; i < state.cart.length; i++) {
+          if (state.cart[i].productId === productId) {
+            state.cart[i].quantity += 1;
+            renderCart();
+            return;
+          }
+        }
+        var p = null;
+        for (var j = 0; j < state.products.length; j++) {
+          if (state.products[j].id === productId) {
+            p = state.products[j];
+            break;
+          }
+        }
+        if (!p) return;
+        state.cart.push({
+          productId: p.id,
+          name: p.name,
+          price: Number(p.price) || 0,
+          quantity: 1
+        });
+        renderCart();
+        showFlash(p.name + ' ajouté au panier.', false);
+      }
+
+      function changeQty(productId, delta) {
+        var next = [];
+        for (var i = 0; i < state.cart.length; i++) {
+          var item = state.cart[i];
+          if (item.productId === productId) {
+            var q = item.quantity + delta;
+            if (q > 0) {
+              item.quantity = q;
+              next.push(item);
+            }
+          } else {
+            next.push(item);
+          }
+        }
+        state.cart = next;
+        renderCart();
+      }
+
+      function renderProducts() {
+        var html = '';
+        for (var i = 0; i < state.products.length; i++) {
+          var p = state.products[i];
+          if (state.selectedCategory !== 'all' && p.category !== state.selectedCategory) continue;
+          html += '<div class="col-3"><div class="prod-card">';
+          html += '<div class="prod-img"><img src="' + esc(p.image || '/images/hero_mboaeats_dining_1798203858387.jpg') + '" alt="' + esc(p.name) + '" /></div>';
+          html += '<div class="prod-body">';
+          html += '<p class="prod-name">' + esc(p.name) + '</p>';
+          html += '<p class="prod-desc">' + esc(p.description || '') + '</p>';
+          html += '<div style="margin-bottom:8px;"><span class="price">' + esc(fmtMoney(p.price)) + '</span></div>';
+          html += '<button type="button" class="btn btn-sm" data-add="' + esc(p.id) + '" style="width:100%;margin:0;">Ajouter</button>';
+          html += '</div></div></div>';
+        }
+        if (!html) {
+          html = '<div class="card"><p class="muted">Aucun article dans cette catégorie.</p></div>';
+        }
+        var grid = byId('productGrid');
+        grid.innerHTML = html;
+        var btns = grid.getElementsByTagName('button');
+        for (var j = 0; j < btns.length; j++) {
+          btns[j].onclick = function () {
+            var pid = this.getAttribute('data-add');
+            if (pid) addToCart(pid);
+          };
+        }
+      }
+
+      function renderCart() {
+        var box = byId('cartContent');
+        var total = 0;
+        if (state.cart.length === 0) {
+          box.innerHTML = '<p class="muted">Aucun article sélectionné.</p>';
+          byId('cartTotal').innerHTML = esc(fmtMoney(0));
+          return;
+        }
+        var html = '';
+        for (var i = 0; i < state.cart.length; i++) {
+          var item = state.cart[i];
+          var line = item.price * item.quantity;
+          total += line;
+          html += '<div class="cart-row">';
+          html += '<div class="cart-cell-name"><strong>' + esc(item.name) + '</strong><br /><span class="muted">' + esc(fmtMoney(item.price)) + '</span></div>';
+          html += '<div class="cart-cell-qty">';
+          html += '<button type="button" class="btn btn-light btn-sm" data-qty="-1" data-pid="' + esc(item.productId) + '">-</button>';
+          html += '<strong style="margin:0 4px;">' + esc(item.quantity) + '</strong>';
+          html += '<button type="button" class="btn btn-light btn-sm" data-qty="1" data-pid="' + esc(item.productId) + '">+</button>';
+          html += '</div>';
+          html += '<div class="cart-cell-price">' + esc(fmtMoney(line)) + '</div>';
+          html += '</div>';
+        }
+        box.innerHTML = html;
+        byId('cartTotal').innerHTML = esc(fmtMoney(total));
+
+        var btns = box.getElementsByTagName('button');
+        for (var j = 0; j < btns.length; j++) {
+          btns[j].onclick = function () {
+            var pid = this.getAttribute('data-pid');
+            var delta = parseInt(this.getAttribute('data-qty'), 10) || 0;
+            changeQty(pid, delta);
+          };
+        }
+      }
+
+      function renderTables() {
+        var html = '';
+        for (var i = 0; i < state.tables.length; i++) {
+          var tb = state.tables[i];
+          html += '<button type="button" class="table-tile tbl-' + esc(tb.status) + '" data-table="' + esc(tb.id) + '">';
+          html += '<strong style="font-size:16px;display:block;margin-bottom:4px;">' + esc(tb.label) + '</strong>';
+          html += '<span style="font-size:12px;display:block;margin-bottom:4px;">' + esc(tb.zone) + ' · ' + esc(tb.seats) + ' pl.</span>';
+          html += '<span style="font-size:11px;font-weight:bold;text-transform:uppercase;">' + esc(tableStatusLabel(tb.status)) + '</span>';
+          html += '</button>';
+        }
+        var grid = byId('tablesGrid');
+        grid.innerHTML = html;
+        var tiles = grid.getElementsByTagName('button');
+        for (var j = 0; j < tiles.length; j++) {
+          tiles[j].onclick = function () {
+            var tid = this.getAttribute('data-table');
+            byId('orderTypeSelect').value = 'dine_in';
+            byId('tableSelect').value = tid;
+            setTab('order');
+            showFlash('Table ' + tid + ' sélectionnée.', false);
+          };
+        }
+      }
+
+      function updateOrderStatus(orderId, nextStatus) {
+        xhrJson(
+          'POST',
+          '/api/legacy/orders/' + encodeURIComponent(orderId) + '/status',
+          { tenantId: state.tenantId, status: nextStatus },
+          function (err) {
+            if (err) {
+              showFlash(err, true);
+              return;
+            }
+            showFlash('Statut de la commande ' + orderId + ' mis à jour.', false);
+            loadState(false);
+          }
+        );
+      }
+
+      function renderOrders() {
+        var box = byId('ordersList');
+        if (!state.orders || state.orders.length === 0) {
+          box.innerHTML = '<div class="card"><p class="muted">Aucune commande enregistrée pour le moment.</p></div>';
+          return;
+        }
+        var html = '';
+        for (var i = 0; i < state.orders.length; i++) {
+          var o = state.orders[i];
+          html += '<div class="card">';
+          html += '<div style="margin-bottom:8px;">';
+          html += '<strong style="font-size:16px;margin-right:8px;">#' + esc(o.id) + ' · ' + esc(o.tableId || 'COMPTOIR') + '</strong>';
+          html += '<span class="badge ' + esc(statusClass(o.status)) + '">' + esc(statusLabel(o.status)) + '</span>';
+          html += '</div>';
+          if (o.items && o.items.length) {
+            html += '<ul style="margin:0 0 10px 0;padding-left:18px;font-size:13px;">';
+            for (var j = 0; j < o.items.length; j++) {
+              var it = o.items[j];
+              html += '<li>' + esc(it.quantity) + 'x ' + esc(it.name) + '</li>';
+            }
+            html += '</ul>';
+          }
+          if (o.notes) {
+            html += '<p class="muted" style="margin:0 0 8px 0;">Note : ' + esc(o.notes) + '</p>';
+          }
+          html += '<div style="margin-bottom:6px;"><strong>Total : ' + esc(fmtMoney(o.total)) + '</strong></div>';
+          if (o.status === 'pending') {
+            html += '<button type="button" class="btn btn-sm" data-oid="' + esc(o.id) + '" data-st="preparing">Démarrer préparation</button>';
+          } else if (o.status === 'preparing') {
+            html += '<button type="button" class="btn btn-teal btn-sm" data-oid="' + esc(o.id) + '" data-st="finished">Marquer prête</button>';
+          } else if (o.status === 'finished') {
+            html += '<button type="button" class="btn btn-light btn-sm" data-oid="' + esc(o.id) + '" data-st="served">Marquer servie</button>';
+          }
+          html += '</div>';
+        }
+        box.innerHTML = html;
+        var btns = box.getElementsByTagName('button');
+        for (var k = 0; k < btns.length; k++) {
+          btns[k].onclick = function () {
+            updateOrderStatus(this.getAttribute('data-oid'), this.getAttribute('data-st'));
+          };
+        }
+      }
+
+      function loadState(showErrors) {
+        xhrJson('GET', '/api/legacy/state?tenantId=' + encodeURIComponent(state.tenantId), null, function (err, data) {
+          if (err || !data) {
+            if (showErrors) showFlash(err || 'Impossible de charger les données.', true);
+            return;
+          }
+          state.tenants = data.tenants || [];
+          state.tenant = data.tenant || null;
+          if (state.tenant) state.tenantId = state.tenant.id;
+          state.categories = data.categories || [];
+          state.tables = data.tables || [];
+          state.products = data.products || [];
+          state.orders = data.orders || [];
+
+          renderTenants();
+          renderTableOptions();
+          renderCategories();
+          renderProducts();
+          renderCart();
+          renderTables();
+          renderOrders();
+        });
+      }
+
+      function submitOrder() {
+        if (state.cart.length === 0) {
+          showFlash('Ajoutez au moins un article avant d’envoyer.', true);
+          return;
+        }
+        var btn = byId('submitOrderBtn');
+        btn.disabled = true;
+        btn.innerHTML = 'Envoi en cours...';
+
+        var payload = {
+          tenantId: state.tenantId,
+          orderType: byId('orderTypeSelect').value,
+          tableId: byId('tableSelect').value,
+          guestCount: parseInt(byId('guestSelect').value, 10) || 2,
+          notes: byId('orderNotes').value || '',
+          items: state.cart
+        };
+
+        xhrJson('POST', '/api/legacy/orders', payload, function (err, data) {
+          btn.disabled = false;
+          btn.innerHTML = 'Envoyer en cuisine';
+          if (err) {
+            showFlash(err, true);
+            return;
+          }
+          state.cart = [];
+          byId('orderNotes').value = '';
+          renderCart();
+          showFlash('Commande ' + (data && data.order ? '#' + data.order.id : '') + ' envoyée en cuisine.', false);
+          loadState(false);
+          setTab('orders');
+        });
+      }
+
+      byId('tabHome').onclick = function () { setTab('home'); };
+      byId('tabOrder').onclick = function () { setTab('order'); };
+      byId('tabTables').onclick = function () { setTab('tables'); };
+      byId('tabOrders').onclick = function () { setTab('orders'); };
+      byId('logoLink').onclick = function (e) { if (e && e.preventDefault) e.preventDefault(); setTab('home'); };
+      byId('goOrderBtn').onclick = function () { setTab('order'); };
+      byId('goKitchenBtn').onclick = function () { setTab('orders'); };
+      byId('refreshOrdersBtn').onclick = function () { loadState(true); };
+      byId('submitOrderBtn').onclick = submitOrder;
+      byId('tenantSelect').onchange = function () {
+        state.tenantId = this.value;
+        state.selectedCategory = 'all';
+        state.cart = [];
+        loadState(true);
+      };
+      byId('orderTypeSelect').onchange = function () {
+        byId('tableSelect').disabled = (this.value === 'takeaway');
+      };
+
+      loadState(true);
+      state.pollTimer = window.setInterval(function () {
+        if (state.activeTab === 'orders' || state.activeTab === 'tables') {
+          loadState(false);
+        }
+      }, 8000);
+    })();
+  </script>
+</body>
+</html>

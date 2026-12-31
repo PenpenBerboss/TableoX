@@ -365,9 +365,16 @@ export default function LandingPage({ onSelectRole }: LandingPageProps) {
 
       <main className="flex-1">
         {/* 1. HERO : Full remaining viewport height below header with muted looping background video */}
-        <section className="relative overflow-hidden bg-[#101326] min-h-[520px] h-[calc(100svh-68px)] flex items-center">
+        <section className="hero-viewport relative overflow-hidden bg-[#101326] min-h-[520px] flex items-center">
+          <img
+            src="/images/hero_mboaeats_dining_1798203858387.jpg"
+            alt="Salle de restaurant TableoX"
+            aria-hidden="true"
+            className="legacy-hero-poster hidden absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
+          />
           <video
             src="/images/1791186230902_indxr6_Chaotic-Italian-Restaurant-3D-Animation.mp4"
+            poster="/images/hero_mboaeats_dining_1798203858387.jpg"
             autoPlay
             muted
             loop

@@ -2935,6 +2935,233 @@ app.prepare().then(() => {
     });
   });
 
+  // === API REST LEGERE (Compatible Android 4.1.2 / XMLHttpRequest) ===
+  server.get('/api/legacy/state', (req, res) => {
+    const requestedId = typeof req.query.tenantId === 'string' ? req.query.tenantId : '';
+    const tenantList: TenantInstance[] = Object.values(tenants);
+    const activeTenant: TenantInstance | undefined =
+      (requestedId && tenants[requestedId]) ||
+      tenants['tenant-bistro'] ||
+      tenantList[0];
+
+    if (!activeTenant) {
+      res.status(404).json({ error: 'Aucun établissement disponible.' });
+      return;
+    }
+
+    res.setHeader('Cache-Control', 'no-store');
+    res.json({
+      tenants: tenantList.map((t) => ({
+        id: t.id,
+        name: t.name,
+        city: t.city,
+        currency: t.billingSettings.currency || 'FCFA',
+        logoUrl: t.billingSettings.logoUrl || '',
+      })),
+      tenant: {
+        id: activeTenant.id,
+        name: activeTenant.name,
+        city: activeTenant.city,
+        country: activeTenant.country,
+        phone: activeTenant.billingSettings.phone || activeTenant.ownerPhone,
+        currency: activeTenant.billingSettings.currency || 'FCFA',
+        vatEnabled: Boolean(activeTenant.billingSettings.vatEnabled),
+        vatRate: Number(activeTenant.billingSettings.vatRate) || 0,
+        vatIncluded: Boolean(activeTenant.billingSettings.vatIncluded),
+        logoUrl: activeTenant.billingSettings.logoUrl || '',
+      },
+      categories: activeTenant.categories,
+      tables: activeTenant.tables,
+      products: activeTenant.products,
+      orders: activeTenant.orders.slice(0, 40),
+    });
+  });
+
+  server.post('/api/legacy/orders', (req, res) => {
+    const body = (req.body || {}) as Record<string, unknown>;
+    const tenantId = typeof body.tenantId === 'string' ? body.tenantId : '';
+    const tenantList: TenantInstance[] = Object.values(tenants);
+    const tenant: TenantInstance | undefined =
+      (tenantId && tenants[tenantId]) ||
+      tenants['tenant-bistro'] ||
+      tenantList[0];
+
+    if (!tenant) {
+      res.status(404).json({ error: 'Établissement introuvable.' });
+      return;
+    }
+
+    const rawTableId = typeof body.tableId === 'string' ? body.tableId.trim() : '';
+    const table = tenant.tables.find((t: RestaurantTable) => t.id === rawTableId);
+    const orderType = body.orderType === 'takeaway' ? 'takeaway' : 'dine_in';
+
+    if (orderType === 'dine_in' && !table) {
+      res.status(400).json({ error: 'Veuillez sélectionner une table valide.' });
+      return;
+    }
+
+    const rawItems = Array.isArray(body.items) ? body.items : [];
+    if (rawItems.length === 0 || rawItems.length > 40) {
+      res.status(400).json({ error: 'Ajoutez au moins un article à la commande.' });
+      return;
+    }
+
+    const validatedItems: Array<{
+      productId: string;
+      name: string;
+      price: number;
+      quantity: number;
+      ticketType: 'KOT' | 'BOT';
+    }> = [];
+
+    for (const raw of rawItems) {
+      if (!raw || typeof raw !== 'object') continue;
+      const itemObj = raw as Record<string, unknown>;
+      if (typeof itemObj.productId !== 'string') continue;
+      const product = tenant.products.find((p: Product) => p.id === itemObj.productId);
+      const qty = Math.floor(Number(itemObj.quantity));
+      if (!product || !Number.isFinite(qty) || qty < 1 || qty > 50) continue;
+      validatedItems.push({
+        productId: product.id,
+        name: product.name,
+        price: Number(product.price) || 0,
+        quantity: qty,
+        ticketType: product.ticketType === 'BOT' ? 'BOT' : 'KOT',
+      });
+    }
+
+    if (validatedItems.length === 0) {
+      res.status(400).json({ error: 'Aucun article valide trouvé.' });
+      return;
+    }
+
+    const guestCount = Math.min(20, Math.max(1, Math.floor(Number(body.guestCount) || 2)));
+    const rawSubtotal = validatedItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
+    const vatRate = tenant.billingSettings.vatEnabled ? Number(tenant.billingSettings.vatRate) || 0 : 0;
+    const vatIncluded = Boolean(tenant.billingSettings.vatIncluded);
+    const vatAmount = vatRate > 0
+      ? Math.round(vatIncluded ? (rawSubtotal * vatRate) / (100 + vatRate) : (rawSubtotal * vatRate) / 100)
+      : 0;
+    const total = vatIncluded ? Math.round(rawSubtotal) : Math.round(rawSubtotal + vatAmount);
+    const notes = typeof body.notes === 'string' ? body.notes.slice(0, 240).trim() : '';
+
+    const id = `${tenant.billingSettings.invoicePrefix}-${tenant.billingSettings.nextInvoiceNumber++}`;
+    const newOrder = {
+      id,
+      orderType,
+      tableId: orderType === 'dine_in' && table ? table.id : 'COMPTOIR',
+      guestCount,
+      notes,
+      items: validatedItems,
+      subtotal: Math.round(rawSubtotal),
+      vatAmount,
+      total,
+      status: 'pending',
+      paymentStatus: 'unpaid',
+      assignedServerId: null,
+      assignedServerName: null,
+      source: 'legacy-android',
+      createdAt: new Date().toISOString(),
+    };
+
+    validatedItems.forEach((item) => {
+      const product = tenant.products.find((p: Product) => p.id === item.productId);
+      if (product) {
+        product.stock = Math.max(0, product.stock - item.quantity);
+      }
+    });
+
+    if (orderType === 'dine_in' && table) {
+      table.status = 'occupied';
+      io.to(tenant.id).emit('tables_updated', tenant.tables);
+    }
+
+    tenant.orders.unshift(newOrder);
+    io.to(tenant.id).emit('order_added', newOrder);
+    io.to(tenant.id).emit('products_updated', tenant.products);
+    io.to(tenant.id).emit('billing_updated', tenant.billingSettings);
+    broadcastTenants();
+
+    pushEvent(tenant, {
+      type: 'order',
+      title: `Nouvelle commande #${newOrder.id}`,
+      message: `${newOrder.tableId} (${newOrder.guestCount} pers.) · ${newOrder.total} ${tenant.billingSettings.currency} · transmise depuis TableoX Lite.`,
+      targetRoles: ['kitchen', 'server', 'cashier', 'admin'],
+      orderId: newOrder.id,
+      tableId: newOrder.tableId,
+    });
+
+    res.status(201).json({ order: newOrder });
+  });
+
+  server.post('/api/legacy/orders/:orderId/status', (req, res) => {
+    const body = (req.body || {}) as Record<string, unknown>;
+    const tenantId = typeof body.tenantId === 'string' ? body.tenantId : '';
+    const tenantList: TenantInstance[] = Object.values(tenants);
+    const tenant: TenantInstance | undefined =
+      (tenantId && tenants[tenantId]) ||
+      tenants['tenant-bistro'] ||
+      tenantList[0];
+
+    if (!tenant) {
+      res.status(404).json({ error: 'Établissement introuvable.' });
+      return;
+    }
+
+    const allowedStatuses = ['pending', 'preparing', 'finished', 'served'];
+    const nextStatus = typeof body.status === 'string' ? body.status : '';
+    if (!allowedStatuses.includes(nextStatus)) {
+      res.status(400).json({ error: 'Statut invalide.' });
+      return;
+    }
+
+    const order = tenant.orders.find((o) => o.id === req.params.orderId);
+    if (!order) {
+      res.status(404).json({ error: 'Commande introuvable.' });
+      return;
+    }
+
+    order.status = nextStatus;
+
+    if (nextStatus === 'finished') {
+      order.finishedAt = new Date().toISOString();
+      if (!order.assignedServerId) {
+        const picked = pickAvailableServer(tenant);
+        if (picked) {
+          order.assignedServerId = picked.id;
+          order.assignedServerName = picked.name;
+        }
+      }
+      pushEvent(tenant, {
+        type: 'kitchen',
+        title: `Commande prête · #${order.id}`,
+        message: `${order.tableId} prête en cuisine, attribuée à ${order.assignedServerName || 'l’équipe'}.`,
+        targetRoles: ['server', 'client', 'cashier', 'admin'],
+        orderId: order.id,
+        tableId: order.tableId,
+        assignedServerId: order.assignedServerId,
+      });
+    }
+
+    if (nextStatus === 'served') {
+      order.servedAt = new Date().toISOString();
+      const stillActive = tenant.orders.some(
+        (o) => o.tableId === order.tableId && o.status !== 'served'
+      );
+      if (!stillActive && order.paymentStatus === 'paid') {
+        const table = tenant.tables.find((t: RestaurantTable) => t.id === order.tableId);
+        if (table && (table.status === 'occupied' || table.status === 'billing')) {
+          table.status = 'vacant';
+          io.to(tenant.id).emit('tables_updated', tenant.tables);
+        }
+      }
+    }
+
+    io.to(tenant.id).emit('order_updated', order);
+    saveAll();
+    res.json({ order });
+  });
+
   server.all(/.*/, (req, res) => {
     const parsedUrl = parse(req.url!, true);
     handle(req, res, parsedUrl);

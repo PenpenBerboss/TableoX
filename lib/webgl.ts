@@ -17,12 +17,23 @@ export interface GraphicsProfile {
 
 let cachedProfile: GraphicsProfile | null = null;
 
+export function isLegacyAndroidBrowser(): boolean {
+  if (typeof navigator === 'undefined') return false;
+  const ua = navigator.userAgent || '';
+  const match = ua.match(/Android\s+(\d+)\.(\d+)/i);
+  if (!match) return false;
+  return parseInt(match[1], 10) < 5;
+}
+
 function probeSoftwareGl(): boolean {
   if (typeof document === 'undefined') return true;
+  if (isLegacyAndroidBrowser()) return true;
   try {
     const canvas = document.createElement('canvas');
-    const gl = canvas.getContext('webgl2') || canvas.getContext('webgl');
-    if (!gl) return true;
+    const gl = canvas.getContext('webgl2') || canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+    if (!gl || !(gl instanceof WebGLRenderingContext || (typeof WebGL2RenderingContext !== 'undefined' && gl instanceof WebGL2RenderingContext))) {
+      return true;
+    }
     const ext = gl.getExtension('WEBGL_debug_renderer_info');
     const param = ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER;
     const gpu = String(gl.getParameter(param) || '');
